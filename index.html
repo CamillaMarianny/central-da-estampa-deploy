@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="author" content="Central da Estampa">
@@ -12,20 +11,19 @@
     <title>Central da Estampa</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <header>
-        <div id="logo-menu">
-            <img src="" alt="">
-        </div>
+        <img src="img/nova_logo-central_da_estampa.jpg" alt="Logo Central da Estampa" id="logo">
         <nav>
-            <a href="#inicio">INÍCIO</a>
-            <a href="sobre.html">SOBRE</a>
-            <a href="#produtos">PRODUTOS</a>
-            <a href="#portifolio">PORTIFÓLIO</a>
-            <a href="3d">3D</a>
+            <a class="navbar" href="#inicio">INÍCIO</a>
+            <a class="navbar" href="sobre.html">SOBRE</a>
+            <a class="navbar" href="#produtos">PRODUTOS</a>
+            <a class="navbar" href="#portifolio">PORTIFÓLIO</a>
+            <a class="navbar" href="3d">3D</a>
         </nav>
-        <div id="orcamento"></div>
+        <div id="orcamento">
+            <p>Orçamento</p>
+        </div>
         <div id="menu-icons">
             <svg xmlns="http://www.w3.org/2000/svg" class="lupa-icon" height="24px" viewBox="0 -960 960 960"
                 width="24px" fill="#000">
@@ -41,6 +39,7 @@
                     d="M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z" />
             </svg>
         </div>
+        <img src="img/banner-central_da_estampa.png" alt="Banner Central da Estampa" id="banner">
     </header>
     <main>
         <section id="inicio">
@@ -103,17 +102,24 @@
             </div>
         </section>
         <section id="clientes">
-            <h1></h1>
+            <h1>CLIENTES</h1>
             <div class="clientes-container">
-                <div class="clientes-text"></div>
+                <div class="clientes-text">
+                    <P>Confiança estampada em cada detalhe. A satisfação de nossos clientes é a nossa maior garantia.
+                        Veja o que dizem sobre nossa agilidade e acabamento</P>
+                </div>
                 <div class="clientes-cards-container">
                     <div class="client-card">
-                        <div class="img-card"></div>
+                        <div class="img-card">
+                            <img src="img/imagem_ilustrativa_foto_de_perfil_01-central_da_estampa.jpg"
+                                alt="Foto de Perfil Cliente">
+                        </div>
                         <div class="text-card">
-                            <h3></h3>
-                            <p></p>
-                            <p></p>
-                            <p></p>
+                            <h3>Juliana Costa</h3>
+                            <p>VEW Tech & Acessórios</p>
+                            <p>Fiz as canecas para o fim de ano da minha loja e ficaram perfeitas. A impressão é muito
+                                nítida e o brilho da cerâmica é incrível. Recomendo demais!</p>
+                            <p>vew_tech_loja</p>
                         </div>
                     </div>
                 </div>
@@ -160,32 +166,91 @@
                 </div>
             </div>
         </section>
+        <section id="informacoes">
+            <div class="localizacao-section">
+                <img src="img/nova_logo-central_da_estampa-v02.jpg" alt="Logo Central da Estampa" id="logo-footer">
+                <p>Especialistas em estamparia e camisaria no Núcleo Bandeirante. Impulsionando marcas com qualidade
+                    desde 2022.</p>
+                <div class="localizacao-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="#000">
+                        <path
+                            d="M480-480q33 0 56.5-23.5T560-560q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560q0 33 23.5 56.5T480-480Zm0 294q122-112 181-203.5T720-552q0-109-69.5-178.5T480-800q-101 0-170.5 69.5T240-552q0 71 59 162.5T480-186Zm0 106Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z" />
+                    </svg>
+                    <div class="localizacao-text">
+                        <p>Av. Central, 227a, 05 - Núcleo Bandeirante, Brasília - DF, 71715-070</p>
+                    </div>
+                </div>
+                <img src="img/provisorio-lugar_do_mapa-central_da_estampa.png"
+                    alt="Imgem provisória - Mapa Localização Central da Estampa" id="mapa-footer">
+            </div>
+            <div class="info-section">
+                <div class="info-card">
+                    <div class="info-title">
+                        <p>Horário de Funcionamento</p>
+                    </div>
+                    <div class="info-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-location" height="24px"
+                            viewBox="0 -960 960 960" width="24px" fill="#000">
+                            <path
+                                d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z" />
+                        </svg>
+                        <p>Segunda a Sexta das 09:30 - 17:30</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">
+                        <p>Contate nos pelo Whatsapp</p>
+                    </div>
+                    <div class="info-text">
+                        <a href="https://wa.me/5561993401162?text=Olá,%20gostaria%20saber%20mais%20sobre%20os%20produtos."
+                            target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp" viewBox="0 0 43 43"
+                                fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M34.1312 8.797C30.7808 5.42867 26.3196 3.58325 21.5717 3.58325C11.7892 3.58325 3.81625 11.5562 3.81625 21.3387C3.81625 24.4741 4.64041 27.5199 6.18125 30.2074L3.67291 39.4166L13.0792 36.9441C15.6771 38.3595 18.5975 39.112 21.5717 39.112C31.3542 39.112 39.3271 31.1391 39.3271 21.3566C39.3271 16.6087 37.4817 12.1474 34.1312 8.797ZM21.5717 36.102C18.92 36.102 16.3221 35.3853 14.0467 34.0416L13.5092 33.7191L7.91916 35.1882L9.40625 29.7416L9.04791 29.1862C7.57875 26.8391 6.79041 24.1158 6.79041 21.3387C6.79041 13.2045 13.4196 6.57534 21.5537 6.57534C25.4954 6.57534 29.2042 8.11617 31.9812 10.9112C34.7762 13.7062 36.2992 17.4149 36.2992 21.3566C36.335 29.4908 29.7058 36.102 21.5717 36.102ZM29.67 25.0653C29.2221 24.8503 27.0362 23.7753 26.6421 23.6141C26.23 23.4708 25.9433 23.3991 25.6387 23.8291C25.3342 24.277 24.4921 25.2803 24.2412 25.567C23.9904 25.8716 23.7217 25.9074 23.2737 25.6745C22.8258 25.4595 21.3925 24.9758 19.7083 23.4708C18.3825 22.2883 17.5046 20.837 17.2358 20.3891C16.985 19.9412 17.2 19.7083 17.4329 19.4753C17.63 19.2783 17.8808 18.9558 18.0958 18.7049C18.3108 18.4541 18.4004 18.257 18.5437 17.9703C18.6871 17.6658 18.6154 17.4149 18.5079 17.1999C18.4004 16.9849 17.5046 14.7991 17.1462 13.9033C16.7879 13.0433 16.4117 13.1508 16.1429 13.1328C15.8742 13.1328 15.5875 13.1328 15.2829 13.1328C14.9783 13.1328 14.5125 13.2403 14.1004 13.6883C13.7062 14.1362 12.5596 15.2112 12.5596 17.397C12.5596 19.5828 14.1542 21.697 14.3692 21.9837C14.5842 22.2883 17.5046 26.7674 21.9479 28.6845C23.005 29.1503 23.8292 29.4191 24.4742 29.6162C25.5312 29.9566 26.4987 29.9028 27.2692 29.7953C28.1292 29.6699 29.9029 28.7203 30.2612 27.6812C30.6375 26.642 30.6375 25.7641 30.5121 25.567C30.3867 25.3699 30.1179 25.2803 29.67 25.0653Z"
+                                    fill="currentColor" />
+                            </svg> (61) 9
+                            9340-1162</a>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">
+                        <p>Envie uma mensagem</p>
+                    </div>
+                    <div class="info-text">
+                        <a href="mailto:email@email.com" target="_blank" rel="noopener noreferrer"><svg
+                                class="icon-email" xmlns="http://www.w3.org/2000/svg" height="24px"
+                                viewBox="0 -960 960 960" width="24px" fill="currentColor">
+                                <path
+                                    d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z" />
+                            </svg>email@email.com</a>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">
+                        <p>Nos siga no Instagram</p>
+                    </div>
+                    <div class="info-text">
+                        <a href="https://www.instagram.com/central_das_estampas/" target="_blank"
+                            rel="noopener noreferrer"><svg class="icon-instagram" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+                                    fill="currentColor" />
+                                <path
+                                    d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z"
+                                    fill="currentColor" />
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z"
+                                    fill="currentColor" />
+                            </svg>@central_das_estampas</a>
+                    </div>
+                </div>
+        </section>
     </main>
     <footer>
-        <div id="informacoes">
-            <div class="info-container">
-                <div class="info-section">
-                    <div class="resumo-card">
-                        <img src="" alt="">
-                        <p></p>
-                    </div>
-                    <div class="localizacao-card">
-                        <img src="" alt="">
-                        <div class="localizacao-text">
-                            <p></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="map-section">
-                    <img src="" alt="">
-                </div>
-            </div>
-        </div>
-        <div class="copyright">
-            <p>© 2025 Central da Estampa. Todos os direitos reservados.</p>
-            <p>Desenvolvido por Grupo 8</p>
-        </div>
+        <p>© 2025 Central da Estampa. Todos os direitos reservados.</p>
+        <p>Desenvolvido por Grupo 8</p>
     </footer>
 </body>
-
 </html>
