@@ -8,3 +8,79 @@
 }
 
 /****** NAV ******/
+header {
+    background-color:#000000;
+    width: 100%;
+    min-height: 7.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 7%;
+}
+
+.logo-central-01 {
+    height: 5.753rem;
+}
+
+nav {
+    display: flex;
+    gap: 4rem;
+}
+
+.a-navbar, .a-orcamento {
+    font: 700 1.1rem Montserrat, sans-serif;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.a-navbar:link, .a-navbar:visited {
+    color: #ffffff;
+}
+
+.a-navbar:hover,.a-navbar:active {
+    color: #D1450F;
+}
+
+.payment-content {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.orcamento {
+    display: flex;
+    align-items: center;
+}
+
+.a-orcamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 9rem;
+    height: 3rem;
+    background-color: #00916e;
+    border-radius: 1.875rem;
+}
+
+.a-orcamento:link, .a-orcamento:visited {
+    color: #ffffff;
+}
+
+.a-orcamento:hover, .a-orcamento:active {
+    color: #D1450F;
+}
+
+.menu-icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.header-icon {
+    width: 2.3rem;
+    height: 2.3rem;
+    fill: #ffffff;
+}
+
+img, svg {
+    height: 150px;
+}
