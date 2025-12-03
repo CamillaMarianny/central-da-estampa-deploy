@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="author" content="Central da Estampa">
@@ -11,6 +12,7 @@
     <title>Central da Estampa</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
         <img src="img/nova_logo-central_da_estampa.jpg" alt="Logo Central da Estampa" id="logo">
@@ -45,12 +47,14 @@
             <img src="img/banner-central_da_estampa.png" alt="Banner Central da Estampa" id="banner">
         </section>
         <section id="destaques">
-            <h1>DESTAQUES</h1>
-            <p>Confira os produtos favoritos dos nossos clientes. Da confecção de uniformes corporativos a brindes personalizados,
-               garantimos a melhor malha e acabamento para impulsionar a sua marca.</p>
+            <h1 class="section-title">DESTAQUES</h1>
+            <p>Confira os produtos favoritos dos nossos clientes. Da confecção de uniformes corporativos a brindes
+                personalizados,
+                garantimos a melhor malha e acabamento para impulsionar a sua marca.</p>
             <div class="produtos-cards-container">
                 <div class="produtos-card">
-                    <img src="img/imagem_ilustrativa_camisas_basica_01-central_da_estampa.jpg" alt="Camiseta manga curta básica">
+                    <img src="img/imagem_ilustrativa_camisas_basica_01-central_da_estampa.jpg"
+                        alt="Camiseta manga curta básica">
                     <div class="card-text">
                         <h2>Camiseta Manga Curta</h2>
                         <p>Malha fria anti-pilling.</p>
@@ -60,7 +64,8 @@
                     </div>
                 </div>
                 <div class="produtos-card">
-                    <img src="img/imagem_ilustrativa_camisa_gola_polo_01-central_da_estampa.jpg" alt="Camisa gola polo preta">
+                    <img src="img/imagem_ilustrativa_camisa_gola_polo_01-central_da_estampa.jpg"
+                        alt="Camisa gola polo preta">
                     <div class="card-text">
                         <h2>Camisa Gola Polo</h2>
                         <p>Elegância e durabilidade.</p>
@@ -90,7 +95,8 @@
                     </div>
                 </div>
                 <div class="produtos-card">
-                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Placa de mesa MDF branca.">
+                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg"
+                        alt="Placa de mesa MDF branca.">
                     <div class="card-text">
                         <h2>Placa de Mesa MDF</h2>
                         <p>Para QR Code.</p>
@@ -102,11 +108,11 @@
             </div>
         </section>
         <section id="clientes">
-            <h1>CLIENTES</h1>
+            <h1 class="section-title">CLIENTES</h1>
             <div class="clientes-container">
                 <div class="clientes-text">
-                    <P>Confiança estampada em cada detalhe. A satisfação de nossos clientes é a nossa maior garantia.
-                        Veja o que dizem sobre nossa agilidade e acabamento</P>
+                    <p>Confiança estampada em cada detalhe. A satisfação de nossos clientes é a nossa maior garantia.
+                        Veja o que dizem sobre nossa agilidade e acabamento</p>
                 </div>
                 <div class="clientes-cards-container">
                     <div class="client-card">
@@ -125,46 +131,36 @@
                 </div>
             </div>
         </section>
-        <section id="faq">
-            <h1></h1>
-            <div class="faq-container">
-                <div class="faq-card">
-                    <div class="pergunta-card">
-                        <h2></h2>
-                        svg
-                    </div>
-                    <div class="resposta-card">
-                        <p></p>
-                    </div>
+        <section class="faq">
+            <h1 class="section-title">PERGUNTAS FREQUENTES</h1>
+            <!-- Details é um container para criar seções de conteúdo a serem expandidas ou recilhidas -->
+            <details class="faq-item">
+                <!-- Summary é um título clicavel que altera a visualização do details -->
+                <summary class="faq-pergunta">Qual a quantidade mínima para pedido?</summary>
+                <div class="faq-resposta">
+                    <p>Para Silk-Screen (uniformes) o mínimo são 20 unidades.
+                        Para sublimação e presentes, não temos pedido mínimo!</p>
                 </div>
-                <div class="faq-card">
-                    <div class="pergunta-card">
-                        <h2></h2>
-                        svg
-                    </div>
-                    <div class="resposta-card">
-                        <p></p>
-                    </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-pergunta">Qual o prazo de entrega?</summary>
+                <div class="faq-resposta">
+                    <p>Nosso prazo médio de produção é de 15 a 25 dias úteis após a aprovação da arte.</p>
                 </div>
-                <div class="faq-card">
-                    <div class="pergunta-card">
-                        <h2></h2>
-                        svg
-                    </div>
-                    <div class="resposta-card">
-                        <p></p>
-                    </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-pergunta">Vocês cobram pela criação da arte?</summary>
+                <div class="faq-resposta">
+                    <p>Não! A criação da arte é totalmente gratuita para pedidos fechados.</p>
                 </div>
-                <div class="faq-card">
-                    <div class="pergunta-card">
-                        <h2></h2>
-                        svg
-                    </div>
-                    <div class="resposta-card">
-                        <p></p>
-                    </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-pergunta">Como faço para comprar?</summary>
+                <div class="faq-resposta">
+                    <p>É simples: monte seu carrinho aqui no site e finalize o pedido no WhatsApp. Lá, acertamos os
+                        detalhes da estampa com você.</p>
                 </div>
-            </div>
+            </details>
         </section>
         <section id="informacoes">
             <div class="localizacao-section">
@@ -253,4 +249,5 @@
         <p>Desenvolvido por Grupo 8</p>
     </footer>
 </body>
+
 </html>
