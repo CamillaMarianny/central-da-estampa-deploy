@@ -9,7 +9,7 @@
 
 /****** NAV ******/
 header {
-    background-color:#000000;
+    background-color: #000000;
     width: 100%;
     min-height: 7.5rem;
     display: flex;
@@ -33,17 +33,20 @@ nav {
     gap: 3.3vw;
 }
 
-.a-navbar, .a-orcamento {
+.a-navbar,
+.a-orcamento {
     font: 700 1.1rem Montserrat, sans-serif;
     text-decoration: none;
     transition: 0.3s;
 }
 
-.a-navbar:link, .a-navbar:visited {
+.a-navbar:link,
+.a-navbar:visited {
     color: #ffffff;
 }
 
-.a-navbar:hover,.a-navbar:active {
+.a-navbar:hover,
+.a-navbar:active {
     color: #D1450F;
 }
 
@@ -68,11 +71,13 @@ nav {
     border-radius: 1.875rem;
 }
 
-.a-orcamento:link, .a-orcamento:visited {
+.a-orcamento:link,
+.a-orcamento:visited {
     color: #ffffff;
 }
 
-.a-orcamento:hover, .a-orcamento:active {
+.a-orcamento:hover,
+.a-orcamento:active {
     color: #00291f;
 }
 
@@ -89,11 +94,13 @@ nav {
     cursor: pointer;
 }
 
-.header-icon:link, .header-icon:visited {
+.header-icon:link,
+.header-icon:visited {
     fill: #ffffff;
 }
 
-.header-icon:hover, .header-icon:active {
+.header-icon:hover,
+.header-icon:active {
     fill: #D1450F;
 }
 
@@ -110,12 +117,43 @@ nav {
 }
 
 .section-title {
-    font: 700 2rem Montserrat, sans-serif;
+    font: 700 2rem 'Montserrat', sans-serif;
     color: #0080FF;
+}
+
+.destaques-title {
     text-align: center;
     margin-bottom: 2vw;
 }
 
-img, svg {
+.section-p {
+    font: 300 1.25rem 'Open Sans', sans-serif;
+    color: #000000;
+}
+
+.destaques-p {
+    padding: 0 6%;
+    text-align: center;
+    margin-bottom: 5vw;
+}
+
+.produtos-cards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2vw;
+}
+
+.produtos-cards {
+    width: 20%;
+}
+
+.produtos-img {
+    width: 18.096rem;
+    height: 100%;
+}
+
+img,
+svg {
     height: 150px;
 }
