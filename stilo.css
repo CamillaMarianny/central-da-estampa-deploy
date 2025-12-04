@@ -1,0 +1,303 @@
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #111111;
+  color: #222222;
+}
+
+
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #ffffff;
+}
+
+
+.top-bar {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.top-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-placeholder {
+  width: 130px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid #ffffff33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.main-menu {
+  display: flex;
+  gap: 18px;
+  font-size: 0.85rem;
+}
+
+.main-menu a {
+  text-decoration: none;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+.main-menu a:first-child {
+  color: #ff4b00; /* INÍCIO em laranja */
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-orcamento {
+  background-color: #00c16a;
+  color: #000000;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+
+.section-about {
+  padding: 32px 24px 16px;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.about-text h2 {
+  color: #0076d6;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.about-text p {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.about-image-wrapper {
+  margin-top: 16px;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 220px;
+  border-radius: 4px;
+  background-color: #dddddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #555555;
+}
+
+.benefits-card {
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 20px 20px;
+  align-self: flex-start;
+  width: 320px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.benefits-list {
+  list-style: none;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.benefit-item:last-child {
+  margin-bottom: 0;
+}
+
+.benefit-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background-color: #ff7a2d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25) inset;
+}
+
+.benefit-icon svg{ display:block; }
+
+.benefit-item p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+
+.section-title-servicos {
+  text-align: center;
+  padding: 16px 24px;
+}
+
+.section-title-servicos h2 {
+  font-size: 1.1rem;
+  color: #0076d6;
+  letter-spacing: 0.08em;
+}
+
+.service-block {
+  padding: 24px 24px;
+}
+
+.service-block-alt {
+  border-left: 4px solid; /* faixa azul na lateral como na imagem */
+}
+
+.service-inner {
+  background-color: #f8f8f8;
+  border-radius: 6px;
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: 2fr 1.4fr;
+  gap: 24px;
+  align-items: center;
+}
+
+
+.service-inner { border-left: 6px solid #0076d6; padding-left: 20px; }
+
+.service-text h3 {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.service-text h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.service-text p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.service-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-icon-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.mini-icon {
+  width: 18px;
+  height: 18px;
+  background-color: #000000;
+  border-radius: 3px;
+}
+
+/* IMAGENS CIRCULARES */
+.service-image-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.service-image {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background-color: #cccccc; /* cor de fundo, substitua por background-image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #555555;
+}
+
+
+
+/* RODAPÉ */
+.page-footer {
+  text-align: center;
+  padding: 16px 24px 24px;
+  font-size: 0.75rem;
+  color: #757272;
+   background: #000;
+  color: #fff;
+  padding: 25px 10px;
+  margin-top: 60px;
+}
+}
+
+
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .about-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-card {
+    margin-top: 16px;
+  }
+
+  .service-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .service-image {
+    margin-top: 12px;
+  }
+
+  .top-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .main-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
