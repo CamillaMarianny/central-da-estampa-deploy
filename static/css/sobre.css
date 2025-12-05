@@ -1,5 +1,7 @@
 
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,10 +9,28 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+  font-family: 'Montserrat', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background-color: #111111;
   color: #222222;
+}
+
+/* Tipografia: tornar textos mais pesados (negrito) */
+body {
+  font-weight: 600; /* aplica negrito leve a texto normal */
+}
+
+/* Títulos mais destacados */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+}
+
+/* Forçar negrito em textos menores */
+p, a, span, li, .service-text p, .about-text p {
+  font-weight: 600;
+}
+
+strong {
+  font-weight: 900;
 }
 
 
@@ -126,8 +146,12 @@ body {
 .benefits-card {
   background-color: #000000;
   color: #ffffff;
-  border-radius: 24px;
+  border-radius: 10px;
   padding: 20px 20px;
+  position: relative;
+  margin-top: -60px; /* Ajusta a margem superior para grudar na nav */
+  top: 20px;
+  width: 100%;
   align-self: flex-start;
   width: 320px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.25);
@@ -183,10 +207,6 @@ body {
   padding: 24px 24px;
 }
 
-.service-block-alt {
-  border-left: 4px solid; /* faixa azul na lateral como na imagem */
-}
-
 .service-inner {
   background-color: #f8f8f8;
   border-radius: 6px;
@@ -199,6 +219,30 @@ body {
 
 
 .service-inner { border-left: 6px solid #0076d6; padding-left: 20px; }
+
+.service-block-alt .service-inner { 
+  border-left: none;
+  border-right: none;
+  padding-left: 26px;
+  padding-right: 26px; 
+}
+
+/* Faixa azul à direita no card do meio (DTF) */
+.service-inner-rightbar {
+  border-right: 6px solid #0076d6;
+  padding-right: 20px;
+  position: relative;
+}
+
+/* Ícone camiseta preta */
+.shirt-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2px;
+}
 
 .service-text h3 {
   font-size: 0.95rem;
