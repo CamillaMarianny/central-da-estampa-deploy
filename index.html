@@ -54,7 +54,7 @@
             <img src="img/banner-central_da_estampa.png" alt="Banner Central da Estampa" id="banner-inicio">
         </section>
         <section id="destaques">
-            <h1 class="section-title destaques-title">DESTAQUES</h1>
+            <h1 class="homepage-title destaques-title">DESTAQUES</h1>
             <p class="section-p destaques-p">Confira os produtos favoritos dos nossos clientes. Da confecção de
                 uniformes corporativos a brindes
                 personalizados,
@@ -138,9 +138,9 @@
             </div>
         </section>
         <section id="clientes">
-            <h1 class="section-title">CLIENTES</h1>
+            <h1 class="homepage-title clientes-title">CLIENTES</h1>
             <div class="clientes-container">
-                <div class="clientes-text">
+                <div class="section-p clientes-text">
                     <p>Confiança estampada em cada detalhe. A satisfação de nossos clientes é a nossa maior garantia.
                         Veja o que dizem sobre nossa agilidade e acabamento</p>
                 </div>
@@ -150,47 +150,110 @@
                     <input type="radio" name="grupo-radio" id="radio01" checked>
                     <input type="radio" name="grupo-radio" id="radio02">
                     <input type="radio" name="grupo-radio" id="radio03">
-                    <div class="cliente-card">
-                        <div class="img-card">
-                            <img src="img/imagem_ilustrativa_foto_de_perfil_01-central_da_estampa.jpg"
-                                alt="Foto de Perfil Cliente">
+                    <div class="janela-visivel">
+                        <div class="slides-track">
+                            <div class="slide">
+                                <article class="cliente-card">
+                                    <div class="cliente-info-header">
+                                        <img src="img/imagem_ilustrativa_foto_de_perfil_01-central_da_estampa.jpg"
+                                            alt="Foto de Perfil Cliente - Juliana">
+                                        <div>
+                                            <h3>Juliana Costa</h3>
+                                            <span class="empresa">VEW Tech & Acessórios</span>
+                                        </div>
+                                    </div>
+                                    <p class="depoimento">
+                                        Fiz as canecas para o fim de ano da minha loja e ficaram perfeitas.
+                                        A impressão é muito nítida e o brilho da cerâmica é incrível.
+                                    </p>
+                                    <p class="redesocial">@vew_tech_loja</p>
+                                </article>
+                            </div>
+
+                            <div class="slide">
+                                <article class="cliente-card">
+                                    <div class="cliente-info-header">
+                                        <img src="img/imagem_ilustrativa_foto_de_perfil_02-central_da_estampa.jpg"
+                                            alt="Foto de Perfil Cliente - Marcos">
+                                        <div>
+                                            <h3>Marcos Silva</h3>
+                                            <span class="empresa">MS Presentes</span>
+                                        </div>
+                                    </div>
+                                    <p class="depoimento">
+                                        Atendimento rápido e produtos excelentes. Me surpreendeu pela qualidade
+                                        e pelo prazo de entrega antecipado.
+                                    </p>
+                                    <p class="redesocial">@ms_presentes</p>
+                                </article>
+                            </div>
+
+                            <div class="slide">
+                                <article class="cliente-card">
+                                    <div class="cliente-info-header">
+                                        <img src="img/imagem_ilustrativa_foto_de_perfil_03-central_da_estampa.jpg"
+                                            alt="Foto de Perfil Cliente - Ana">
+                                        <div>
+                                            <h3>Ana Paula</h3>
+                                            <span class="empresa">AP Gifts</span>
+                                        </div>
+                                    </div>
+                                    <p class="depoimento">
+                                        As estampas ficaram lindas! O suporte me ajudou muito na escolha
+                                        das cores. Vou comprar sempre.
+                                    </p>
+                                    <p class="redesocial">@ap_gifts</p>
+                                </article>
+                            </div>
                         </div>
-                        <div class="text-card">
-                            <h3>Juliana Costa</h3>
-                            <p>VEW Tech & Acessórios</p>
-                            <p>Fiz as canecas para o fim de ano da minha loja e ficaram perfeitas. A impressão é muito
-                                nítida e o brilho da cerâmica é incrível. Recomendo demais!</p>
-                            <p>vew_tech_loja</p>
+                    </div>
+                    <div class="navegacao-setas">
+                        <div class="caso-slide01">
+                            <label for="radio03" class="seta-prev">&#10094;</label> <label for="radio02"
+                                class="seta-next">&#10095;</label>
                         </div>
+                        <div class="caso-slide02">
+                            <label for="radio01" class="seta-prev">&#10094;</label>
+                            <label for="radio03" class="seta-next">&#10095;</label>
+                        </div>
+                        <div class="caso-slide03">
+                            <label for="radio02" class="seta-prev">&#10094;</label>
+                            <label for="radio01" class="seta-next">&#10095;</label>
+                        </div>
+                    </div>
+                    <div class="navegacao-bolinhas">
+                        <label for="radio01" class="bolinha"></label>
+                        <label for="radio02" class="bolinha"></label>
+                        <label for="radio03" class="bolinha"></label>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="faq">
-            <h1 class="section-title">PERGUNTAS FREQUENTES</h1>
+        <section id="faq">
+            <h1 class="homepage-title faq-title">PERGUNTAS FREQUENTES</h1>
             <!-- Details é um container para criar seções de conteúdo a serem expandidas ou recilhidas -->
             <details class="faq-item">
                 <!-- Summary é um título clicavel que altera a visualização do details -->
-                <summary class="faq-pergunta">Qual a quantidade mínima para pedido?</summary>
+                <summary class="faq-pergunta pergunta-style">Qual a quantidade mínima para pedido?</summary>
                 <div class="faq-resposta">
                     <p>Para Silk-Screen (uniformes) o mínimo são 20 unidades.
                         Para sublimação e presentes, não temos pedido mínimo!</p>
                 </div>
             </details>
             <details class="faq-item">
-                <summary class="faq-pergunta">Qual o prazo de entrega?</summary>
+                <summary class="faq-pergunta pergunta-style">Qual o prazo de entrega?</summary>
                 <div class="faq-resposta">
                     <p>Nosso prazo médio de produção é de 15 a 25 dias úteis após a aprovação da arte.</p>
                 </div>
             </details>
             <details class="faq-item">
-                <summary class="faq-pergunta">Vocês cobram pela criação da arte?</summary>
+                <summary class="faq-pergunta pergunta-style">Vocês cobram pela criação da arte?</summary>
                 <div class="faq-resposta">
                     <p>Não! A criação da arte é totalmente gratuita para pedidos fechados.</p>
                 </div>
             </details>
             <details class="faq-item">
-                <summary class="faq-pergunta">Como faço para comprar?</summary>
+                <summary class="faq-pergunta pergunta-style">Como faço para comprar?</summary>
                 <div class="faq-resposta">
                     <p>É simples: monte seu carrinho aqui no site e finalize o pedido no WhatsApp. Lá, acertamos os
                         detalhes da estampa com você.</p>
