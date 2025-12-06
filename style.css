@@ -7,6 +7,10 @@
     box-sizing: border-box;
 }
 
+body {
+    background-color: #ffffff;
+}
+
 /* ========== HOMEPAGE ========== */
 /****** NAV ******/
 header {
@@ -25,7 +29,7 @@ header {
     gap: 3rem;
 }
 
-.logo-central-01 {
+.nav-logo {
     height: 5.753rem;
 }
 
@@ -79,7 +83,7 @@ nav {
 
 .a-orcamento:hover,
 .a-orcamento:active {
-    color: #00291f;
+    background-color: rgba(58, 206, 169, 0.61);
 }
 
 .menu-icons {
@@ -128,7 +132,7 @@ nav {
     margin-bottom: 2vw;
 }
 
-.section-p {
+p {
     font: 300 1.25rem 'Open Sans', sans-serif;
 }
 
@@ -155,22 +159,22 @@ nav {
     height: 20rem;
 }
 
-.card-text {
+.produtos-text {
     margin-top: 0.5rem;
 }
 
-.card-text h2 {
+.produtos-h2 {
     font: 400 1.5rem 'Open Sans', sans-serif;
     color: #000000;
     margin-bottom: 0.5rem;
 }
 
-.card-text p {
+.produtos-p {
     font: 300 1rem 'Open Sans', sans-serif;
     color: #000000;
 }
 
-.card-botoes {
+.produtos-botoes {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -216,8 +220,11 @@ nav {
 
 .clientes-text {
     width: 35rem;
-    color: #fff;
+}
+
+.clientes-p {
     font-size: 1.1rem;
+    color: #fff;
     text-align: center;
 }
 
@@ -399,12 +406,12 @@ nav {
 }
 
 .faq-title {
-    margin-bottom:3.5rem;
+    margin-bottom: 3.5rem;
 }
 
 .faq-item {
     max-width: 800px;
-    margin:  auto auto 1.5rem auto;
+    margin: auto auto 1.5rem auto;
 }
 
 .faq-pergunta {
@@ -420,10 +427,11 @@ nav {
 }
 
 .pergunta-style {
-    font: 600 0.9rem 'Open Sans', sans-serif;
+    font: 600 1rem 'Open Sans', sans-serif;
 }
 
 .faq-pergunta::after {
+    /* É um código que existe no CSS para modificar a seta no summary */
     content: "\2b9f";
     position: absolute;
     right: 2rem;
@@ -451,8 +459,8 @@ details[open] .faq-resposta {
     max-height: 1000px;
 }
 
-.faq-resposta p {
-    font: 300 0.9rem 'Open Sans', sans-serif;
+.faq-p {
+    font: 300 1rem 'Open Sans', sans-serif;
 }
 
 
@@ -460,19 +468,142 @@ details[open] .faq-resposta {
 /****** SECTION INFORMAÇÕES ******/
 #informacoes {
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    padding: 4% 7%;
+    padding: 2% 7% 4% 7%;
 }
 
 .localizacao-section {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: 1rem;
 }
 
+.localizacao-description {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.loc-desc-logo {
+    width: 36%;
+    padding: 0 2%;
+}
+
+#img-info-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#info-logo {
+    width: 13rem;
+    height: 6rem;
+}
+
+.localizacao-p {
+    font: 300 1.1rem 'Open Sans', sans-serif;
+    margin-top: 1.5rem;
+    color: #000000;
+    text-align: justify;
+}
+
+.localizacao-card {
+    display: flex;
+    flex-direction: row;
+    align-items: left;
+    padding: 0.5rem 1rem;
+}
+
+.localizacao-icon {
+    width: 7rem;
+    height: 7rem;
+    fill: #000000;
+}
+
+.localizacao-text {
+    padding-top: 0.5rem;
+}
+
+#mapa {
+    width: 65rem;
+    height: 20rem;
+}
+
+.info-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 96%;
+}
+
+.informacoes-h3 {
+    font: 700 1rem 'Montserrat', sans-serif;
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+.info-text {
+    display: flex;
+    align-items: center;
+    /* margin-bottom: 0.5rem; */
+}
+
+.info-icon {
+    width: 2rem;
+    height: 2rem;;
+    margin: 0 0.5rem 0 1rem;
+}
+
+.horario-icon {
+    fill: #000000;
+}
+
+.info-p {
+    font: 300 1.1rem 'Open Sans', sans-serif;
+    color: #000000;
+    text-align: justify;
+}
+
+.icon-whatsapp {
+    fill: #00916E;
+}
+
+.info-section a {
+    font: 300 1.1rem 'Open Sans', sans-serif;
+    text-decoration: none;
+}
+
+.info-section a:link,
+.info-section a:visited {
+    color: #000000;
+}
+
+.info-section a:hover,
+.info-section a:active {
+    color: #000000;
+    font-weight: 400;
+}
+
+.gmail-icon {
+    fill: #D1450F;
+}
+
+
+/****** FOOTER ******/
+footer {
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5% 7%;
+}
+
+footer p {
+    font: 700 1rem 'Montserrat', sans-serif;
+    color: #ffffff;
+}
 
 
 
@@ -483,76 +614,11 @@ details[open] .faq-resposta {
 
 /* ========== SOBRE ========== */
 /****** NAV ******/
-.page-wrapper {
+/* .page-wrapper {
     max-width: 1100px;
     margin: 0 auto;
     background-color: #ffffff;
-}
-
-
-.top-bar {
-    background-color: #000000;
-    color: #ffffff;
-}
-
-.top-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo-placeholder {
-    width: 130px;
-    height: 40px;
-    border-radius: 4px;
-    border: 1px solid #ffffff33;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-}
-
-.main-menu {
-    display: flex;
-    gap: 18px;
-    font-size: 0.85rem;
-}
-
-.main-menu a {
-    text-decoration: none;
-    color: #ffffff;
-    letter-spacing: 0.05em;
-}
-
-.main-menu a:first-child {
-    color: #ff4b00;
-    /* INÍCIO em laranja */
-}
-
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-orcamento {
-    background-color: #00c16a;
-    color: #000000;
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: 0.85rem;
-    text-decoration: none;
-}
-
-.icon-btn {
-    background: none;
-    border: none;
-    color: #ffffff;
-    font-size: 0.9rem;
-}
+} */
 
 
 .section-about {
@@ -735,17 +801,7 @@ details[open] .faq-resposta {
 
 
 
-/* RODAPÉ */
-.page-footer {
-    text-align: center;
-    padding: 16px 24px 24px;
-    font-size: 0.75rem;
-    color: #757272;
-    background: #000;
-    color: #fff;
-    padding: 25px 10px;
-    margin-top: 60px;
-}
+
 
 
 
