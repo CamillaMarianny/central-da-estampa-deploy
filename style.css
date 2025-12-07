@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 
+/* ========== CONFIGURAÇÕES DAS PÁGINAS ========== */
 /****** RESET DA PÁGINA ******/
 * {
     margin: 0;
@@ -7,8 +8,15 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10rem;
+    /* Faz a rolagem parar antes de bater no header */
+}
+
 body {
     background-color: #ffffff;
+    padding-top: 6.5rem;
 }
 
 /* ========== HOMEPAGE ========== */
@@ -16,11 +24,19 @@ body {
 header {
     background-color: #000000;
     width: 100%;
-    min-height: 7.5rem;
+    min-height: 6rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1rem 7%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+#menu-toggle {
+    display: none;
 }
 
 .header-left {
@@ -30,7 +46,7 @@ header {
 }
 
 .nav-logo {
-    height: 5.753rem;
+    height: 4.5rem;
 }
 
 nav {
@@ -109,10 +125,37 @@ nav {
     fill: #D1450F;
 }
 
+.burger-icon {
+    display: none;
+}
+
+.burger-risk {
+    width: 35px;
+    height: 4px;
+    background-color: #fff;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Efeito de X quando aberto (Opcional, fica bonito) */
+#menu-toggle:checked~.burger-icon .burger-risk:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+#menu-toggle:checked~.burger-icon .burger-risk:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-toggle:checked~.burger-icon .burger-risk:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -8px);
+}
+
+/****** SECTION INICIO (BANNER) ******/
 #banner-inicio {
     width: 100%;
     height: 35rem;
 }
+
 
 /****** SECTION DESTAQUES ******/
 #destaques {
@@ -122,14 +165,15 @@ nav {
     padding: 4% 7%;
 }
 
-.homepage-title {
+.homepage-title,
+.sobre-title {
     font: 700 2rem 'Montserrat', sans-serif;
     color: #0080FF;
-    text-align: center;
 }
 
 .destaques-title {
     margin-bottom: 2vw;
+    text-align: center;
 }
 
 p {
@@ -208,6 +252,10 @@ p {
     flex-direction: column;
     padding: 4% 8%;
     gap: 3.5rem;
+}
+
+.clientes-title {
+    text-align: center;
 }
 
 .clientes-container {
@@ -407,6 +455,7 @@ p {
 
 .faq-title {
     margin-bottom: 3.5rem;
+    text-align: center;
 }
 
 .faq-item {
@@ -482,12 +531,16 @@ details[open] .faq-resposta {
 .localizacao-description {
     display: flex;
     flex-direction: row;
-    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 100%;
+    max-width: 100%;
 }
 
 .loc-desc-logo {
-    width: 36%;
-    padding: 0 2%;
+    flex: 1;
+    min-width: 300px;
 }
 
 #img-info-logo {
@@ -511,8 +564,8 @@ details[open] .faq-resposta {
 .localizacao-card {
     display: flex;
     flex-direction: row;
-    align-items: left;
     padding: 0.5rem 1rem;
+    gap: 1rem;
 }
 
 .localizacao-icon {
@@ -522,12 +575,14 @@ details[open] .faq-resposta {
 }
 
 .localizacao-text {
+    display: flex;
     padding-top: 0.5rem;
 }
 
 #mapa {
-    width: 65rem;
-    height: 20rem;
+    flex: 1.5;
+    width: 66.5%;
+    height: 22rem;
 }
 
 .info-section {
@@ -535,23 +590,25 @@ details[open] .faq-resposta {
     flex-direction: row;
     justify-content: space-between;
     width: 96%;
+    flex-wrap: wrap;
 }
 
 .informacoes-h3 {
     font: 700 1rem 'Montserrat', sans-serif;
     color: #000000;
     margin-bottom: 0.5rem;
+    text-align: left;
 }
 
 .info-text {
     display: flex;
     align-items: center;
-    /* margin-bottom: 0.5rem; */
 }
 
 .info-icon {
     width: 2rem;
-    height: 2rem;;
+    height: 2rem;
+    ;
     margin: 0 0.5rem 0 1rem;
 }
 
@@ -613,16 +670,10 @@ footer p {
 
 
 /* ========== SOBRE ========== */
-/****** NAV ******/
-/* .page-wrapper {
-    max-width: 1100px;
-    margin: 0 auto;
-    background-color: #ffffff;
-} */
-
-
+/****** SECTION SOBRE ******/
 .section-about {
-    padding: 32px 24px 16px;
+    background-color: #ffffff;
+    padding: 0 7%;
 }
 
 .about-inner {
@@ -631,10 +682,8 @@ footer p {
     gap: 24px;
 }
 
-.about-text h2 {
-    color: #0076d6;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
+.sobre-title {
+    padding-bottom: 2rem;
 }
 
 .about-text p {
@@ -806,8 +855,192 @@ footer p {
 
 
 
-/* RESPONSIVO */
-@media (max-width: 900px) {
+/* ========== RESPONSIVIDADE ========== */
+/****** TELAS MENORES QUE 1270PX ******/
+@media (max-width: 1270px) {
+
+    /* Header */
+    .burger-icon {
+        display: flex !important;
+        flex-direction: column;
+        gap: 6px;
+        position: absolute;
+        right: 7%;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2000;
+        cursor: pointer;
+        width: 3.5rem;
+        height: 3.5rem;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .burger-icon .header-icon {
+        fill: #ffffff !important;
+        width: 2.3rem;
+        height: 2.3rem;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .header-right {
+        padding-right: 5rem;
+    }
+
+    #menu-toggle:checked~nav {
+        display: flex;
+        flex-direction: row;
+        position: absolute;
+        top: 99%;
+        left: 0;
+        width: 100%;
+        background-color: #000;
+        padding: 2rem 0;
+        gap: 2rem;
+        animation: descerMenu 0.3s ease-in-out forwards;
+        justify-content: center;
+    }
+
+    /* Section Inicio (Banner) */
+    #banner-inicio {
+        height: 25rem;
+    }
+
+    /* Section Clientes */
+    .clientes-text {
+        width: 20rem;
+    }
+
+    .carrossel-container {
+        width: 85%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .slides-track {
+        width: 300%;
+    }
+
+    .slide {
+        width: 33.333%;
+        padding: 0 10px;
+    }
+
+    .cliente-card {
+        height: auto;
+        height: 15.8rem;
+        padding-bottom: 5rem;
+    }
+
+    .navegacao-setas {
+        justify-content: center;
+        gap: 1rem;
+        padding: 0;
+    }
+
+    .seta-prev,
+    .seta-next {
+        font-size: 2rem;
+    }
+
+    /* Section Informações */
+    .loc-desc-logo {
+        width: 100%;
+        max-width: 800px;
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 0;
+    }
+
+    .localizacao-card {
+        justify-content: center;
+        text-align: left;
+    }
+
+    .info-section {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+
+    .info-card {
+        min-width: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .info-icon {
+        margin: 0 0.5rem 0 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .localizacao-description {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .loc-desc-logo {
+        width: 100%;
+        text-align: center;
+        padding: 0 1rem;
+    }
+
+    .localizacao-icon {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .localizacao-text {
+        padding-top: 0;
+        margin: 0;
+        align-items: flex-start;
+    }
+
+    #mapa {
+        width: 100%;
+        height: 20rem;
+    }
+}
+
+@media (max-width: 920px) {
+    .header-left nav {
+        display: none;
+    }
+
+    .header-left {
+        justify-content: flex-start;
+        width: auto;
+    }
+
+    #menu-toggle:checked~.header-left nav {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 7.5rem;
+        left: 0;
+        width: 100%;
+        background-color: #000;
+        padding: 1.5rem 0;
+        align-items: center;
+        gap: 1.5rem;
+        z-index: 999;
+    }
+
+    #menu-toggle:checked~.header-right {
+        top: 18rem;
+        border-top: none;
+        padding-top: 0;
+    }
+
+
     .about-inner {
         grid-template-columns: 1fr;
     }
@@ -832,5 +1065,19 @@ footer p {
     .main-menu {
         flex-wrap: wrap;
         justify-content: center;
+    }
+}
+
+
+/* Configuração para uma "animação" quando o menu abrir */
+@keyframes descerMenu {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
