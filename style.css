@@ -137,7 +137,7 @@ nav {
     transition: 0.3s;
 }
 
-/* Efeito de X quando aberto (Opcional, fica bonito) */
+/* Efeito de X quando aperta o burger */
 #menu-toggle:checked~.burger-icon .burger-risk:nth-child(1) {
     transform: rotate(45deg) translate(7px, 7px);
 }
@@ -153,7 +153,7 @@ nav {
 /****** SECTION INICIO (BANNER) ******/
 #banner-inicio {
     width: 100%;
-    height: 35rem;
+    height: 35%;
 }
 
 
@@ -172,7 +172,7 @@ nav {
 }
 
 .destaques-title {
-    margin-bottom: 2vw;
+    margin-bottom: 2rem;
     text-align: center;
 }
 
@@ -356,7 +356,8 @@ p {
 .depoimento {
     font: 400 0.9rem 'Open Sans', sans-serif;
     color: #000;
-    padding: 0 5rem 0.75rem 5rem;
+    padding: 0 4rem 0.75rem 5rem;
+    text-align: justify;
 }
 
 .redesocial {
@@ -870,43 +871,32 @@ footer p {
         transform: translateY(-50%);
         z-index: 2000;
         cursor: pointer;
-        width: 3.5rem;
-        height: 3.5rem;
         justify-content: center;
         align-items: center;
     }
 
-    .burger-icon .header-icon {
-        fill: #ffffff !important;
-        width: 2.3rem;
-        height: 2.3rem;
-    }
-
-    nav {
+    .header-left nav {
         display: none;
     }
 
     .header-right {
-        padding-right: 5rem;
+        padding-right: 4rem;
     }
 
-    #menu-toggle:checked~nav {
+    #menu-toggle:checked~.header-left nav {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         position: absolute;
-        top: 99%;
+        top: 100%;
         left: 0;
         width: 100%;
         background-color: #000;
         padding: 2rem 0;
         gap: 2rem;
+        align-items: center;
+        z-index: 999;
         animation: descerMenu 0.3s ease-in-out forwards;
-        justify-content: center;
-    }
-
-    /* Section Inicio (Banner) */
-    #banner-inicio {
-        height: 25rem;
+        border-top: 1px solid #222;
     }
 
     /* Section Clientes */
@@ -931,8 +921,12 @@ footer p {
 
     .cliente-card {
         height: auto;
-        height: 15.8rem;
+        height: 15rem;
         padding-bottom: 5rem;
+    }
+
+    .depoimento {
+        padding-right: 2.5rem;
     }
 
     .navegacao-setas {
@@ -981,7 +975,10 @@ footer p {
     }
 }
 
+/****** TELAS MENORES QUE 1100PX ******/
 @media (max-width: 1100px) {
+
+    /* Section Clientes */
     .localizacao-description {
         flex-direction: column;
         text-align: center;
@@ -1004,43 +1001,67 @@ footer p {
         align-items: flex-start;
     }
 
+    /* Section Informações */
     #mapa {
         width: 100%;
         height: 20rem;
     }
 }
 
-@media (max-width: 920px) {
-    .header-left nav {
+/****** TELAS MENORES QUE 740PX ******/
+@media (max-width: 740px) {
+
+    /* NAV */
+    .header-right {
         display: none;
     }
 
     .header-left {
-        justify-content: flex-start;
-        width: auto;
+        width: 100%;
+    }
+
+    #menu-toggle:checked~.header-right {
+        display: flex;
+        flex-direction: row;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #000;
+        padding: 1.5rem 0;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        border-top: 1px solid #222;
+        z-index: 1000;
+        animation: descerMenu 0.3s ease-in-out forwards;
     }
 
     #menu-toggle:checked~.header-left nav {
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 7.5rem;
+        top: 12rem;
         left: 0;
         width: 100%;
         background-color: #000;
-        padding: 1.5rem 0;
+        padding: 1rem 0 2rem 0;
         align-items: center;
         gap: 1.5rem;
         z-index: 999;
+        animation: descerMenu 0.3s ease-in-out forwards;
     }
 
-    #menu-toggle:checked~.header-right {
-        top: 18rem;
-        border-top: none;
-        padding-top: 0;
+    /* Section Faq */
+    .faq-pergunta {
+        width: 30rem;
     }
 
+    .faq-resposta {
+        width: 30rem;
+    }
 
+    /* PÁGINA SOBRE */
     .about-inner {
         grid-template-columns: 1fr;
     }
@@ -1068,6 +1089,58 @@ footer p {
     }
 }
 
+/****** TELAS MENORES QUE 580PX ******/
+@media (max-width: 580px) {
+
+    /* Section Destaques */
+    #destaques,
+    #clientes,
+    #faq {
+        padding-top: 6%;
+    }
+
+    p {
+        font-size: 1.15rem;
+    }
+
+    .produtos-card {
+        padding-bottom: 1rem;
+    }
+
+    /* Section Clientes */
+    #clientes {
+        gap: 2rem;
+    }
+
+    .clientes-container {
+        gap: 2.5rem;
+    }
+
+    .cliente-card {
+        height: auto;
+        height: 16rem;
+        padding-bottom: 5rem;
+    }
+
+    /* Section Faq */
+    .faq-pergunta {
+        width: 25rem;
+    }
+
+    .faq-resposta {
+        width: 25rem;
+    }
+
+    /* Section Informações */
+    #informacoes {
+        padding-bottom: 6%;
+    }
+
+    /* Footer */
+    footer {
+    padding: 3% 7%;
+}
+}
 
 /* Configuração para uma "animação" quando o menu abrir */
 @keyframes descerMenu {
