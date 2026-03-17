@@ -47,7 +47,6 @@ O projeto tem como objetivo desenvolver uma solução web para fortalecer a pres
 Este repositório reúne os materiais e registros do projeto, incluindo:
 
 - documentação do projeto;
-- arquivos referentes à Sprint 1;
 - código-fonte do MVP desenvolvido;
 - materiais de apoio ao desenvolvimento;
 - registros de acompanhamento do projeto.
