@@ -1,1 +1,53 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/PgCp-DlW)
+# Central da Estampa
+
+Projeto desenvolvido na disciplina de **Projeto Integrador** do curso de **Tecnologia em Sistemas para Internet** do **Instituto Federal de Brasília (IFB)**.
+
+A proposta do projeto é desenvolver um **site vitrine** para a empresa **Central da Estampa**, com o objetivo de apresentar a marca, seus produtos e serviços de forma mais organizada, acessível e profissional no ambiente digital.
+
+## 📌 Informações básicas do projeto
+
+- **Cliente:** Central da Estampa
+- **Curso:** Tecnologia em Sistemas para Internet
+- **Disciplina:** Projeto Integrador
+- **Instituição:** Instituto Federal de Brasília (IFB)
+- **Semestre:** 2026/1
+- **Tipo de projeto:** Site vitrine
+- **Status do projeto:** Em desenvolvimento
+
+## 🔗 Links do projeto
+
+- **Documentação online (Google Docs):** [(https://docs.google.com/document/d/1-AKPzeRTxZuPpzMKsx2S2nNY16ULRphtfrfXHs2d_YA/edit?usp=sharing)]
+- **Quadro Kanban do projeto:** [https://github.com/orgs/infocbra/projects/66/views/1]
+- **Protótipo no Figma:** [https://www.figma.com/design/Uoyu3NwoFTZixzXuepCK6A/PI2---Central-Da-Estampa?node-id=0-1&t=BKi6JHuFYQS6emOb-1]
+- **Repositório no GitHub:** [https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2]
+- **Versão publicada do projeto:** [https://vigilant-couscous-k5l1nkn.pages.github.io/]
+
+## 🎯 Objetivo do projeto
+
+O projeto tem como objetivo desenvolver uma solução web para fortalecer a presença digital da **Central da Estampa**, facilitando a divulgação de seus produtos e serviços, melhorando a organização das informações e tornando o contato com os clientes mais prático.
+
+## 🛠️ Tecnologias utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Git
+- GitHub
+- Figma
+
+## 👥 Equipe
+
+- **Ana Caren Martins**
+- **Camilla Marianny Lima Chaves**
+- **Isabella Cristina Cordeiro de Assis**
+- **Yngrid dos Santos Paiva**
+
+## 📂 Organização do repositório
+
+Este repositório reúne os materiais e registros do projeto, incluindo:
+
+- documentação do projeto;
+- arquivos referentes à Sprint 1;
+- código-fonte do MVP desenvolvido;
+- materiais de apoio ao desenvolvimento;
+- registros de acompanhamento do projeto.
