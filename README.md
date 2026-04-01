@@ -21,10 +21,19 @@ A proposta do projeto é desenvolver um **site vitrine** para a empresa **Centra
 - **Protótipo no Figma:** [https://www.figma.com/design/Uoyu3NwoFTZixzXuepCK6A/PI2---Central-Da-Estampa?node-id=0-1&t=BKi6JHuFYQS6emOb-1]
 - **Repositório no GitHub:** [https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2]
 - **Versão publicada do projeto:** [https://vigilant-couscous-k5l1nkn.pages.github.io/]
+- - **Formulário de pesquisa com usuários finais:** [https://forms.gle/rc4iJYLD5ix1a7BY8]
 
 ## 🎯 Objetivo do projeto
 
 O projeto tem como objetivo desenvolver uma solução web para fortalecer a presença digital da **Central da Estampa**, facilitando a divulgação de seus produtos e serviços, melhorando a organização das informações e tornando o contato com os clientes mais prático.
+
+## 🔄 Evolução do projeto
+
+### Sprint 1
+Na Sprint 1, a equipe realizou o planejamento inicial do projeto, com o levantamento do contexto do cliente e a definição do escopo. Foram produzidos os primeiros artefatos de documentação e configurado o repositório no GitHub, incluindo a estrutura de pastas, o quadro Kanban e o protótipo inicial no Figma.
+
+### Sprint 2
+Na Sprint 2, o foco foi a **coleta de requisitos**. A equipe aplicou questionários estruturados como técnica de levantamento, sendo um instrumento direcionado à cliente (e equipe) e outro aos usuários finais do site.
 
 ## 🛠️ Tecnologias utilizadas
 
