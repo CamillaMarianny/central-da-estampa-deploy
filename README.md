@@ -16,12 +16,15 @@ A proposta do projeto é desenvolver um **site vitrine** para a empresa **Centra
 
 ## 🔗 Links do projeto
 
-- **Documentação online (Google Docs):** [(https://docs.google.com/document/d/1-AKPzeRTxZuPpzMKsx2S2nNY16ULRphtfrfXHs2d_YA/edit?usp=sharing)]
-- **Quadro Kanban do projeto:** [https://github.com/orgs/infocbra/projects/66/views/1]
-- **Protótipo no Figma:** [https://www.figma.com/design/Uoyu3NwoFTZixzXuepCK6A/PI2---Central-Da-Estampa?node-id=0-1&t=BKi6JHuFYQS6emOb-1]
-- **Repositório no GitHub:** [https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2]
-- **Versão publicada do projeto:** [https://vigilant-couscous-k5l1nkn.pages.github.io/]
-- - **Formulário de pesquisa com usuários finais:** [https://forms.gle/rc4iJYLD5ix1a7BY8]
+- **Documentação online (Google Docs):** [Acessar documentação](https://docs.google.com/document/d/1-AKPzeRTxZuPpzMKsx2S2nNY16ULRphtfrfXHs2d_YA/edit?usp=sharing)
+- **Quadro Kanban do projeto:** [Acessar Kanban](https://github.com/orgs/infocbra/projects/66/views/1)
+- **Protótipo no Figma:** [Acessar protótipo](https://www.figma.com/design/Uoyu3NwoFTZixzXuepCK6A/PI2---Central-Da-Estampa?node-id=0-1&t=BKi6JHuFYQS6emOb-1)
+- **Repositório no GitHub:** [Acessar repositório](https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2)
+- **Versão publicada do projeto:** [Acessar site](https://vigilant-couscous-k5l1nkn.pages.github.io/)
+- **Questionário com a cliente:** [Acessar formulário](https://forms.gle/6g9vWUbLjnm4kani7)
+- **Respostas do questionário com a cliente:** [Acessar planilha](https://docs.google.com/spreadsheets/d/15vxYvTd6Rm8BjKW9Ra6M_GQ4B1fXejH-4HhT-1bBXB4/edit?usp=sharing)
+- **Questionário com os usuários finais:** [Acessar formulário](https://forms.gle/rc4iJYLD5ix1a7BY8)
+- **Respostas do questionário com os usuários finais:** [Acessar planilha](https://docs.google.com/spreadsheets/d/1ekf-6cJwlIq_Q251GbHwm7rZKdnVtk382y9L0WSywcQ/edit?usp=sharing)
 
 ## 🎯 Objetivo do projeto
 
