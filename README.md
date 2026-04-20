@@ -38,6 +38,9 @@ Na Sprint 1, a equipe realizou o planejamento inicial do projeto, com o levantam
 ### Sprint 2
 Na Sprint 2, o foco foi a **coleta de requisitos**. A equipe aplicou questionários estruturados como técnica de levantamento, sendo um instrumento direcionado à cliente (e equipe) e outro aos usuários finais do site.
 
+### Sprint 3 
+Na Sprint 3, foram utilizados os resultados obtidos com a coleta de requisitos realizada na Sprint passada, juntamente com as informações passadas através das reuniões com a cliente e o briefing do projeto, para a estruturação dos **requisitos funcionais e não funcionais** do site da Central da Estampa.
+
 ## 🛠️ Tecnologias utilizadas
 
 - HTML5
