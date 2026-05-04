@@ -41,6 +41,9 @@ Na Sprint 2, o foco foi a **coleta de requisitos**. A equipe aplicou questionár
 ### Sprint 3 
 Na Sprint 3, foram utilizados os resultados obtidos com a coleta de requisitos realizada na Sprint passada, juntamente com as informações passadas através das reuniões com a cliente e o briefing do projeto, para a estruturação dos **requisitos funcionais e não funcionais** do site da Central da Estampa.
 
+### Sprint 4
+Na Sprint 4, foram elaborados os casos de uso do sistema, bem como o diagrama de casos de uso, contemplando todos os requisitos funcionais definidos. Além disso, foram desenvolvidas as especificações detalhadas de cada caso de uso, descrevendo as interações entre o usuário e o sistema, incluindo fluxos principais, alternativos e de exceção.
+ 
 ## 🛠️ Tecnologias utilizadas
 
 - HTML5
