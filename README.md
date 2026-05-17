@@ -43,6 +43,10 @@ Na Sprint 3, foram utilizados os resultados obtidos com a coleta de requisitos r
 
 ### Sprint 4
 Na Sprint 4, foram elaborados os casos de uso do sistema, bem como o diagrama de casos de uso, contemplando todos os requisitos funcionais definidos. Além disso, foram desenvolvidas as especificações detalhadas de cada caso de uso, descrevendo as interações entre o usuário e o sistema, incluindo fluxos principais, alternativos e de exceção.
+
+### Sprint 5
+Na Sprint 5, foi realizada a revisão e validação dos casos de uso em relação aos protótipos desenvolvidos, garantindo a correspondência entre as funcionalidades especificadas e as respectivas telas do sistema. Também foi incorporada à documentação a nova prototipação da solução proposta para este semestre, refletindo as melhorias e ajustes realizados no layout e na navegação da aplicação.
+Os protótipos elaborados no primeiro semestre foram preservados e transferidos para os apêndices do relatório, de modo a manter o histórico da evolução do projeto sem comprometer a organização do documento principal.
  
 ## 🛠️ Tecnologias utilizadas
 
