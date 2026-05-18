@@ -1,0 +1,84 @@
+/****** TELAS MENORES QUE 580PX ******/
+@media (max-width: 580px) {
+    /* Nav */
+    .nav-logo {
+        height: 3.5rem;
+    }
+
+    /* Section Destaques */
+    #destaques,
+    #clientes,
+    #faq {
+        padding-top: 6%;
+    }
+
+    p {
+        font-size: 1.15rem;
+    }
+
+    .produtos-card {
+        padding-bottom: 1rem;
+    }
+
+    /* Section Clientes */
+    #clientes {
+        gap: 2rem;
+    }
+
+    .clientes-container {
+        gap: 2.5rem;
+    }
+
+    .cliente-card {
+        height: auto;
+        height: 16rem;
+        padding-bottom: 5rem;
+    }
+
+    /* Section Faq */
+    .faq-pergunta {
+        width: 13rem;
+    }
+
+    .faq-resposta {
+        width: 13rem;
+    }
+
+    /* Section Informações */
+    #informacoes {
+        padding-bottom: 6%;
+    }
+
+    /* Footer */
+    footer {
+        padding: 3% 7%;
+    }
+}
+
+/****** TELAS MENORES QUE 380PX ******/
+@media (max-width: 380px) {
+
+    /* Nav */
+    .nav-logo {
+        height: 3rem;
+    }
+
+    /* Section Clientes */
+    .cliente-card {
+        height: 20rem;
+    }
+
+    /* Section Faq */
+    .faq-pergunta {
+        width: 10rem;
+    }
+
+    .faq-resposta {
+        width: 10rem;
+    }
+
+    /* Section Informações */
+    #informacoes {
+        padding-bottom: 6%;
+    }
+}

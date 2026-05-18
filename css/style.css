@@ -1079,93 +1079,6 @@ footer p {
     }
 }
 
-/****** TELAS MENORES QUE 580PX ******/
-@media (max-width: 580px) {
-
-    /* Nav */
-    .nav-logo {
-        height: 3.5rem;
-    }
-
-    /* Section Destaques */
-    #destaques,
-    #clientes,
-    #faq {
-        padding-top: 6%;
-    }
-
-    p {
-        font-size: 1.15rem;
-    }
-
-    .produtos-card {
-        padding-bottom: 1rem;
-    }
-
-    /* Section Clientes */
-    #clientes {
-        gap: 2rem;
-    }
-
-    .clientes-container {
-        gap: 2.5rem;
-    }
-
-    .cliente-card {
-        height: auto;
-        height: 16rem;
-        padding-bottom: 5rem;
-    }
-
-    /* Section Faq */
-    .faq-pergunta {
-        width: 13rem;
-    }
-
-    .faq-resposta {
-        width: 13rem;
-    }
-
-    /* Section Informações */
-    #informacoes {
-        padding-bottom: 6%;
-    }
-
-    /* Footer */
-    footer {
-        padding: 3% 7%;
-    }
-}
-
-/****** TELAS MENORES QUE 380PX ******/
-@media (max-width: 380px) {
-
-    /* Nav */
-    .nav-logo {
-        height: 3rem;
-    }
-
-    /* Section Clientes */
-    .cliente-card {
-        height: 20rem;
-    }
-
-    /* Section Faq */
-    .faq-pergunta {
-        width: 10rem;
-    }
-
-    .faq-resposta {
-        width: 10rem;
-    }
-
-    /* Section Informações */
-    #informacoes {
-        padding-bottom: 6%;
-    }
-}
-
-
 /* Configuração para uma "animação" quando o menu abrir */
 @keyframes descerMenu {
     from {
@@ -1179,7 +1092,7 @@ footer p {
     }
 }
 
-/* ========== CATÁLOGO ========== */
+/* ========== PRODUTOS ========== */
 .catalogo-main {
     padding: 4% 7%;
 }
@@ -1326,30 +1239,8 @@ footer p {
     background-color: #a8360b;
 }
 
-/* Responsividade Básica para o Catálogo */
-@media (max-width: 1200px) {
-    .produtos-lista {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-@media (max-width: 900px) {
-    .catalogo-container {
-        flex-direction: column;
-    }
-    .filtro-card {
-        width: 100%;
-    }
-    .produtos-lista {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .catalogo-subtitle {
-        max-width: 100%;
-    }
-}
-@media (max-width: 600px) {
-    .produtos-lista {
-        grid-template-columns: 1fr;
-    }
+.page-atual {
+    color: #D1450F;
 }
 
 /* ========== DETALHAMENTO DO PRODUTO ========== */
@@ -1692,28 +1583,4 @@ footer p {
 .material-desc {
     font: 400 0.75rem 'Open Sans', sans-serif;
     color: #333;
-}
-
-/* Responsividade Básica para Detalhamento */
-@media (max-width: 900px) {
-    .detalhe-container {
-        flex-direction: column;
-    }
-    .detalhe-left, .detalhe-right {
-        width: 100%;
-        flex: none;
-    }
-}
-@media (max-width: 600px) {
-    .detalhe-images {
-        flex-direction: column;
-    }
-    .detalhe-thumbnails {
-        flex-direction: row;
-        width: 100%;
-        justify-content: center;
-    }
-    .detalhe-thumbnails img {
-        width: 80px;
-    }
 }
