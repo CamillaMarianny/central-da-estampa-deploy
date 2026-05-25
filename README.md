@@ -47,6 +47,9 @@ Na Sprint 4, foram elaborados os casos de uso do sistema, bem como o diagrama de
 ### Sprint 5
 Na Sprint 5, foi realizada a revisão e validação dos casos de uso em relação aos protótipos desenvolvidos, garantindo a correspondência entre as funcionalidades especificadas e as respectivas telas do sistema. Também foi incorporada à documentação a nova prototipação da solução proposta para este semestre, refletindo as melhorias e ajustes realizados no layout e na navegação da aplicação.
 Os protótipos elaborados no primeiro semestre foram preservados e transferidos para os apêndices do relatório, de modo a manter o histórico da evolução do projeto sem comprometer a organização do documento principal.
+
+### Sprint 6
+Na Sprint 6, foram realizadas a elaboração do Modelo Entidade-Relacionamento (MER), representando graficamente as entidades, atributos e relacionamentos identificados nos requisitos do sistema, e o Modelo Físico do Banco de Dados, contendo a definição das tabelas, chaves primárias, chaves estrangeiras e demais restrições necessárias para a implementação da base de dados. Além disso, foram desenvolvidos os dicionários de dados, documentando detalhadamente os atributos de cada tabela, seus tipos, tamanhos, restrições e descrições, com o objetivo de facilitar o desenvolvimento e a manutenção do sistema.
  
 ## 🛠️ Tecnologias utilizadas
 
