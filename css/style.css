@@ -541,7 +541,8 @@ details[open] .faq-resposta {
 
 .loc-desc-logo {
     flex: 1;
-    min-width: 300px;
+    min-width: 18.75rem;
+    max-width: 23.125rem;
 }
 
 #img-info-logo {
@@ -580,9 +581,9 @@ details[open] .faq-resposta {
     padding-top: 0.5rem;
 }
 
-#mapa {
+#mapa-root {
     flex: 1.5;
-    width: 66.5%;
+    width: 50rem;
     height: 22rem;
 }
 

@@ -9,8 +9,12 @@
         content="Central da Estampa - Soluções em Estamparia e Sublimação para Empresas e Eventos.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Central da Estampa</title>
+    <link rel="shortcut icon" href="img/favi-icon.png" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/media.css">
+
+    <!-- CSS para que a API do mapa funcione -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 
     <!-- Imports do react para que funcione sem a necessidade de migrar o código inteiro para o React -->
     <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
@@ -259,8 +263,7 @@
                             </div>
                         </div>
                     </div>
-                    <img src="img/provisorio-lugar_do_mapa-central_da_estampa.png"
-                        alt="Imagem provisória - Mapa Ilustrativo Localização Central da Estampa" id="mapa">
+                    <div id="mapa-root"></div>
                 </div>
                 <div class="info-section">
                     <div class="info-card">
@@ -336,5 +339,9 @@
     <div id="footer-root" data-path="./"></div>
     <!-- O código dessa parte foi mudado para um arquivo JS React -->
     <script type="text/babel" src="js/componentes.js"></script>
+
+    <!-- Script para que a API de mapa funcione -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="js/map.js"></script>
 </body>
 </html>
