@@ -1,141 +1,218 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="author" content="Central da Estampa">
     <meta name="keywords"
         content="Estamparia,Sublimação,Impressão Digital,Camisetas Personalizadas,Brindes Corporativos">
-    <meta name="descripition"
-        content="Central da Estampa - Soluções em Estamparia e Sublimação para Empresas e Eventos.">
+    <meta name="description" content="Central da Estampa - Catálogo de Produtos.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central da Estampa</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <title>Catálogo - Central da Estampa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/media.css">
 
+    <!-- Imports do react para que funcione sem a necessidade de migrar o código inteiro para o React -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
 <body>
-   <header>
-        <div class="header-left">
-            <img src="img/nova_logo-central_da_estampa.jpg" alt="Logo Central da Estampa" class="nav-logo">
-            <nav>
-                <a class="a-navbar" href="#inicio">INÍCIO</a>
-                <a class="a-navbar" href="sobre.html">SOBRE</a>
-                <a class="a-navbar" href="#produtos">PRODUTOS</a>
-                <a class="a-navbar" href="#portifolio">PORTIFÓLIO</a>
-                <a class="a-navbar" href="3d">3D</a>
-            </nav>
-        </div>
-        <div class="header-right">
-            <div class="orcamento">
-                <a href="https://wa.me/5561993401162?text=Olá,%20gostaria%20de%20um%20orçamento." target="_blank"
-                    rel="noopener noreferrer" class="a-orcamento">Orçamento</a>
-            </div>
-            <div class="menu-icons">
-                <svg xmlns="http://www.w3.org/2000/svg" class="header-icon" viewBox="0 -960 960 960" width="24px"
-                    fill="#000">
-                    <path
-                        d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z" />
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="header-icon" viewBox="0 -960 960 960" width="24px"
-                    fill="#000">
-                    <path
-                        d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z" />
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="header-icon" viewBox="0 -960 960 960" width="24px"
-                    fill="#000">
-                    <path
-                        d="M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z" />
-                </svg>
-            </div>
-        </div>
-    </header>
-    <main>
-        <h1></h1>
-        <p></p>
-        <div class="catalago-container">
-            <div class="filtro-card">
-                <div class="filtro-text">
-                    svg
-                    <h2></h2>
+    <!-- Âncora que chama o react -->
+    <div id="header-root" data-path="./"></div>
+    <!-- data-path="./" define o caminho para os arquivos do React -->
+    <!-- O código dessa parte foi mudado para um arquivo JS React -->
+
+    <main class="catalogo-main">
+        <h1 class="catalogo-title">PRODUTOS</h1>
+        <p class="catalogo-subtitle">Encontre a base ideal para a sua ideia. Navegue pelos nossos<br>produtos prontos
+            para personalização e dê vida à sua arte.</p>
+
+        <div class="catalogo-container">
+            <aside class="filtro-card">
+                <div class="filtro-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#010B40">
+                        <path
+                            d="M3 4c0-.55.45-1 1-1h16c.55 0 1 .45 1 1v2c0 .28-.11.53-.29.71L15 12.41V20c0 .55-.45 1-1 1h-4c-.55 0-1-.45-1-1v-7.59L3.29 6.71C3.11 6.53 3 6.28 3 6V4z" />
+                    </svg>
+                    <h2>Categoria</h2>
                 </div>
-                <div class="filtro-opcoes">
-                    <label>
-                        <input type="checkbox" name="categoria" value="camisetas">
-                    </label>
-                    <label>
-                        <input type="checkbox" name="categoria" value="canecas">
-                    </label>
-                    <label>
-                        <input type="checkbox" name="categoria" value="bolsa-mochila">
-                    </label>
-                    <label>
-                        <input type="checkbox" name="categoria" value="ecobag">
-                    </label>
-                    <label>
-                        <input type="checkbox" name="categoria" value="placa-de-mesa-mdf">
-                    </label>
-                </div>
-            </div>
-            <div class="produtos-lista">
-                <div class="produtos-card">
-                    <img src="" alt="">
-                    <div class="card-text">
-                        <h2></h2>
-                        <p></p>
-                        <p></p>
-                        <a href="produtos-detalhe.html"><button></button></a>
-                        <button></button>
+                <ul class="filtro-lista">
+                    <li class="ativo">Todas as categorias</li>
+                    <li>Azulejo de Mesa</li>
+                    <li>Bloco de Notas</li>
+                    <li>Bolsa Mochila</li>
+                    <li>Caneca</li>
+                    <li>Camisas</li>
+                    <li>Ecobag</li>
+                    <li>Placa de Mesa MDF</li>
+                </ul>
+            </aside>
+
+            <section class="produtos-lista">
+                <!-- 1. Azulejo de Mesa -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <a href=""><img src="img/azulejo-de-mesa.jpg" alt="Azulejo de Mesa" class="produto-img"></a>
+                    
+                    </div>
+                    <div class="produto-info">
+                        <h3>Azulejo de Mesa</h3>
+                        <p>Com suporte 15x15.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
                     </div>
                 </div>
-                <div class="produtos-card">
-                    <img src="" alt="">
-                    <div class="card-text">
-                        <h2></h2>
-                        <p></p>
-                        <p></p>
-                        <button></button>
-                        <button></button>
+
+                <!-- 2. Bloco de Notas -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/bloco-de-notas.jpg" alt="Bloco de Notas" class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Bloco de Notas</h3>
+                        <p>Capa Kraft e folhas<br>autocolantes.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
                     </div>
                 </div>
-                <div class="produtos-card">
-                    <img src="" alt="">
-                    <div class="card-text">
-                        <h2></h2>
-                        <p></p>
-                        <p></p>
-                        <button></button>
-                        <button></button>
+
+                <!-- 3. Bolsa mochila -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <a href="pages/bolsa-mochila.html"><img src="img/imagem_ilustrativa_bolsa_mochila_01-central_da_estampa.jpg" alt="Bolsa mochila"
+                            class="produto-img"></a>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Bolsa mochila</h3>
+                        <p>Malha Oxford resistente.<br>Mínimo: 45 unidades.</p>
+                        <div class="produto-botoes">
+                            <button><a href="pages/bolsa-mochila.html" class="btn-ver-mais">Ver mais</a></button>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
                     </div>
                 </div>
-                <div class="produtos-card">
-                    <img src="" alt="">
-                    <div class="card-text">
-                        <h2></h2>
-                        <p></p>
-                        <p></p>
-                        <button></button>
-                        <button></button>
+
+                <!-- 4. Caneca Branca -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/imagem_ilustrativa_caneca-central_da_estampa.jpg" alt="Caneca Branca"
+                            class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Caneca Branca</h3>
+                        <p>Porcelana premium 325ml.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
                     </div>
                 </div>
-                <div class="produtos-card">
-                    <img src="" alt="">
-                    <div class="card-text">
-                        <h2></h2>
-                        <p></p>
-                        <p></p>
-                        <button></button>
-                        <button></button>
+
+                <!-- 5. Camisa Gola Padre -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/camisa-gola-padre.jpg" alt="Camisa Gola Padre" class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Camisa Gola Padre</h3>
+                        <p>Elegância moderna.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+                <!-- 6. Camisa Gola Polo -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/imagem_ilustrativa_camisa_gola_polo_01-central_da_estampa.jpg"
+                            alt="Camisa Gola Polo" class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Camisa Gola Polo</h3>
+                        <p>Elegância e durabilidade.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Camisa Manga Curta -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/imagem_ilustrativa_camisas_basica_01-central_da_estampa.jpg"
+                            alt="Camisa Manga Curta" class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Camisa Manga Curta</h3>
+                        <p>Malha fria anti-pilling.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="camisa-manga-curta.html" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Camisa Manga Longa -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/camisa-manga-longa.jpg" alt="Camisa Manga Longa" class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Camisa Manga Longa</h3>
+                        <p>Proteção UV50 e secagem<br>rápida.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Ecobag -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/imagem_ilustrativa_ecobag_01-central_da_estampa.jpg" alt="Ecobag"
+                            class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Ecobag</h3>
+                        <p>Tecido acetinado 25x35.<br>Mínimo: 10 unidades.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Placa de Mesa MDF -->
+                <div class="produto-card">
+                    <div class="produto-img-container">
+                        <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg"
+                            alt="Placa de Mesa MDF" class="produto-img">
+                    </div>
+                    <div class="produto-info">
+                        <h3>Placa de Mesa MDF</h3>
+                        <p>Para QR Code.<br>Varejo e Atacado.</p>
+                        <div class="produto-botoes">
+                            <a href="#" class="btn-ver-mais">Ver mais</a>
+                            <a href="#" class="btn-compre-aqui">Compre aqui</a>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
         </div>
     </main>
-    <footer>
-        <div class="copyright">
-            <p>© 2025 Central da Estampa. Todos os direitos reservados.</p>
-            <p>Desenvolvido por Grupo 8</p>
-        </div>
-    </footer>
-</body>
 
+    <!-- Âncora que chama o react -->
+    <div id="footer-root" data-path="./"></div>
+    <!-- O código dessa parte foi mudado para um arquivo JS React -->
+    <script type="text/babel" src="js/componentes.js"></script>
+</body>
 </html>
