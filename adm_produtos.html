@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Central da Estampa - Painel de Controle de Produtos.">
+    <title>Produtos - Central da Estampa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="adm-body">
+    <!-- Top Header -->
+    <header class="adm-header">
+        <div class="adm-header-left">
+            <img src="img/nova_logo-central_da_estampa.jpg" alt="Logo Central da Estampa" class="adm-logo">
+        </div>
+        <div class="adm-header-right">
+            <div class="adm-user-menu">
+                <a href="#" class="adm-menu-trigger">Sair <span class="caret">▼</span></a>
+                <div class="adm-dropdown-menu">
+                    <a href="index.html">Ir para o site</a>
+                    <a href="adm_login.html">Desconectar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <!-- Sidebar -->
+        <aside class="adm-sidebar">
+            <div class="adm-profile">
+                <div class="profile-pic-wrapper">
+                    <!-- Avatar Circular -->
+                    <div class="profile-avatar"></div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name-wrapper">
+                        <span class="profile-name">Usuário</span>
+                        <span class="caret">▼</span>
+                    </div>
+                    <span class="profile-role">Cargo</span>
+                </div>
+            </div>
+
+            <nav class="adm-nav">
+                <a href="adm_estatisticas.html" class="adm-nav-item">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="M280-280h80v-400h-80v400Zm160 0h80v-240h-80v240Zm160 0h80v-320h-80v320ZM120-120v-80h720v80H120Z"/>
+                    </svg>
+                    Estatisticas
+                </a>
+                <a href="adm_produtos.html" class="adm-nav-item active">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="M280-120q-33 0-56.5-23.5T200-200V-600q0-33 23.5-56.5T280-680h400q33 0 56.5 23.5T760-600v400q0 33-23.5 56.5T680-120H280Zm0-80h400v-400H280v400Zm200-120q50 0 85-35t35-85H400q0 50 35 85t85 35ZM280-200v-400 400Z"/>
+                    </svg>
+                    Produtos
+                </a>
+                <a href="#" class="adm-nav-item">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="M320-240h480v-80H320v80Zm0-160h480v-80H320v80Zm0-160h480v-80H320v80ZM160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320q17 0 28.5 11.5T200-280q0 17-11.5 28.5T160-240Zm0-160q-17 0-28.5-11.5T120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 17-11.5 28.5T160-400Zm0-160q-17 0-28.5-11.5T120-600q0-17 11.5-28.5T160-640q17 0 28.5 11.5T200-600q0 17-11.5 28.5T160-560Z"/>
+                    </svg>
+                    Pedidos
+                </a>
+                <a href="#" class="adm-nav-item">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="m370-80-16-128q-19-5-39-15t-35-24l-119 50L78-368l105-78q-2-10-2-20t2-20L78-564l82-142 119 50q16-14 35-24t39-15l16-128h164l16 128q19 5 39 15t35 24l119-50 82 142-105 78q2 10 2 20t-2 20l105 78-82 142-119-50q-16 14-35 24t-39 15L526-80H370Zm80-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/>
+                    </svg>
+                    Configurações
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="adm-main">
+            <section class="adm-section">
+                <h2 class="section-title">Produtos Atuais</h2>
+                <div class="table-responsive">
+                    <table class="adm-table">
+                        <thead>
+                            <tr>
+                                <th></th> <!-- Imagem -->
+                                <th></th> <!-- Nome -->
+                                <th align="center">ID</th>
+                                <th align="left">Descrição</th>
+                                <th align="center">Tamanhos</th>
+                                <th align="center">Cores</th>
+                                <th align="left">Categoria</th>
+                                <th></th> <!-- Ações -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Azulejo de Mesa -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Azulejo de Mesa" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Azulejo de Mesa</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Bloco de Notas -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Bloco de Notas" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Bloco de Notas</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Bolsa Mochila -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Bolsa Mochila" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Bolsa Mochila</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Caneca Branca -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Caneca Branca" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Caneca Branca</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Camisa Gola Padre -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Camisa Gola Padre" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Camisa Gola Padre</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Camisa Gola Polo -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Camisa Gola Polo" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Camisa Gola Polo</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Camisa Manga Curta -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Camisa Manga Curta" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Camisa Manga Curta</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Camisa Manga Longa -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Camisa Manga Longa" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Camisa Manga Longa</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Ecobag -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Ecobag" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Ecobag</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Placa de Mesa MDF -->
+                            <tr>
+                                <td align="center">
+                                    <img src="img/imagem_ilustrativa_placa_de_mesa_mdf_01-central_da_estampa.jpg" alt="Placa de Mesa MDF" class="table-product-img">
+                                </td>
+                                <td align="center"><span class="table-product-name">Placa de Mesa MDF</span></td>
+                                <td align="center">#00</td>
+                                <td align="left">Lorem ipsum</td>
+                                <td align="center">15x15</td>
+                                <td align="center">Branco</td>
+                                <td align="left">Azulejo de Mesa</td>
+                                <td align="right">
+                                    <div class="table-actions-cell">
+                                        <svg class="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+                                        </svg>
+                                        <svg class="action-icon delete-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                                            <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/>
+                                        </svg>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

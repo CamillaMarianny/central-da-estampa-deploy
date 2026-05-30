@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Central da Estampa - Estatísticas e Painel Administrativo.">
+    <title>Estatísticas - Central da Estampa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="adm-body">
+    <!-- Top Header -->
+    <header class="adm-header">
+        <div class="adm-header-left">
+            <img src="img/nova_logo-central_da_estampa.jpg" alt="Logo Central da Estampa" class="adm-logo">
+        </div>
+        <div class="adm-header-right">
+            <div class="adm-user-menu">
+                <a href="#" class="adm-menu-trigger">Sair <span class="caret">▼</span></a>
+                <div class="adm-dropdown-menu">
+                    <a href="index.html">Ir para o site</a>
+                    <a href="adm_login.html">Desconectar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <!-- Sidebar -->
+        <aside class="adm-sidebar">
+            <div class="adm-profile">
+                <div class="profile-pic-wrapper">
+                    <!-- Avatar Circular -->
+                    <div class="profile-avatar"></div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name-wrapper">
+                        <span class="profile-name">Usuário</span>
+                        <span class="caret">▼</span>
+                    </div>
+                    <span class="profile-role">Cargo</span>
+                </div>
+            </div>
+
+            <nav class="adm-nav">
+                <a href="adm_estatisticas.html" class="adm-nav-item active">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="M280-280h80v-400h-80v400Zm160 0h80v-240h-80v240Zm160 0h80v-320h-80v320ZM120-120v-80h720v80H120Z"/>
+                    </svg>
+                    Estatisticas
+                </a>
+                <a href="#" class="adm-nav-item">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="M280-120q-33 0-56.5-23.5T200-200V-600q0-33 23.5-56.5T280-680h400q33 0 56.5 23.5T760-600v400q0 33-23.5 56.5T680-120H280Zm0-80h400v-400H280v400Zm200-120q50 0 85-35t35-85H400q0 50 35 85t85 35ZM280-200v-400 400Z"/>
+                    </svg>
+                    Produtos
+                </a>
+                <a href="#" class="adm-nav-item">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="M320-240h480v-80H320v80Zm0-160h480v-80H320v80Zm0-160h480v-80H320v80ZM160-240q-17 0-28.5-11.5T120-280q0-17 11.5-28.5T160-320q17 0 28.5 11.5T200-280q0 17-11.5 28.5T160-240Zm0-160q-17 0-28.5-11.5T120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 17-11.5 28.5T160-400Zm0-160q-17 0-28.5-11.5T120-600q0-17 11.5-28.5T160-640q17 0 28.5 11.5T200-600q0 17-11.5 28.5T160-560Z"/>
+                    </svg>
+                    Pedidos
+                </a>
+                <a href="#" class="adm-nav-item">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
+                        <path d="m370-80-16-128q-19-5-39-15t-35-24l-119 50L78-368l105-78q-2-10-2-20t2-20L78-564l82-142 119 50q16-14 35-24t39-15l16-128h164l16 128q19 5 39 15t35 24l119-50 82 142-105 78q2 10 2 20t-2 20l105 78-82 142-119-50q-16 14-35 24t-39 15L526-80H370Zm80-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/>
+                    </svg>
+                    Configurações
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="adm-main">
+            <!-- Section 1: Quantidade de Produtos -->
+            <section class="adm-section">
+                <h2 class="section-title">Quantidade de Produtos</h2>
+                <div class="stat-cards">
+                    <!-- Card 1 -->
+                    <div class="stat-card">
+                        <div class="stat-card-left">
+                            <div class="stat-icon-bg">
+                                <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#010B40"><path d="M480-120 160-280V-600l320-160 320 160v320L480-120Zm0-94 240-120v-193L480-413 240-533v193l240 120Zm0-279 231-117-231-115-231 115 231 117ZM240-334v-193 193Zm480 0v-193 193Z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-right">
+                            <span class="stat-card-title">TOTAL DE PRODUTOS</span>
+                            <span class="stat-card-value">0.000</span>
+                            <span class="stat-card-trend">▲ 0,0%</span>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="stat-card">
+                        <div class="stat-card-left">
+                            <div class="stat-icon-bg">
+                                <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#010B40"><path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Zm0-320Z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-right">
+                            <span class="stat-card-title">TOTAL DE PRODUTOS</span>
+                            <span class="stat-card-value">0.000</span>
+                            <span class="stat-card-trend">▲ 0,0%</span>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="stat-card">
+                        <div class="stat-card-left">
+                            <div class="stat-icon-bg">
+                                <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#010B40"><path d="M784-512 512-784q-11-11-25.5-15.5T457-804H160q-33 0-56.5 23.5T80-724v297q0 15 4.5 29.5T100-372l272 272q11 11 26 15.5t30 4.5q15 0 29.5-4.5T484 316l300-300q11-11 15.5-25t4.5-29.5q0-15-4.5-29.5T784-512ZM428-128 156-400v-297h297l272 272-297 297Zm-188-432q25 0 42.5-17.5T300-620q0-25-17.5-42.5T240-680q-25 0-42.5 17.5T180-620q0 25 17.5 42.5T240-560Z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-card-right">
+                            <span class="stat-card-title">TOTAL DE PRODUTOS</span>
+                            <span class="stat-card-value">0.000</span>
+                            <span class="stat-card-trend">▲ 0,0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Distribuição por Categoria -->
+            <section class="adm-section">
+                <h2 class="section-title">Distribuição por Categoria</h2>
+                <div class="chart-box">
+                    <div class="chart-y-axis">
+                        <span>100</span>
+                        <span>80</span>
+                        <span>60</span>
+                        <span>40</span>
+                        <span>20</span>
+                        <span>0</span>
+                    </div>
+                    <div class="chart-content">
+                        <!-- Linhas de grade de fundo -->
+                        <div class="chart-gridlines">
+                            <div class="gridline"></div>
+                            <div class="gridline"></div>
+                            <div class="gridline"></div>
+                            <div class="gridline"></div>
+                            <div class="gridline"></div>
+                            <div class="gridline"></div>
+                        </div>
+                        
+                        <!-- Barras do Gráfico -->
+                        <div class="chart-bars">
+                            <!-- Azulejo de Mesa -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 55%;" title="2020: 55"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 85%;" title="2021: 85"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 38%;" title="2022: 38"></div>
+                                </div>
+                                <span class="bar-label">Azulejo de Mesa</span>
+                            </div>
+                            
+                            <!-- Bloco de Notas -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 85%;" title="2020: 85"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 10%;" title="2021: 10"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 48%;" title="2022: 48"></div>
+                                </div>
+                                <span class="bar-label">Bloco de Notas</span>
+                            </div>
+                            
+                            <!-- Bolsa Mochila -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 50%;" title="2020: 50"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 49%;" title="2021: 49"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 46%;" title="2022: 46"></div>
+                                </div>
+                                <span class="bar-label">Bolsa Mochila</span>
+                            </div>
+                            
+                            <!-- Caneca -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 66%;" title="2020: 66"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 63%;" title="2021: 63"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 94%;" title="2022: 94"></div>
+                                </div>
+                                <span class="bar-label">Caneca</span>
+                            </div>
+                            
+                            <!-- Camisas -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 38%;" title="2020: 38"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 11%;" title="2021: 11"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 65%;" title="2022: 65"></div>
+                                </div>
+                                <span class="bar-label">Camisas</span>
+                            </div>
+                            
+                            <!-- Ecobag -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 64%;" title="2020: 64"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 48%;" title="2021: 48"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 70%;" title="2022: 70"></div>
+                                </div>
+                                <span class="bar-label">Ecobag</span>
+                            </div>
+                            
+                            <!-- Placa de Mesa -->
+                            <div class="bar-group">
+                                <div class="bars-container">
+                                    <div class="chart-bar bar-purple" style="height: 27%;" title="2020: 27"></div>
+                                    <div class="chart-bar bar-salmon" style="height: 82%;" title="2021: 82"></div>
+                                    <div class="chart-bar bar-cyan" style="height: 82%;" title="2022: 82"></div>
+                                </div>
+                                <span class="bar-label">Placa de Mesa</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Legenda -->
+                    <div class="chart-legend">
+                        <div class="legend-item"><span class="legend-color purple"></span> 2020</div>
+                        <div class="legend-item"><span class="legend-color salmon"></span> 2021</div>
+                        <div class="legend-item"><span class="legend-color cyan"></span> 2022</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Organização de produtos por categoria -->
+            <section class="adm-section">
+                <h2 class="section-title">Organização de produtos por categoria</h2>
+                <div class="table-responsive">
+                    <table class="adm-table">
+                        <thead>
+                            <tr>
+                                <th align="left">Categoria</th>
+                                <th align="center">Total de produtos</th>
+                                <th align="center">Pedidos Mensais</th>
+                                <th align="right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Azulejo de Mesa -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Z"/></svg>
+                                        <span>Azulejo de Mesa</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-alto">Alto</span></td>
+                            </tr>
+                            
+                            <!-- Bloco de Notas -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-920h320l240 240v520q0 33-23.5 56.5T720-80H240Zm280-560v-200H240v640h480v-440H520Z"/></svg>
+                                        <span>Bloco de Notas</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-medio">Médio</span></td>
+                            </tr>
+                            
+                            <!-- Bolsa Mochila -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-80q-33 0-56.5-23.5T200-160v-367q-31-15-45.5-44.5T140-640q0-50 35-85t85-35h440q50 0 85 35t35 85q0 39-14.5 68.5T760-527v367q0 33-23.5 56.5T680-80H280Zm0-80h400v-280H280v280Zm200-360q25 0 42.5-17.5T540-580q0-25-17.5-42.5T480-640q-25 0-42.5 17.5T420-580q0 25 17.5 42.5T480-520Z"/></svg>
+                                        <span>Bolsa Mochila</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-baixo">Baixo</span></td>
+                            </tr>
+                            
+                            <!-- Caneca -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-120q-33 0-56.5-23.5T120-200v-440q0-33 23.5-56.5T200-720h400v320q66 0 113 47t47 113q0 66-47 113t-113 47H200Zm0-80h400v-80h120q33 0 56.5-23.5T800-360q0-33-23.5-56.5T720-440H600v-200H200v440Z"/></svg>
+                                        <span>Caneca</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-alto">Alto</span></td>
+                            </tr>
+                            
+                            <!-- Camisas -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-800q-27 0-47-11.5T200-844L44-688l56 94 100-60v474q0 33 23.5 56.5T280-100h400q33 0 56.5-23.5T760-180v-474l100 60 56-94L760-844q-13 20-33 31.5t-47 11.5H580q0 42-29 71t-71 29q-42 0-71-29t-29-71H280Z"/></svg>
+                                        <span>Camisas</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-alto">Alto</span></td>
+                            </tr>
+                            
+                            <!-- Ecobag -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-80q-33 0-56.5-23.5T200-160v-480q0-33 23.5-56.5T280-760h80q0-83 58.5-141.5T500-960q83 0 141.5 58.5T700-760h80q33 0 56.5 23.5T860-640v480q0 33-23.5 56.5T780-80H280Zm0-80h500v-480H280v480Zm160-560h120q0-41-29-70.5T500-880q-42 0-71 29.5T440-720Z"/></svg>
+                                        <span>Ecobag</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-alto">Alto</span></td>
+                            </tr>
+                            
+                            <!-- Placa de Mesa -->
+                            <tr>
+                                <td align="left">
+                                    <div class="table-category-cell">
+                                        <svg class="table-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M120-120v-80h720v80H120Zm80-160v-400h560v400H200Z"/></svg>
+                                        <span>Placa de Mesa</span>
+                                    </div>
+                                </td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="center" class="table-num">0000</td>
+                                <td align="right"><span class="badge badge-alto">Alto</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

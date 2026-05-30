@@ -762,7 +762,7 @@ footer p {
 
 .service-inner-left {
     background-color: #e6eff87b;
-    margin: 0  3% 4% 9%;
+    margin: 0 3% 4% 9%;
     padding: 3%;
     display: grid;
     grid-template-columns: 2fr 2fr;
@@ -827,7 +827,7 @@ footer p {
 
 .service-inner-right {
     background-color: #e6eff87b;
-    margin: 0  9% 4% 3%;
+    margin: 0 9% 4% 3%;
     padding: 3%;
     display: grid;
     grid-template-columns: 2fr 2fr;
@@ -1297,7 +1297,8 @@ footer p {
     gap: 0.5rem;
 }
 
-.btn-ver-mais, .btn-compre-aqui {
+.btn-ver-mais,
+.btn-compre-aqui {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1332,20 +1333,25 @@ footer p {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
 @media (max-width: 900px) {
     .catalogo-container {
         flex-direction: column;
     }
+
     .filtro-card {
         width: 100%;
     }
+
     .produtos-lista {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .catalogo-subtitle {
         max-width: 100%;
     }
 }
+
 @media (max-width: 600px) {
     .produtos-lista {
         grid-template-columns: 1fr;
@@ -1499,7 +1505,7 @@ footer p {
 
 .cor-circle.ativo {
     border: 2px solid #0080FF;
-    box-shadow: 0 0 5px rgba(0,128,255,0.5);
+    box-shadow: 0 0 5px rgba(0, 128, 255, 0.5);
 }
 
 .tabela-medidas {
@@ -1699,21 +1705,940 @@ footer p {
     .detalhe-container {
         flex-direction: column;
     }
-    .detalhe-left, .detalhe-right {
+
+    .detalhe-left,
+    .detalhe-right {
         width: 100%;
         flex: none;
     }
 }
+
 @media (max-width: 600px) {
     .detalhe-images {
         flex-direction: column;
     }
+
     .detalhe-thumbnails {
         flex-direction: row;
         width: 100%;
         justify-content: center;
     }
+
     .detalhe-thumbnails img {
         width: 80px;
     }
+}
+
+/* ========== LOGIN ADMINISTRATIVO ========== */
+.login-body {
+    background-color: #000000;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Open Sans', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Decorative background circles */
+.decor-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.decor-top-left {
+    top: -150px;
+    left: -150px;
+    width: 350px;
+    height: 350px;
+    border: 2.5px solid #D1450F;
+    animation: floatTopLeft 12s ease-in-out infinite;
+}
+
+.decor-bottom-right {
+    bottom: -150px;
+    right: -150px;
+    width: 400px;
+    height: 400px;
+    border: 2.5px solid #0080FF;
+    animation: floatBottomRight 15s ease-in-out infinite;
+}
+
+@keyframes floatTopLeft {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-10px, 15px) scale(1.03);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+@keyframes floatBottomRight {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(15px, -10px) scale(1.02);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+/* Container */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* Logo */
+.logo-wrapper {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.login-logo {
+    max-width: 220px;
+    height: auto;
+    display: block;
+}
+
+/* Card */
+.login-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
+}
+
+.login-title {
+    font: 700 2.2rem 'Montserrat', sans-serif;
+    color: #000000;
+    margin: 0 0 0.5rem 0;
+    text-align: left;
+}
+
+.login-subtitle {
+    font: 300 0.95rem 'Open Sans', sans-serif;
+    font-style: italic;
+    color: #666666;
+    margin: 0 0 2.5rem 0;
+    text-align: left;
+}
+
+/* Form Groups */
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 2.2rem;
+    width: 100%;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.6rem 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    outline: none;
+    font: 400 1.1rem 'Open Sans', sans-serif;
+    color: #000000;
+    box-sizing: border-box;
+}
+
+/* Custom underline with gradient */
+.input-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #D1450F, #0080FF);
+    transition: height 0.2s ease;
+}
+
+.input-group input:focus~.input-line {
+    height: 3px;
+}
+
+.input-group label {
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    color: #888888;
+    font: 400 1.1rem 'Open Sans', sans-serif;
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* Float label up when active/focused */
+.input-group input:focus~label,
+.input-group input:not(:placeholder-shown)~label {
+    top: -1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888888;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    gap: 0.5rem;
+}
+
+.remember-me input {
+    display: none;
+}
+
+.checkbox-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #010B40;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.2s ease;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.remember-me input:checked+.checkbox-custom {
+    background-color: #010B40;
+}
+
+.checkbox-custom::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 4.5px;
+    top: 1px;
+    width: 4.5px;
+    height: 8.5px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.remember-me input:checked+.checkbox-custom::after {
+    display: block;
+}
+
+.remember-text {
+    font: 600 0.9rem 'Open Sans', sans-serif;
+    color: #010B40;
+}
+
+.forgot-password {
+    font: 600 0.9rem 'Open Sans', sans-serif;
+    color: #333333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+    color: #D1450F;
+}
+
+/* Login Button */
+.btn-login {
+    background-color: #010B40;
+    color: #ffffff;
+    font: 700 1.1rem 'Montserrat', sans-serif;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(1, 11, 64, 0.3);
+}
+
+.btn-login:hover {
+    background-color: #081765;
+    box-shadow: 0 6px 16px rgba(1, 11, 64, 0.4);
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+/* Responsiveness */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .decor-top-left {
+        width: 250px;
+        height: 250px;
+        top: -100px;
+        left: -100px;
+    }
+
+    .decor-bottom-right {
+        width: 280px;
+        height: 280px;
+        bottom: -100px;
+        right: -100px;
+    }
+
+    .login-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* ========== PAINEL ADMINISTRATIVO (DASHBOARD) ========== */
+.adm-body {
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.adm-header {
+    background-color: #000000;
+    height: 70px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #222;
+}
+
+.adm-logo {
+    height: 3.5rem;
+    display: block;
+}
+
+/* User Menu & Dropdown */
+.adm-header-right {
+    display: flex;
+    align-items: center;
+}
+
+.adm-user-menu {
+    position: relative;
+}
+
+.adm-menu-trigger {
+    color: #ffffff;
+    font: 700 1rem 'Montserrat', sans-serif;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+.adm-menu-trigger:hover {
+    color: #D1450F;
+}
+
+.caret {
+    font-size: 0.65rem;
+    color: inherit;
+}
+
+.adm-dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 0.5rem;
+    background-color: #111111;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    width: 150px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 1100;
+}
+
+.adm-dropdown-menu a {
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    display: block;
+    font-size: 0.85rem;
+    font-family: 'Open Sans', sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-dropdown-menu a:hover {
+    background-color: #D1450F;
+    color: #ffffff;
+}
+
+.adm-user-menu:hover .adm-dropdown-menu {
+    display: block;
+}
+
+/* Layout Grid */
+.adm-layout {
+    display: flex;
+    flex: 1;
+    margin-top: 70px;
+    /* offset for fixed header */
+    min-height: calc(100vh - 70px);
+}
+
+/* Sidebar */
+.adm-sidebar {
+    width: 250px;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    z-index: 990;
+    border-right: 1px solid #111;
+}
+
+/* Profile Section */
+.adm-profile {
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid #222222;
+}
+
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #8c6262;
+    /* matches mockup dark rose/brown color */
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+}
+
+.profile-name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font: 700 1.05rem 'Montserrat', sans-serif;
+}
+
+.profile-role {
+    font: 300 0.85rem 'Open Sans', sans-serif;
+    color: #aaaaaa;
+    margin-top: 0.2rem;
+}
+
+/* Nav links in Sidebar */
+.adm-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.adm-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    color: #dddddd;
+    text-decoration: none;
+    font: 600 1rem 'Montserrat', sans-serif;
+    border-bottom: 1px solid #222222;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: currentColor;
+}
+
+.adm-nav-item:hover {
+    background-color: #111111;
+    color: #D1450F;
+}
+
+.adm-nav-item.active {
+    background-color: #111111;
+    color: #ffffff;
+    border-left: 4px solid #D1450F;
+}
+
+/* Main Content Area */
+.adm-main {
+    flex: 1;
+    margin-left: 250px;
+    /* space for sidebar */
+    padding: 2.5rem;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.adm-section {
+    margin-bottom: 3.5rem;
+}
+
+.section-title {
+    font: 700 1.6rem 'Montserrat', sans-serif;
+    color: #000000;
+    margin-bottom: 1.8rem;
+    text-align: left;
+}
+
+/* Stat Cards */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.stat-card {
+    background-color: #EBF3FC;
+    /* Light bluish-gray */
+    border-radius: 8px;
+    padding: 1.5rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-icon-bg {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    fill: #010B40;
+    /* Dark navy */
+}
+
+.stat-card-right {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.stat-card-title {
+    font: 700 0.8rem 'Montserrat', sans-serif;
+    color: #444444;
+    letter-spacing: 0.5px;
+}
+
+.stat-card-value {
+    font: 700 1.8rem 'Montserrat', sans-serif;
+    color: #000000;
+    margin: 0.2rem 0;
+}
+
+.stat-card-trend {
+    font: 400 0.75rem 'Open Sans', sans-serif;
+    color: #888888;
+}
+
+/* Chart Container & Pure CSS Bar Chart */
+.chart-box {
+    background-color: #13131e;
+    /* dark theme graph background */
+    border-radius: 6px;
+    padding: 2rem;
+    height: 380px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: 1fr 30px;
+    gap: 1rem 0.5rem;
+    position: relative;
+}
+
+.chart-y-axis {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-right: 12px;
+    color: #7a829a;
+    font: 600 0.8rem 'Open Sans', sans-serif;
+    height: calc(100% - 25px);
+    /* align with grid lines */
+}
+
+.chart-content {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    height: 100%;
+}
+
+.chart-gridlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 25px;
+    /* align with axis */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gridline {
+    width: 100%;
+    height: 1px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.chart-bars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 2;
+    height: 100%;
+}
+
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 13%;
+    height: 100%;
+}
+
+.bars-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: calc(100% - 25px);
+    /* reserve space for bottom labels */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 2px;
+}
+
+.chart-bar {
+    width: 14px;
+    border-radius: 3px 3px 0 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.chart-bar:hover {
+    opacity: 0.85;
+    transform: scaleY(1.03);
+}
+
+/* Colors for bars */
+.bar-purple {
+    background-color: #7266d8;
+}
+
+.bar-salmon {
+    background-color: #d97474;
+}
+
+.bar-cyan {
+    background-color: #3dabc6;
+}
+
+.bar-label {
+    color: #7a829a;
+    font: 600 0.65rem 'Open Sans', sans-serif;
+    margin-top: 8px;
+    text-align: center;
+    white-space: nowrap;
+    transform: rotate(25deg);
+    transform-origin: top center;
+}
+
+/* Chart Legend */
+.chart-legend {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.legend-item {
+    color: #7a829a;
+    font: 600 0.8rem 'Open Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.legend-color.purple {
+    background-color: #7266d8;
+}
+
+.legend-color.salmon {
+    background-color: #d97474;
+}
+
+.legend-color.cyan {
+    background-color: #3dabc6;
+}
+
+/* Table styles */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    box-sizing: border-box;
+}
+
+.adm-table th {
+    font: 700 1rem 'Montserrat', sans-serif;
+    color: #000000;
+    padding: 1.2rem 1rem;
+    border-bottom: 2.5px solid #000000;
+}
+
+.adm-table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1.5px solid #e2e8f0;
+    font-family: 'Open Sans', sans-serif;
+    color: #333333;
+    vertical-align: middle;
+}
+
+.adm-table tr:hover td {
+    background-color: #f7fafc;
+}
+
+.table-category-cell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.table-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: #000000;
+    flex-shrink: 0;
+}
+
+.table-category-cell span {
+    font: 600 1rem 'Open Sans', sans-serif;
+    color: #000000;
+}
+
+.table-num {
+    font-size: 1rem;
+}
+
+/* Badges */
+.badge {
+    padding: 0.35rem 1.2rem;
+    border-radius: 20px;
+    font: 700 0.85rem 'Montserrat', sans-serif;
+    color: #ffffff;
+    display: inline-block;
+    text-align: center;
+    min-width: 75px;
+}
+
+.badge-alto {
+    background-color: #d93838;
+    /* Red badge */
+}
+
+.badge-medio {
+    background-color: #e2b13c;
+    /* Yellow badge */
+}
+
+.badge-baixo {
+    background-color: #00916e;
+    /* Green badge */
+}
+
+/* Responsive Styles for Dashboard */
+@media (max-width: 1024px) {
+    .stat-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .adm-layout {
+        flex-direction: column;
+    }
+
+    .adm-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        bottom: auto;
+        border-right: none;
+        border-bottom: 1px solid #222;
+    }
+
+    .adm-main {
+        margin-left: 0;
+        padding: 1.5rem;
+    }
+
+    .stat-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-box {
+        height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        padding: 1rem;
+    }
+
+    .chart-y-axis {
+        display: none;
+        /* Hide Y-axis labels on mobile to save space */
+    }
+
+    .chart-content {
+        grid-column: 1;
+        height: 250px;
+    }
+
+    .chart-bars {
+        overflow-x: auto;
+        padding-bottom: 15px;
+    }
+
+    .bar-group {
+        min-width: 60px;
+    }
+
+    .bar-label {
+        font-size: 0.6rem;
+    }
+
+    .chart-legend {
+        grid-column: 1;
+        grid-row: 3;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+/* Product Table Specifics */
+.table-product-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    display: block;
+}
+
+.table-product-name {
+    font-weight: 600;
+    color: #000000;
+}
+
+.table-actions-cell {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+}
+
+.action-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.action-icon:hover {
+    transform: scale(1.1);
+}
+
+.edit-icon:hover {
+    color: #0080FF;
+    /* Blue for edit */
+}
+
+.delete-icon:hover {
+    color: #d93838;
+    /* Red for delete */
 }
