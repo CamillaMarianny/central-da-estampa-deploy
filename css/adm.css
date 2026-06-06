@@ -182,20 +182,102 @@
 
 
 /****** ESTASTISTICAS ******/
-.adm-header {
+/* =========================================
+   CAIXAS DE SELEÇÃO (Header e Perfil)
+========================================= */
+.adm-select-box {
+    background-color: transparent;
+    color: var(--color-white);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    border: 1px solid transparent;
+}
+
+/* Fundo escuro para a listagem de opções nativa do navegador */
+.adm-select-box option {
     background-color: var(--color-black);
-    height: 80px;
+    color: var(--color-white);
+    font-weight: normal;
+}
+
+/* Ajustes finos especificamente para o select do Perfil */
+.profile-select {
+    padding: 2px 6px; /* Mais enxuto para caber do lado da foto */
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+    margin-left: -6px; /* Alinha a caixinha perfeitamente com o texto "Cargo" abaixo dela */
+    border-color: #000;
+}
+
+
+
+/* =========================================
+   ESTRUTURA MESTRE (Dashboard Clássico)
+========================================= */
+
+/* Container global: Sidebar na esquerda, resto na direita */
+.adm-wrapper {
     display: flex;
-    justify-content: space-between;
+    flex-direction: row; 
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Trava o layout para a rolagem ser só no conteúdo */
+}
+
+/* Coluna da direita: Header no topo, Conteúdo embaixo */
+.adm-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar: Altura 100% travada na esquerda */
+.adm-sidebar {
+    width: 280px;
+    min-width: 280px;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100%;
+}
+
+/* =========================================
+   LOGO E HEADER
+========================================= */
+
+/* Onde o Logo fica (dentro da sidebar) */
+.adm-logo-wrapper {
+    height: 80px; /* Mesma altura exata do header */
+    display: flex;
     align-items: center;
-    padding: 0 40px;
-    color: var(--text-light);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    justify-content: center;
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.1); */
 }
 
 .adm-logo {
     height: 60px;
+    width: auto;
     object-fit: contain;
+}
+
+/* Header (Sair) */
+.adm-header {
+    background-color: var(--color-black);
+    height: 80px;
+    display: flex;
+    justify-content: flex-end; /* Empurra o botão sair para a direita */
+    align-items: center;
+    padding: 0 40px;
+    color: var(--text-light);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
 }
 
 .adm-user-menu a {
@@ -207,53 +289,48 @@
     gap: 8px;
 }
 
-.adm-layout {
-    display: flex;
-    flex: 1;
-}
-
-.adm-sidebar {
-    width: 280px;
-    background-color: var(--color-black);
-    color: var(--color-white);
-    display: flex;
-    flex-direction: column;
-    padding: 40px 0;
-    flex-shrink: 0;
-    min-height: calc(100vh - 80px);
-}
-
+/* =========================================
+   ÁREA DO PERFIL
+========================================= */
 .adm-profile {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
     gap: 15px;
-    margin-bottom: 40px;
-    padding: 0 20px;
-    text-align: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    padding-bottom: 30px;
+    margin-top: 30px; /* Respiro após a linha do logo */
+    margin-bottom: 30px;
+    padding: 0 20px 30px 25px;
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.2); */
 }
 
 .profile-avatar {
-    width: 120px;
-    height: 120px;
+    width: 65px;
+    height: 65px;
     border-radius: 50%;
-    background-color: #885f5f; /* Cor exata do avatar do Figma */
+    background-color: #885f5f;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
 }
 
 .profile-name-wrapper {
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    gap: 6px;
+    color: var(--color-white);
 }
 
 .profile-role {
-    font-size: 0.9rem;
-    color: var(--color-gray-light);
+    font-size: 0.85rem;
+    color: #8c8c8c;
+    margin-top: 2px;
 }
 
 .adm-nav {
@@ -432,20 +509,20 @@
 
 /* BADGES DE STATUS (Pílulas coloridas) */
 .badge {
-    padding: 8px 25px;
+    padding: 6px 20px;
     border-radius: 30px;
     color: #fff;
     font-weight: bold;
     font-size: 0.9rem;
     text-transform: capitalize;
     display: inline-block;
-    min-width: 100px;
+    min-width: 90px;
     text-align: center;
 }
 
-.badge-alto { background-color: var(--color-alto); }
-.badge-medio { background-color: var(--color-medio); }
-.badge-baixo { background-color: var(--color-baixo); }
+.badge-alto { background-color: #db3434; }
+.badge-medio { background-color: #eab308; }
+.badge-baixo { background-color: #22c55e; }
 
 
 
