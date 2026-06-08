@@ -10,7 +10,7 @@ function LoginAdmin() {
     const fazerLogin = (evento) => {
         evento.preventDefault(); // Serve, unicamente, para evitar o recarregamento padrão da página
 
-        // Simula uma validação por Banco de Dados
+        // Simula uma validação por Banco de Dados - Temporário
         if (email === 'admin@admin.com' && password === '123456') {
             // Com o email e senha corretos ele muda para a página seguinte quando aperta Entrar
             window.location.href = 'adm_estatisticas.html';
@@ -24,7 +24,7 @@ function LoginAdmin() {
     // Visual da página
     return (
         <div className="login-body">
-            {/* Elementos decorativos de fundo */}
+            {/* Elementos puramente decorativos — círculos posicionados via CSS */}
             <div className="decor-circle decor-top-left"></div>
             <div className="decor-circle decor-bottom-right"></div>
 
@@ -39,25 +39,26 @@ function LoginAdmin() {
                     <h1 className="login-title">Admin Login</h1>
                     <p className="login-subtitle">Entre com suas credenciais</p>
 
-                    {/* Alerta de erro renderizado condicionalmente */}
+                    {/* Alerta de erro renderizado condicionalmente (Só aparece no DOM) */}
                     {erro && (
-                        <div style={{ color: '#c62828', backgroundColor: '#ffebee', padding: '12px', borderRadius: '6px', marginBottom: '20px', textAlign: 'center', fontSize: '14px', fontWeight: 'bold' }}>
+                        <div className="alerta-erro">
                             {erro}
                         </div>
                     )}
 
                     <form className="login-form" onSubmit={fazerLogin}>
                         <div className="input-group">
+                            {/* Inputs controlados - O valor a ser exibido no campo vem do status do react, q qualuqer digitação do usuario atualiza o campo */}
                             <input
                                 type="email"
                                 id="email"
                                 name="email"
                                 required
-                                placeholder=" "
+                                placeholder=" " // Utilizado para ativiar o efeito de label flutuante do CSS
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
-                            <label htmlFor="email">Email</label>
+                            <label htmlFor="email" className="label-form">Email</label>
                             <span className="input-line"></span>
                         </div>
 
@@ -71,7 +72,7 @@ function LoginAdmin() {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
-                            <label htmlFor="password">Senha</label>
+                            <label htmlFor="password" className="label-form">Senha</label>
                             <span className="input-line"></span>
                         </div>
 
@@ -95,111 +96,166 @@ function LoginAdmin() {
 /*================ ADM-ESTATISTICAS ================*/
 /* Função especifica da área de estatísticas da área do administrador */
 function EstatisticasAdmin() {
-    const [menuSairAberto, setMenuSairAberto] = React.useState(false);
-
-    // Cálculos automatizados para os Cards
+    /* --- QUANTIDADE DE PRODUTOS --- */
+    // Simulação de dados atuais com o dados do "banco de dados" (dadosProdutos)
     const qtdTotalProdutos = dadosProdutos.reduce((acc, item) => acc + item.total, 0);
-    const qtdPedidosMensais = dadosProdutos.reduce((acc, item) => acc + item.pedidos, 0);
+    const qtdOrcamentosEnviados = 124; // Futuro: Substituir por cliques no botão de WhatsApp/Orçamento
+    const qtdItensNoCarrinho = dadosProdutos.reduce((acc, item) => acc + item.pedidos, 0);
 
-    // 2. INTEGRAÇÃO DA API REST DO CHART.JS
+    /* - Simulação de dados comparativos com os dados do mês anterior para funcionamento dos percentuais dos cards
+    - Futuro: A ser substituido com a implementação de back-end
+    - */
+    const qtdProdutosAnterior = 200;
+    const qtdOrcamentosAnterior = 195;
+    const qtdItensAnterior = 400;
+
+    /* Com os dados atuais e do mês anterior tem a criação de uma função para calcular a tendência de crescimento ou queda, retornando o valor percentual, a cor e o ícone correspondente */
+    const calcularTendencia = (atual, anterior) => {
+        if (anterior === 0) return { valor: "0,0", cor: "#888", icone: "—" };
+
+        const diferenca = ((atual - anterior) / anterior) * 100;
+        const valorFormatado = Math.abs(diferenca).toFixed(1).replace('.', ','); // Serve para que o valor sempre seja positivo
+
+        if (diferenca > 0) {
+            return { valor: valorFormatado, classe: "tendencia-alta", icone: "▲" }; // Alta
+        } else if (diferenca < 0) {
+            return { valor: valorFormatado, classe: "tendencia-baixa", icone: "▼" }; // Queda
+        } else {
+            return { valor: "0,0", classe: "tendencia-estavel", icone: "—" }; // Estavel
+        }
+    };
+
+    // Calculando a tendência individual de cada card
+    const tendProdutos = calcularTendencia(qtdTotalProdutos, qtdProdutosAnterior);
+    const tendOrcamentos = calcularTendencia(qtdOrcamentosEnviados, qtdOrcamentosAnterior);
+    const tendItens = calcularTendencia(qtdItensNoCarrinho, qtdItensAnterior);
+
+    /* --- DISTRIBUIÇÃO POR CATEGORIA - GRÁFICO --- */
+    /* - Uso da API Chart.js para criar um gráfico de barras comparando as categorias de produtos ao longo dos anos
+    - O useEffect é utilizado para garantir que o código do gráfico seja executado apenas uma vez, após a renderização inicial do componente - fazendo que já exista um canvas no DOM para o Chart.js usar como base para desenhar o gráfico */
     React.useEffect(() => {
         const ctx = document.getElementById('meuGraficoAPI');
-        if (!ctx) return;
+        if (!ctx) return; // Sai silenciosamente se o canvas não existir na página, sem quebrar
 
-        // Separando os dados do array para alimentar os datasets da API
+        // O map() percorre o banco de dados e separa cada campo em seu próprio array. Esses arrays são usados para alimentar os dados do gráfico.
         const labelsCategorias = dadosProdutos.map(item => item.categoria);
         const dados2020 = dadosProdutos.map(item => item.bar2020);
         const dados2021 = dadosProdutos.map(item => item.bar2021);
         const dados2022 = dadosProdutos.map(item => item.bar2022);
 
+        // Leitura das variaveis do variable.css antes de montar o gráfico
+        const styles = getComputedStyle(document.documentElement);
+        const cor2020 = styles.getPropertyValue('--chart-cor-2020').trim();
+        const cor2021 = styles.getPropertyValue('--chart-cor-2021').trim();
+        const cor2022 = styles.getPropertyValue('--chart-cor-2022').trim();
+        const corTickY = styles.getPropertyValue('--chart-tick-color').trim();
+        const corTickX = styles.getPropertyValue('--chart-tick-color-x').trim();
+        const corGrid = styles.getPropertyValue('--chart-grid-color').trim();
+
+        // Montagem do gráfico
         const chart = new Chart(ctx, {
-            type: 'bar',
+            type: 'bar', // tipo do gráfico
             data: {
                 labels: labelsCategorias,
                 datasets: [
-                    { label: '2020', data: dados2020, backgroundColor: '#8979ff', borderRadius: 4 },
-                    { label: '2021', data: dados2021, backgroundColor: '#ff928a', borderRadius: 4 },
-                    { label: '2022', data: dados2022, backgroundColor: '#3cc3df', borderRadius: 4 }
+                    { label: '2020', data: dados2020, backgroundColor: cor2020, borderRadius: 4 },
+                    { label: '2021', data: dados2021, backgroundColor: cor2021, borderRadius: 4 },
+                    { label: '2022', data: dados2022, backgroundColor: cor2022, borderRadius: 4 }
                 ]
             },
             options: {
-                responsive: true,
-                maintainAspectRatio: false,
+                responsive: true,            // Redimensiona automaticamente com o container pai.
+                maintainAspectRatio: false,  // Ignora a proporção padrão do Chart.js e respeita ad o CSS
                 scales: {
-                    y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#333', font: { weight: 'bold' } } },
-                    x: { grid: { display: false }, ticks: { color: '#000', font: { weight: 'bold' } } }
+                    y: {
+                        beginAtZero: true,  // Força o eixo Y a começar do zero para o gráfico não começar em num valor alto
+                        grid: { color: corGrid },
+                        ticks: { color: corTickY, font: { weight: 'bold' } }
+                    },
+                    x: {
+                        grid: { display: false }, // Remove as linhas verticais de grade — deixa mais limpo.
+                        ticks: { color: corTickX, font: { weight: 'bold' } }
+                    }
                 },
                 plugins: {
-                    legend: { labels: { color: '#000', font: { weight: 'bold' } } }
+                    legend: { labels: { color: corTickX, font: { weight: 'bold' } } }
                 }
             }
         });
 
         return () => chart.destroy();
+        /* é uma função de limpeza, o React executa isso quando o componente sai da tela. Sem ele o gráfico continuaria existindo mesmo que a gente navegasse para outra página, e se voltasse para essa página, um novo gráfico seria criado em cima do antigo, causando erros e lentidão. O destroy() é uma função nativa do Chart.js que remove o gráfico do canvas e libera os recursos associados a ele, garantindo que não haja vazamento de memória ou conflitos visuais. */
     }, []);
 
-    const toggleMenu = (e) => {
-        e.preventDefault();
-        setMenuSairAberto(!menuSairAberto);
-    };
-
+    // Visual da página
     return (
         <LayoutAdmin paginaAtiva="estatisticas">
             <section className="adm-section">
                 <h2 className="section-title">Quantidade de Produtos</h2>
                 <div className="stat-cards">
-                    {/* Card 1 */}
                     <div className="stat-card">
                         <div className="stat-card-left">
                             <div className="stat-icon-bg">
-                                <svg className="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#010B40"><path d="M480-120 160-280V-600l320-160 320 160v320L480-120Zm0-94 240-120v-193L480-413 240-533v193l240 120Zm0-279 231-117-231-115-231 115 231 117ZM240-334v-193 193Zm480 0v-193 193Z" /></svg>
+                                <svg className="stat-icon" viewBox="0 0 65 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M28.8889 71.2292V38.1875L0 21.4861V50.4653C0 51.7894 0.315972 52.9931 0.947917 54.0764C1.57986 55.1597 2.46759 56.0324 3.61111 56.6944L28.8889 71.2292ZM36.1111 71.2292L61.3889 56.6944C62.5324 56.0324 63.4201 55.1597 64.0521 54.0764C64.684 52.9931 65 51.7894 65 50.4653V21.4861L36.1111 38.1875V71.2292ZM50.4653 21.5764L61.1181 15.3472L36.1111 0.993056C34.9676 0.331019 33.7639 0 32.5 0C31.2361 0 30.0324 0.331019 28.8889 0.993056L21.7569 5.05556L50.4653 21.5764ZM32.5 31.9583L43.2431 25.8194L14.625 9.20833L3.79167 15.4375L32.5 31.9583Z" fill="currentColor" />
+                                </svg>
                             </div>
                         </div>
                         <div className="stat-card-right">
                             <span className="stat-card-title">TOTAL DE PRODUTOS</span>
                             <span className="stat-card-value">{qtdTotalProdutos}</span>
-                            <span className="stat-card-trend">▲ 0,0%</span>
+                            <span className={`stat-card-trend ${tendProdutos.classe}`}>
+                                {tendProdutos.icone} {tendProdutos.valor}%
+                            </span>
                         </div>
                     </div>
-                    {/* Card 2 */}
+
                     <div className="stat-card">
                         <div className="stat-card-left">
                             <div className="stat-icon-bg">
-                                <svg className="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#010B40"><path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Zm0-320Z" /></svg>
+                                <svg className="stat-icon" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M32.5 0C14.56 0 0 14.56 0 32.5C0 50.44 14.56 65 32.5 65C50.44 65 65 50.44 65 32.5C65 14.56 50.44 0 32.5 0ZM26 48.75L9.75 32.5L14.3325 27.9175L26 39.5525L50.6675 14.885L55.25 19.5L26 48.75Z" fill="currentColor" />
+                                </svg>
                             </div>
                         </div>
                         <div className="stat-card-right">
-                            <span className="stat-card-title">TOTAL DE PRODUTOS</span>
-                            <span className="stat-card-value">{qtdPedidosMensais}</span>
-                            <span className="stat-card-trend">▲ 0,0%</span>
+                            <span className="stat-card-title">ORÇAMENTOS ENVIADOS</span>
+                            <span className="stat-card-value">{qtdOrcamentosEnviados}</span>
+                            <span className={`stat-card-trend ${tendOrcamentos.classe}`}>
+                                {tendOrcamentos.icone} {tendOrcamentos.valor}%
+                            </span>
                         </div>
                     </div>
-                    {/* Card 3 */}
+
+
                     <div className="stat-card">
                         <div className="stat-card-left">
                             <div className="stat-icon-bg">
-                                <svg className="stat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#010B40"><path d="M784-512 512-784q-11-11-25.5-15.5T457-804H160q-33 0-56.5 23.5T80-724v297q0 15 4.5 29.5T100-372l272 272q11 11 26 15.5t30 4.5q15 0 29.5-4.5T484 316l300-300q11-11 15.5-25t4.5-29.5q0-15-4.5-29.5T784-512ZM428-128 156-400v-297h297l272 272-297 297Zm-188-432q25 0 42.5-17.5T300-620q0-25-17.5-42.5T240-680q-25 0-42.5 17.5T180-620q0 25 17.5 42.5T240-560Z" /></svg>
+                                <svg className="stat-icon" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0.0618137 30.9598C-0.227783 33.0757 0.503046 35.3014 2.17908 36.8649L29.7195 62.5099C32.4712 65.0769 36.7995 64.9508 39.3665 62.1991L62.7028 37.1836C65.2698 34.4319 65.0954 30.1052 62.3437 27.5382L34.85 1.8432C33.1739 0.279669 30.9029 -0.295001 28.8122 0.14068L3.50524 5.35223L0.0618137 30.9598Z" fill="currentColor" />
+                                </svg>
                             </div>
                         </div>
                         <div className="stat-card-right">
-                            <span className="stat-card-title">TOTAL DE PRODUTOS</span>
-                            <span className="stat-card-value">0.000</span>
-                            <span className="stat-card-trend">▲ 0,0%</span>
+                            <span className="stat-card-title">ITENS EM CARRINHOS</span>
+                            <span className="stat-card-value">{qtdItensNoCarrinho}</span>
+                            <span className={`stat-card-trend ${tendItens.classe}`}>
+                                {tendItens.icone} {tendItens.valor}%
+                            </span>
                         </div>
                     </div>
+
                 </div>
             </section>
 
-            {/* Section 2: Distribuição por Categoria (AQUI MUDOU PARA CARREGAR A API) */}
+
             <section className="adm-section">
                 <h2 className="section-title">Distribuição por Categoria</h2>
-                {/* A caixa branca original agora abriga o Canvas da API de Gráficos */}
                 <div className="chart-box" style={{ position: 'relative', height: '400px', width: '100%' }}>
                     <canvas id="meuGraficoAPI"></canvas>
                 </div>
             </section>
 
-            {/* Section 3: Organização de produtos por categoria */}
             <section className="adm-section">
                 <h2 className="section-title">Organização de produtos por categoria</h2>
                 <div className="table-responsive">
@@ -208,13 +264,13 @@ function EstatisticasAdmin() {
                             <tr>
                                 <th align="left">Categoria</th>
                                 <th align="center">Total de produtos</th>
-                                <th align="center">Pedidos Mensais</th>
+                                <th align="center">Itens no Carrinho</th>
                                 <th align="right">Status</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {/* É EXATAMENTE AQUI QUE VOCÊ COLA O CÓDIGO NOVO, SUBSTITUINDO O ANTIGO MAP */}
                             {dadosProdutos.map((item, index) => {
+                                // GERAÇÃO AUTOMÁTICA DE STATUS BASEADO NO VOLUME DE INTERESSE
                                 let statusTexto = "";
                                 let classeBadge = "";
 
@@ -246,55 +302,52 @@ function EstatisticasAdmin() {
                                 );
                             })}
                         </tbody>
-
                     </table>
                 </div>
             </section>
+
         </LayoutAdmin>
     );
 }
 
 /*================ ADM-PRODUTOS ================*/
+/* Função especifica da área de produtos da área do administrador */
 function ProdutosAdmin() {
-    // 1. TRANSFORMANDO A LISTA GLOBAL EM UM ESTADO DO REACT
-    // Puxamos a lista inicial lá do database.js e colocamos no useState
+    /* Pega as informações da lista inicial lá do database.js e coloca no useState para que a tabela seja redenrizada com os dados do banco, e para que a gente possa atualizar a tela dinamicamente quando fizer alterações na lista de produtos */
     const [produtos, setProdutos] = React.useState(window.listaProdutos);
 
-    // 2. FUNÇÃO DE DELETAR
+    /* FUNÇÃO PARA DELETAR PRODUTO */
     const deletarProduto = (idParaDeletar) => {
         // Exibe um alerta do navegador pedindo confirmação
         const confirmacao = window.confirm("Tem certeza que deseja excluir este produto?");
-        
+
         if (confirmacao) {
             // O filter cria uma nova lista ignorando o item que tem o ID igual ao que queremos deletar
             const novaLista = produtos.filter(produto => produto.id !== idParaDeletar);
-            
+
             // Avisa o React para atualizar a tela com a nova lista
             setProdutos(novaLista);
-            
-            // Opcional: Atualiza o banco global para manter os dados sincronizados enquanto não temos um Back-End real
-            window.listaProdutos = novaLista; 
         }
     };
 
-    // 3. FUNÇÃO DE ADICIONAR (Versão de Teste)
+    /* --- FUNÇÃO PARA ADICIONAR PRODUTO --- */
     const adicionarProduto = () => {
-        // Como ainda não temos um formulário, vamos criar um produto genérico para teste
-        const novoId = "#" + String(produtos.length + 1).padStart(3, '0'); // Gera um ID tipo #011
-        
+        // Cria um produto genérico para teste
+        const novoId = "#" + String(produtos.length + 1).padStart(3, '0'); // Gera um ID tipo #011, mantendo formato de 3 digitos
+
         const novoProduto = {
             id: novoId,
             nome: "Novo Produto Teste",
-            img: "img/nova_logo-central_da_estampa.jpg", // Imagem genérica para não ficar quebrado
-            desc: "Descrição gerada automaticamente",
+            img: "img/nova_logo-central_da_estampa.jpg",
+            desc: "Lorem ipsum",
             tamanho: "Único",
             cor: "Padrão",
             categoria: "Lançamentos"
         };
 
-        // Cria uma nova lista pegando tudo que já existia (...produtos) e colocando o novo no final
+        // Cria uma nova lista pegando tudo que já existia e colocando o novo no final
         const novaLista = [...produtos, novoProduto];
-        
+
         // Atualiza a tela
         setProdutos(novaLista);
         window.listaProdutos = novaLista;
@@ -313,7 +366,6 @@ function ProdutosAdmin() {
                         <option value="Camisas">Camisas</option>
                     </select>
 
-                    {/* Adicionado o onClick aqui apontando para a nossa função */}
                     <button className="btn-adicionar" onClick={adicionarProduto}>
                         + Adicionar novo produto
                     </button>
@@ -334,7 +386,7 @@ function ProdutosAdmin() {
                             </tr>
                         </thead>
                         <tbody>
-                            {/* ATENÇÃO: Agora fazemos o map na variável de estado 'produtos', e não mais na 'window.listaProdutos' */}
+                            {/* O map é feito sobre 'produtos' (estado local), não sobre window.listaProdutos. */}
                             {produtos.map((produto, index) => (
                                 <tr key={produto.id || index}>
                                     <td align="center">
@@ -348,17 +400,15 @@ function ProdutosAdmin() {
                                     <td align="left">{produto.categoria}</td>
                                     <td align="right">
                                         <div className="table-actions-cell">
-                                            {/* Ícone Editar (Pode criar uma função editarProduto no futuro) */}
                                             <svg className="action-icon edit-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
                                                 <path d="M200-200h57l359-359-57-57-359 359v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z" />
                                             </svg>
-                                            
-                                            {/* Ícone Deletar com o onClick chamando a função e passando o ID do produto dessa linha */}
-                                            <svg 
-                                                className="action-icon delete-icon" 
-                                                onClick={() => deletarProduto(produto.id)} 
-                                                xmlns="http://www.w3.org/2000/svg" 
-                                                viewBox="0 -960 960 960" 
+
+                                            <svg
+                                                className="action-icon delete-icon"
+                                                onClick={() => deletarProduto(produto.id)}
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 -960 960 960"
                                                 fill="currentColor"
                                             >
                                                 <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
@@ -375,23 +425,24 @@ function ProdutosAdmin() {
     );
 }
 
-/*================ RENDERIZAÇÃO INTELIGENTE E DEFENSIVA ================*/
-
-// 1. Renderiza o Login (se a div existir na página)
+/*================ RENDERIZAÇÃO ================*/
+/* - Só funciona se a div no HTML existir
+- O React não monta o que não encontra. (por conta do if)*/
+/* --- Renderiza o Login --- */
 const loginContainer = document.getElementById('login-root');
 if (loginContainer) {
     const rootLogin = ReactDOM.createRoot(loginContainer);
     rootLogin.render(<LoginAdmin />);
 }
 
-// 2. Renderiza as Estatísticas (se a div existir na página)
+/* --- Renderiza as Estatísticas --- */
 const estatisticasContainer = document.getElementById('admin-root');
 if (estatisticasContainer) {
     const rootEstatisticas = ReactDOM.createRoot(estatisticasContainer);
     rootEstatisticas.render(<EstatisticasAdmin />);
 }
 
-// 3. Renderiza os Produtos (se a div existir na página)
+/* --- Renderiza os Produtos --- */
 const produtosContainer = document.getElementById('admin-produtos-root');
 if (produtosContainer) {
     const rootProdutos = ReactDOM.createRoot(produtosContainer);

@@ -1,5 +1,6 @@
 /*================ PAGES ================*/
 /* Função especifica que irá gerar, por meio de JS React, um código XML para a parte do header que pode ser reaproveitado em todas as páginas que o contenha */
+/* --- HEADER --- */
 function Header(props) {
     /* Constante para controlar o estado do menu (aberto ou fechado), ou seja, quando ele estiver aberto é o menu normal para tela desktop mas quando estiver fechado é o menu hamburguer com o @media */
     const [menuAberto, setMenuAberto] = React.useState(false);
@@ -37,7 +38,7 @@ function Header(props) {
                     </svg>
                 </div>
             </div>
-            
+
             {/* As confifurações anteriores para fazer o menu hamburguer funcionar são mudadas para um button que gerencia essa função quando tem @media */}
             <button className="burger-icon" onClick={() => setMenuAberto(!menuAberto)}>
                 <div className="burger-risk"></div>
@@ -48,6 +49,7 @@ function Header(props) {
     );
 }
 
+/* --- FOOTER --- */
 /* Função para gerar o footer para ser reaproveitado em todas as páginas que o contenha */
 function Footer() {
     return (
@@ -59,14 +61,16 @@ function Footer() {
 }
 
 /*================ ADMINISTRADOR ================*/
+// Window é usado para tornar os dados acessíveis globalmente, ou seja, qualuqer aruivo js pode acessa-lo sem o uso de import.
+/* --- HEADER--- */
 window.HeaderAdmin = function HeaderAdmin() {
-    // Função que "escuta" qual opção do select foi clicada e redireciona a página
+    // Serve para saber qual opção do select foi clicada e redireciona a página
     const lidarComNavegacao = (e) => {
         const opcaoEscolhida = e.target.value;
-        
+
         if (opcaoEscolhida === 'site') window.location.href = 'index.html';
         if (opcaoEscolhida === 'logout') window.location.href = 'adm_login.html';
-        
+
         // Retorna o seletor para a palavra "Sair" (placeholder) após o clique
         e.target.value = "";
     };
@@ -74,7 +78,8 @@ window.HeaderAdmin = function HeaderAdmin() {
     return (
         <header className="adm-header">
             <div className="adm-header-right">
-                {/* Select clicável substituindo o link e a div customizada */}
+                {/* defaultValue="" aponta para a option com value="" que tem disabled hidden — isso faz ela aparecer como texto fixo ("Sair") sem ser selecionável pelo usuário.
+                  * É o padrão React para placeholder em <select>. */}
                 <select className="adm-select-box" onChange={lidarComNavegacao} defaultValue="">
                     <option value="" disabled hidden>Sair</option>
                     <option value="site">Ir para o site</option>
@@ -85,7 +90,8 @@ window.HeaderAdmin = function HeaderAdmin() {
     );
 }
 
-// 2. A Sidebar agora engloba o Logo no topo
+/* --- ASIDE --- */
+/* A paginaAtiva é passada como prop, indicando qual página está aberta no momento (ex: "estatisticas", "produtos"). Permitindo que o item de navegação correspondente receba a classe 'active' automaticamente. */
 window.SidebarAdmin = function SidebarAdmin({ paginaAtiva }) {
     return (
         <aside className="adm-sidebar">
@@ -96,7 +102,6 @@ window.SidebarAdmin = function SidebarAdmin({ paginaAtiva }) {
             <div className="adm-profile">
                 <div className="profile-avatar"></div>
                 <div className="profile-info">
-                    {/* Select substituindo o span do "Usuário ▼" */}
                     <select className="adm-select-box profile-select" defaultValue="">
                         <option value="" disabled hidden>Usuário</option>
                         <option value="perfil">Meu Perfil</option>
@@ -107,12 +112,19 @@ window.SidebarAdmin = function SidebarAdmin({ paginaAtiva }) {
             </div>
 
             <nav className="adm-nav">
+                {/* Template literal (``) permite misturar texto fixo com JS usando ${}. E o ternário dentro do ${} funciona como um if/else em linha: se paginaAtiva === 'estatisticas' → adiciona 'active', senão adiciona ''. */}
                 <a href="adm_estatisticas.html" className={`adm-nav-item ${paginaAtiva === 'estatisticas' ? 'active' : ''}`}>
-                    <svg className="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-280h80v-400h-80v400Zm160 0h80v-240h-80v240Zm160 0h80v-320h-80v320ZM120-120v-80h720v80H120Z" /></svg>
+                    <svg className="nav-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11.25H0V36H9V11.25Z" fill="currentColor" />
+                        <path d="M36 20.25H27V36H36V20.25Z" fill="currentColor" />
+                        <path d="M22.5 0H13.5V36H22.5V0Z" fill="currentColor" />
+                    </svg>
                     Estatisticas
                 </a>
                 <a href="adm_produtos.html" className={`adm-nav-item ${paginaAtiva === 'produtos' ? 'active' : ''}`}>
-                    <svg className="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-120q-33 0-56.5-23.5T200-200V-600q0-33 23.5-56.5T280-680h400q33 0 56.5 23.5T760-600v400q0 33-23.5 56.5T680-120H280Zm0-80h400v-400H280v400Zm200-120q50 0 85-35t35-85H400q0 50 35 85t85 35ZM280-200v-400 400Z" /></svg>
+                    <svg className="nav-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.81 36C9.81907 36 8.97079 35.6475 8.26514 34.9425C7.55948 34.2375 7.20666 33.39 7.20666 32.4C7.20666 31.41 7.55948 30.5625 8.26514 29.8575C8.97079 29.1525 9.81907 28.8 10.81 28.8C11.8009 28.8 12.6492 29.1525 13.3548 29.8575C14.0605 30.5625 14.4133 31.41 14.4133 32.4C14.4133 33.39 14.0605 34.2375 13.3548 34.9425C12.6492 35.6475 11.8009 36 10.81 36ZM28.8266 36C27.8357 36 26.9874 35.6475 26.2818 34.9425C25.5761 34.2375 25.2233 33.39 25.2233 32.4C25.2233 31.41 25.5761 30.5625 26.2818 29.8575C26.9874 29.1525 27.8357 28.8 28.8266 28.8C29.8175 28.8 30.6658 29.1525 31.3715 29.8575C32.0771 30.5625 32.43 31.41 32.43 32.4C32.43 33.39 32.0771 34.2375 31.3715 34.9425C30.6658 35.6475 29.8175 36 28.8266 36ZM9.27857 7.2L13.6026 16.2H26.2142L31.1688 7.2H9.27857ZM7.56699 3.6H34.1415C34.8322 3.6 35.3577 3.9075 35.718 4.5225C36.0783 5.1375 36.0933 5.76 35.763 6.39L29.3671 17.91C29.0368 18.51 28.5939 18.975 28.0384 19.305C27.4829 19.635 26.8748 19.8 26.2142 19.8H12.7918L10.81 23.4H32.43V27H10.81C9.45874 27 8.4378 26.4075 7.74716 25.2225C7.05652 24.0375 7.02649 22.86 7.65707 21.69L10.0893 17.28L3.60333 3.6H0V0H5.85541L7.56699 3.6Z" fill="currentColor" />
+                    </svg>
                     Produtos
                 </a>
                 <a href="#" className={`adm-nav-item ${paginaAtiva === 'pedidos' ? 'active' : ''}`}>
@@ -120,7 +132,7 @@ window.SidebarAdmin = function SidebarAdmin({ paginaAtiva }) {
                     Pedidos
                 </a>
                 <a href="#" className={`adm-nav-item ${paginaAtiva === 'configuracoes' ? 'active' : ''}`}>
-                    <svg className="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="m370-80-16-128q-19-5-39-15t-35-24l-119 50L78-368l105-78q-2-10-2-20t2-20L78-564l82-142 119 50q16-14 35-24t39-15l16-128h164l16 128q19 5 39 15t35 24l119-50 82 142-105 78q2 10 2 20t-2 20l105 78-82 142-119-50q-16 14-35 24t-39 15L526-80H370Zm80-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/></svg>
+                    <svg className="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="m370-80-16-128q-19-5-39-15t-35-24l-119 50L78-368l105-78q-2-10-2-20t2-20L78-564l82-142 119 50q16-14 35-24t39-15l16-128h164l16 128q19 5 39 15t35 24l119-50 82 142-105 78q2 10 2 20t-2 20l105 78-82 142-119-50q-16 14-35 24t-39 15L526-80H370Zm80-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z" /></svg>
                     Configurações
                 </a>
             </nav>
@@ -128,13 +140,17 @@ window.SidebarAdmin = function SidebarAdmin({ paginaAtiva }) {
     );
 }
 
-// 3. Layout Mestre: Flex Row (Lado a lado)
+/*
+ * LayoutAdmin é como molde das páginas que levam o header e aside do admin. Usa ele para que não seja necessario repeti-los e passar apenas seu próprio conteúdo entre as tags.
+    - Ele recebe dois parâmetros:
+        ° children:    o conteúdo específico de cada página, injetado entre as tags <LayoutAdmin>
+        ° paginaAtiva: repassado para a SidebarAdmin para destacar o item de navegação correto */
 window.LayoutAdmin = function LayoutAdmin({ children, paginaAtiva }) {
     return (
         <div className="adm-wrapper">
             {/* Coluna da Esquerda */}
             <SidebarAdmin paginaAtiva={paginaAtiva} />
-            
+
             {/* Coluna da Direita (Header + Conteúdo) */}
             <div className="adm-content-wrapper">
                 <HeaderAdmin />
@@ -146,6 +162,7 @@ window.LayoutAdmin = function LayoutAdmin({ children, paginaAtiva }) {
     );
 }
 
+/*================ RENDERIZAÇÃO ================*/
 /* Essa parte faz com que todo o código feito aqui seja renderizado nas divs header-root e footer-root que estão no HTML */
 const headerContainer = document.getElementById('header-root');
 // Verifica se o headerContainer existe antes de tentar renderizar o componente Header

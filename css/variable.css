@@ -17,6 +17,10 @@
     --color-success: #00916E;        /* Verde (Orçamento, WhatsApp) */
     --color-success-hover: rgba(58, 206, 169, 0.61); /* Verde Transparente Hover */
 
+    /* --- Cores de Aviso --- */
+    --color-error-text: #9c0101;        /* Vermelho Escuro (Erro de login) */
+    --color-error-bg: #fadde1;        /* Vermelho Claro (Erro de login) */
+
     /* --- Neutros (Preto, Branco, Cinzas) --- */
     --color-black: #000000;
     --color-white: #ffffff;
@@ -37,7 +41,13 @@
     --color-border-accordion: #d0e1f9;/* Borda sanfona detalhe */
     --color-placeholder-bg: #f8f8f8; /* Placeholder de imagens */
 
-
+    /* Cores do gráfico */
+    --chart-cor-2020: #8979ff;
+    --chart-cor-2021: #ff928a;
+    --chart-cor-2022: #3cc3df;
+    --chart-tick-color: #333;
+    --chart-tick-color-x: #000;
+    --chart-grid-color: rgba(255, 255, 255, 0.1);
 
     /*================ TIPOGRAFIA ================*/
     --ff-primary: 'Montserrat', sans-serif;    /* Titulos */
@@ -47,7 +57,7 @@
     --fw-extrabold: 800;
     --fw-bold: 700;
     --fw-semibold: 600;
-    --fw-regular: 400;        
+    --fw-regular: 400;
     --fw-light: 300;
 
     /* --- ESCALA DE TAMANHOS (FONT SIZES) --- */
