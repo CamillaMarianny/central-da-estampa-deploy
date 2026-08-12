@@ -10,7 +10,7 @@ A proposta do projeto é desenvolver um **site vitrine** para a empresa **Centra
 - **Curso:** Tecnologia em Sistemas para Internet
 - **Disciplina:** Projeto Integrador
 - **Instituição:** Instituto Federal de Brasília (IFB)
-- **Semestre:** 2026/1
+- **Semestre:** 2026/2
 - **Tipo de projeto:** Site vitrine
 - **Status do projeto:** Em desenvolvimento
 
@@ -33,23 +33,7 @@ O projeto tem como objetivo desenvolver uma solução web para fortalecer a pres
 ## 🔄 Evolução do projeto
 
 ### Sprint 1
-Na Sprint 1, a equipe realizou o planejamento inicial do projeto, com o levantamento do contexto do cliente e a definição do escopo. Foram produzidos os primeiros artefatos de documentação e configurado o repositório no GitHub, incluindo a estrutura de pastas, o quadro Kanban e o protótipo inicial no Figma.
-
-### Sprint 2
-Na Sprint 2, o foco foi a **coleta de requisitos**. A equipe aplicou questionários estruturados como técnica de levantamento, sendo um instrumento direcionado à cliente (e equipe) e outro aos usuários finais do site.
-
-### Sprint 3 
-Na Sprint 3, foram utilizados os resultados obtidos com a coleta de requisitos realizada na Sprint passada, juntamente com as informações passadas através das reuniões com a cliente e o briefing do projeto, para a estruturação dos **requisitos funcionais e não funcionais** do site da Central da Estampa.
-
-### Sprint 4
-Na Sprint 4, foram elaborados os casos de uso do sistema, bem como o diagrama de casos de uso, contemplando todos os requisitos funcionais definidos. Além disso, foram desenvolvidas as especificações detalhadas de cada caso de uso, descrevendo as interações entre o usuário e o sistema, incluindo fluxos principais, alternativos e de exceção.
-
-### Sprint 5
-Na Sprint 5, foi realizada a revisão e validação dos casos de uso em relação aos protótipos desenvolvidos, garantindo a correspondência entre as funcionalidades especificadas e as respectivas telas do sistema. Também foi incorporada à documentação a nova prototipação da solução proposta para este semestre, refletindo as melhorias e ajustes realizados no layout e na navegação da aplicação.
-Os protótipos elaborados no primeiro semestre foram preservados e transferidos para os apêndices do relatório, de modo a manter o histórico da evolução do projeto sem comprometer a organização do documento principal.
-
-### Sprint 6
-Na Sprint 6, foram realizadas a elaboração do Modelo Entidade-Relacionamento (MER), representando graficamente as entidades, atributos e relacionamentos identificados nos requisitos do sistema, e o Modelo Físico do Banco de Dados, contendo a definição das tabelas, chaves primárias, chaves estrangeiras e demais restrições necessárias para a implementação da base de dados. Além disso, foram desenvolvidos os dicionários de dados, documentando detalhadamente os atributos de cada tabela, seus tipos, tamanhos, restrições e descrições, com o objetivo de facilitar o desenvolvimento e a manutenção do sistema.
+Nessa primeira etapa, a equipe revisou os componentes e dados do documento, bem como os registros do projeto. As descrições do relatório foram atualizadas com uma escrita mais coesa. Também foi iniciado o levantamento do orçamento para domínio, hospedagem e manutenção do site.
  
 ## 🛠️ Tecnologias utilizadas
 
