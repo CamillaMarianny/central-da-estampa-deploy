@@ -251,7 +251,7 @@ function EstatisticasAdmin() {
 
             <section className="adm-section">
                 <h2 className="section-title">Distribuição por Categoria</h2>
-                <div className="chart-box" style={{ position: 'relative', height: '400px', width: '100%' }}>
+                <div className="chart-box">
                     <canvas id="meuGraficoAPI"></canvas>
                 </div>
             </section>

@@ -3,6 +3,7 @@
 /***** VARIAÇÕES DE CORES & TIPOGRAFIA *****/
 :root {
     /*================ PALETA DE CORES ================*/
+    
     /* --- Cores principais --- */
     --color-primary: #010B40;        /* Azul Escuro (Botões, Filtros, Cards) */
     --color-primary-hover: #021a66;  /* Azul Escuro Hover */
@@ -13,13 +14,15 @@
     --color-accent-hover: #a8360b;   /* Laranja Hover */
     --color-accent-alt: #F35820;     /* Laranja Secundário (Ícones de Benefícios/Tags) */
     
-    /* --- Tons Verdes / Cores de Sucesso --- */
-    --color-success: #00916E;        /* Verde (Orçamento, WhatsApp) */
+    /* --- Tons Verdes / Cores de Sucesso & Status Positivo --- */
+    --color-success-dark: #00916E;   /* Verde Escuro (Orçamento, WhatsApp) */
     --color-success-hover: rgba(58, 206, 169, 0.61); /* Verde Transparente Hover */
+    --color-status-positive: #22c55e;/* Verde Brilhante (Tendência Alta / Gráficos) */
 
-    /* --- Cores de Aviso --- */
-    --color-error-text: #9c0101;        /* Vermelho Escuro (Erro de login) */
-    --color-error-bg: #fadde1;        /* Vermelho Claro (Erro de login) */
+    /* --- Cores de Aviso / Erro / Status Negativo --- */
+    --color-status-negative: #db3434;/* Vermelho Padrão (Tendência Baixa / Gráficos) */
+    --color-danger-text: #9c0101;    /* Vermelho Escuro (Erro de login) */
+    --color-danger-bg: #fadde1;      /* Vermelho Claro (Erro de login) */
 
     /* --- Neutros (Preto, Branco, Cinzas) --- */
     --color-black: #000000;
@@ -28,6 +31,7 @@
     --color-gray-medium: #333333;    /* Textos secundários, botões menores */
     --color-gray-normal: #666666;    /* Subtítulos, textos de ajuda */
     --color-gray-muted: #888888;     /* Labels desativados, placeholders */
+    --color-status-neutral: #888888; /* Cinza (Tendência Estável / Gráficos) */
     --color-gray-light: #ccc;        /* Bordas de inputs e círculos seletor */
     --color-gray-bg: #eee;           /* Fundo secundário neutro */
     
@@ -71,8 +75,6 @@
     --fs-text-sm: 0.8rem;               /* 12.8px */
     --fstext-xs: 0.7rem;                /* 11.2px */
     
-
-
     /*================ LAYOUT (SPACING & RADIUS) ================*/
     /* --- ARREDONDAMENTO (BORDER RADIUS) --- */
     --radius-xl: 12px;

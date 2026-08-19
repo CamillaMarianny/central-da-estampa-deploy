@@ -30,7 +30,7 @@ window.dadosProdutos = [
     },
     {
         categoria: "Caneca", total: 25, pedidos: 120,
-        bar2020: 66, bar2021: 63, bar2022: 94,
+        bar2020: 66, bar2021: 0, bar2022: 94,
         icone: <svg className="table-icon" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M20.1389 0H2.77778C1.25 0 0 1.25 0 2.77778V10.7083C0 16.0278 4.09722 20.6806 9.41667 20.8333C14.9167 21 19.4444 16.5833 19.4444 11.1111V9.72222H20.1389C22.8194 9.72222 25 7.54167 25 4.86111C25 2.18056 22.8194 0 20.1389 0ZM16.6667 2.77778V6.94444H2.77778V2.77778H16.6667ZM20.1389 6.94444H19.4444V2.77778H20.1389C21.2917 2.77778 22.2222 3.70833 22.2222 4.86111C22.2222 6.01389 21.2917 6.94444 20.1389 6.94444ZM0 22.2222H22.2222V25H0V22.2222Z" fill="currentColor" />
         </svg>
@@ -122,7 +122,16 @@ window.listaProdutos = [
         categoria: "Camisas"
     },
     {
-        id: "#009",
+        id: "#008",
+        nome: "Caneca",
+        img: "img/produto_caneca_ilustrativa_01.jpg",
+        desc: "Lorem ipsum",
+        tamanho: "15x15",
+        cor: "Preto",
+        categoria: "Caneca"
+    },
+    {
+        id: "#010",
         nome: "Ecobag",
         img: "img/produto_ecobag_ilustrativa_01.jpg",
         desc: "Lorem ipsum",
@@ -131,7 +140,7 @@ window.listaProdutos = [
         categoria: "Ecobag"
     },
     {
-        id: "#010",
+        id: "#011",
         nome: "Placa de Mesa MDF",
         img: "img/produto_placa_de_mesa_mdf_ilustrativa_01.jpg",
         desc: "Lorem ipsum",

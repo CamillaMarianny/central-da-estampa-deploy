@@ -128,7 +128,7 @@ window.SidebarAdmin = function SidebarAdmin({ paginaAtiva }) {
                     Produtos
                 </a>
                 <a href="#" className={`adm-nav-item ${paginaAtiva === 'pedidos' ? 'active' : ''}`}>
-                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.6H21.8392V14.4H0V9.6ZM0 4.8H21.8392V0H0V4.8ZM0 24H13.8977V19.2H0V24ZM29.8006 16.488L31.2103 14.784C31.9846 13.848 33.2354 13.848 34.0097 14.784L35.4193 16.488C36.1936 17.424 36.1936 18.936 35.4193 19.872L34.0097 21.576L29.8006 16.488ZM28.391 18.192L17.8685 30.912V36H22.0775L32.6 23.28L28.391 18.192Z" fill="currentColor" /></svg>
+                    <svg className="nav-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.6H21.8392V14.4H0V9.6ZM0 4.8H21.8392V0H0V4.8ZM0 24H13.8977V19.2H0V24ZM29.8006 16.488L31.2103 14.784C31.9846 13.848 33.2354 13.848 34.0097 14.784L35.4193 16.488C36.1936 17.424 36.1936 18.936 35.4193 19.872L34.0097 21.576L29.8006 16.488ZM28.391 18.192L17.8685 30.912V36H22.0775L32.6 23.28L28.391 18.192Z" fill="currentColor" /></svg>
                     Pedidos
                 </a>
                 <a href="#" className={`adm-nav-item ${paginaAtiva === 'configuracoes' ? 'active' : ''}`}>
