@@ -16,7 +16,7 @@ A proposta do projeto é desenvolver um **site vitrine** para a empresa **Centra
 
 ## 🔗 Links do projeto
 
-- **Documentação online (Google Docs):** [Acessar documentação](https://docs.google.com/document/d/1-AKPzeRTxZuPpzMKsx2S2nNY16ULRphtfrfXHs2d_YA/edit?usp=sharing)
+- **Documentação online (Google Docs):** [Acessar documentação](https://docs.google.com/document/d/1DQ_S-LmJieu00iNc0CXg5-_n-lpVoWXl-6Lmp_2vELE/edit?usp=sharing)
 - **Quadro Kanban do projeto:** [Acessar Kanban](https://github.com/orgs/infocbra/projects/66/views/1)
 - **Protótipo no Figma:** [Acessar protótipo](https://www.figma.com/design/Uoyu3NwoFTZixzXuepCK6A/PI2---Central-Da-Estampa?node-id=0-1&t=BKi6JHuFYQS6emOb-1)
 - **Repositório no GitHub:** [Acessar repositório](https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2)
@@ -40,9 +40,33 @@ Nessa primeira etapa, a equipe revisou os componentes e dados do documento, bem 
 - HTML5
 - CSS3
 - JavaScript
+- React
 - Git
 - GitHub
 - Figma
+
+## 🚀 Começando
+Essas instruções permitirão que você obtenha uma cópia do projeto em operação na sua máquina local para fins de desenvolvimento e teste.
+
+### 📋 Pré-requisitos
+Para rodar o projeto localmente, você precisará das seguintes ferramentas:
+- Editor de código [VS Code](https://code.visualstudio.com/)
+- Extensão **Live Server** (ou Live Preview) instalada no VS Code
+- Um navegador web (recomendamos o Google Chrome)
+
+### 🔧 Instalação
+Siga os passos abaixo para executar o projeto no seu ambiente de desenvolvimento:
+
+1. Faça o clone deste repositório (ou baixe o arquivo ZIP e extraia na sua máquina):
+`git clone [https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2.git](https://github.com/infocbra/2025-2-vespertino-pi1-g8-2025-2.git)
+
+2. Abra a pasta do projeto no VS Code.
+
+3. No painel de arquivos à esquerda, localize o arquivo `index.html`.
+
+4. Clique com o botão direito do mouse sobre o arquivo `index.html` e selecione a opção **Open with Live Server** (ou clique no botão "Go Live" na barra inferior direita do VS Code).
+
+5. O projeto será aberto e renderizado automaticamente em uma nova aba do seu navegador padrão.
 
 ## 👥 Equipe
 
