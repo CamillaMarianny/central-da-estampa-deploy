@@ -14,6 +14,19 @@ A proposta do projeto é desenvolver um **site vitrine** para a empresa **Centra
 - **Tipo de projeto:** Site vitrine
 - **Status do projeto:** Em desenvolvimento
 
+## ✨ Principais funcionalidades
+
+O projeto contempla funcionalidades voltadas para apresentação dos produtos e melhoria da experiência do cliente, como:
+
+- Catálogo de produtos e serviços;
+- Apresentação detalhada dos produtos;
+- Exibição de opções e variações dos produtos;
+- Apresentação de trabalhos e portfólio;
+- Integração e direcionamento para contato via WhatsApp;
+- Facilitação do processo de solicitação de orçamento;
+- Seção de perguntas frequentes;
+- Interface pensada para facilitar a navegação dos usuários.
+
 ## 🔗 Links do projeto
 
 - **Documentação online (Google Docs):** [Acessar documentação](https://docs.google.com/document/d/1DQ_S-LmJieu00iNc0CXg5-_n-lpVoWXl-6Lmp_2vELE/edit?usp=sharing)
@@ -45,6 +58,42 @@ Nessa primeira etapa, a equipe revisou os componentes e dados do documento, bem 
 - GitHub
 - Figma
 
+##📂 Estrutura do projeto
+
+A organização do projeto segue uma estrutura voltada para facilitar a manutenção, o desenvolvimento e a separação dos diferentes elementos da aplicação.
+
+Central-da-Estampa/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   └── ...
+│
+├── public/
+│
+├── README.md
+├── package.json
+└── ...
+
+## 📁 Principais diretórios
+
+-src/ — reúne os principais arquivos e códigos-fonte da aplicação.
+
+-components/ — contém componentes reutilizáveis da interface.
+
+-pages/ — reúne as páginas da aplicação.
+
+-assets/ — armazena imagens, ícones e outros recursos utilizados no projeto.
+
+-public/ — contém arquivos públicos utilizados pela aplicação.
+
+-README.md — documentação e informações gerais do projeto.
+
+-package.json — arquivo de configuração e gerenciamento das dependências do projeto.
+
+## 📌 Observação: a estrutura acima poderá ser atualizada conforme a organização final dos arquivos e a evolução do projeto.
+
 ## 🚀 Começando
 Essas instruções permitirão que você obtenha uma cópia do projeto em operação na sua máquina local para fins de desenvolvimento e teste.
 
@@ -70,7 +119,7 @@ Siga os passos abaixo para executar o projeto no seu ambiente de desenvolvimento
 
 ## 👥 Equipe
 
-- **Ana Caren Martins**
+- **Ana Caren Ferreira A. Martins**
 - **Camilla Marianny Lima Chaves**
 - **Isabella Cristina Cordeiro de Assis**
 - **Yngrid dos Santos Paiva**
@@ -83,3 +132,15 @@ Este repositório reúne os materiais e registros do projeto, incluindo:
 - código-fonte do MVP desenvolvido;
 - materiais de apoio ao desenvolvimento;
 - registros de acompanhamento do projeto.
+
+##📚 Projeto Integrador
+
+O projeto faz parte das atividades da disciplina Projeto Integrador, do curso de Tecnologia em Sistemas para Internet (TSI) do Instituto Federal de Brasília (IFB).
+
+O desenvolvimento é realizado de forma colaborativa pela equipe, utilizando ferramentas de prototipação, documentação, controle de versão e acompanhamento das atividades.
+
+## 📌 Status do projeto
+
+🚧 Em desenvolvimento
+
+O projeto está sendo desenvolvido e aprimorado de acordo com as etapas, pesquisas, validações e necessidades identificadas ao longo do processo.
