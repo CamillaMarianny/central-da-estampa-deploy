@@ -4,7 +4,7 @@ Projeto desenvolvido na disciplina de **Projeto Integrador** do curso de **Tecno
 
 A proposta do projeto é desenvolver um **site vitrine** para a empresa **Central da Estampa**, com o objetivo de apresentar a marca, seus produtos e serviços de forma mais organizada, acessível e profissional no ambiente digital.
 
-# 📌 Informações básicas do projeto
+## 📌 Informações básicas do projeto
 
 - **Cliente:** Central da Estampa
 - **Curso:** Tecnologia em Sistemas para Internet
@@ -14,7 +14,7 @@ A proposta do projeto é desenvolver um **site vitrine** para a empresa **Centra
 - **Tipo de projeto:** Site vitrine
 - **Status do projeto:** Em desenvolvimento
 
-# ✨ Principais funcionalidades
+## ✨ Principais funcionalidades
 
 O projeto contempla funcionalidades voltadas para apresentação dos produtos e melhoria da experiência do cliente, como:
 
@@ -39,7 +39,7 @@ O projeto contempla funcionalidades voltadas para apresentação dos produtos e 
 - **Questionário com os usuários finais:** [Acessar formulário](https://forms.gle/rc4iJYLD5ix1a7BY8)
 - **Respostas do questionário com os usuários finais:** [Acessar planilha](https://docs.google.com/spreadsheets/d/1ekf-6cJwlIq_Q251GbHwm7rZKdnVtk382y9L0WSywcQ/edit?usp=sharing)
 
-# 🎯 Objetivo do projeto
+## 🎯 Objetivo do projeto
 
 O projeto tem como objetivo desenvolver uma solução web para fortalecer a presença digital da **Central da Estampa**, facilitando a divulgação de seus produtos e serviços, melhorando a organização das informações e tornando o contato com os clientes mais prático.
 
@@ -58,7 +58,7 @@ Nessa primeira etapa, a equipe revisou os componentes e dados do documento, bem 
 - GitHub
 - Figma
 
-# 📂 Estrutura do projeto
+## 📂 Estrutura do projeto
 
 A organização do projeto segue uma estrutura voltada para facilitar a manutenção, o desenvolvimento e a separação dos diferentes elementos da aplicação.
 
@@ -92,7 +92,7 @@ Central-da-Estampa/
 
 -package.json — arquivo de configuração e gerenciamento das dependências do projeto.
 
-# 📌 Observação: a estrutura acima poderá ser atualizada conforme a organização final dos arquivos e a evolução do projeto.
+#### 📌 Observação: a estrutura acima poderá ser atualizada conforme a organização final dos arquivos e a evolução do projeto.
 
 ## 🚀 Começando
 Essas instruções permitirão que você obtenha uma cópia do projeto em operação na sua máquina local para fins de desenvolvimento e teste.
@@ -133,13 +133,13 @@ Este repositório reúne os materiais e registros do projeto, incluindo:
 - materiais de apoio ao desenvolvimento;
 - registros de acompanhamento do projeto.
 
-#📚 Projeto Integrador
+## 📚 Projeto Integrador
 
 O projeto faz parte das atividades da disciplina Projeto Integrador, do curso de Tecnologia em Sistemas para Internet (TSI) do Instituto Federal de Brasília (IFB).
 
 O desenvolvimento é realizado de forma colaborativa pela equipe, utilizando ferramentas de prototipação, documentação, controle de versão e acompanhamento das atividades.
 
-# 📌 Status do projeto
+## 📌 Status do projeto
 
 🚧 Em desenvolvimento
 
