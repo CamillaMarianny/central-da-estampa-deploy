@@ -62,6 +62,7 @@ Nessa primeira etapa, a equipe revisou os componentes e dados do documento, bem 
 
 A organização do projeto segue uma estrutura voltada para facilitar a manutenção, o desenvolvimento e a separação dos diferentes elementos da aplicação.
 
+
 Central-da-Estampa/
 │
 ├── src/
