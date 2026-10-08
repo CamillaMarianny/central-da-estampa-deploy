@@ -47,7 +47,13 @@ O projeto tem como objetivo desenvolver uma solução web para fortalecer a pres
 
 ### Sprint 1
 Nessa primeira etapa, a equipe revisou os componentes e dados do documento, bem como os registros do projeto. As descrições do relatório foram atualizadas com uma escrita mais coesa. Também foi iniciado o levantamento do orçamento para domínio, hospedagem e manutenção do site.
- 
+
+### Sprint 2
+Atualização da documentação e do modelo físico do banco de dados, testes dos scripts SQL, implementação inicial do Back-End e elaboração do diagrama de classes, além da evolução do protótipo do Front-End no Figma.
+
+### Sprint 3
+Implementação dos models e da área administrativa do sistema no Django, além da atualização do Back-End e das telas do Front-End conforme as modificações e requisitos aprovados pela cliente (stakeholder).
+
 ## 🛠️ Tecnologias utilizadas
 
 - HTML5
