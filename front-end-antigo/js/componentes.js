@@ -61,7 +61,7 @@ function Footer() {
 }
 
 /*================ ADMINISTRADOR ================*/
-// Window é usado para tornar os dados acessíveis globalmente, ou seja, qualuqer aruivo js pode acessa-lo sem o uso de import.
+// Window é usado para tornar os dados acessíveis globalmente, ou seja, qualquer arquivo js pode acessa-lo sem o uso de import.
 /* --- HEADER--- */
 window.HeaderAdmin = function HeaderAdmin() {
     // Serve para saber qual opção do select foi clicada e redireciona a página
