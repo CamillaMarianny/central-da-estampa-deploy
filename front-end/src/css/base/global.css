@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* ==================== RESET E BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10rem;
+}
+
+body {
+    background-color: var(--color-white, #ffffff);
+    padding-top: 6.5rem;
+    font-family: var(--ff-secondary, 'Open Sans', sans-serif);
+    overflow-x: hidden;
+}
+
+p {
+    font: 300 1.25rem var(--ff-secondary, 'Open Sans', sans-serif);
+}
+
+.homepage-title,
+.sobre-title {
+    font: 700 2rem var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-primary, #0080FF);
+}
+
+/* ==================== BOTÕES FLUTUANTES ==================== */
+.botoes-flutuantes {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 1000;
+}
+
+.btn-flutuante {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    border: none;
+}
+
+.btn-flutuante:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.btn-whats {
+    background-color: #25D366;
+}
+
+.btn-whats svg {
+    width: 2rem;
+    height: 2rem;
+    fill: #ffffff;
+}
+
+.btn-topo {
+    background-color: var(--color-accent-alt, #f35820);
+}
+
+.btn-topo svg {
+    width: 2rem;
+    height: 2rem;
+    fill: #ffffff;
+}
+
+/* ==================== RESPONSIVO GLOBAL ==================== */
+@media screen and (max-width: 768px) {
+
+    .homepage-title,
+    .sobre-title {
+        font-size: 1.6rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .botoes-flutuantes {
+        bottom: 1.25rem;
+        right: 1.25rem;
+    }
+
+    .btn-flutuante {
+        width: 3rem;
+        height: 3rem;
+    }
+}

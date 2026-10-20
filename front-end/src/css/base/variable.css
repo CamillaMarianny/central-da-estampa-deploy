@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-
 /***** VARIAÇÕES DE CORES & TIPOGRAFIA *****/
 :root {
     /*================ PALETA DE CORES ================*/
@@ -10,9 +8,9 @@
     --color-primary-active: #081765;  /* Azul Escuro Ativo (Login) */
     --color-secondary: #0080FF;      /* Azul Claro (Títulos, Setas, Links Ativos) */
     --color-secondary-hover: #5bbbff;/* Azul Claro Hover */
-    --color-accent: #D1450F;         /* Laranja (Hover Menu, Compre Aqui, Gmail) */
-    --color-accent-hover: #a8360b;   /* Laranja Hover */
-    --color-accent-alt: #F35820;     /* Laranja Secundário (Ícones de Benefícios/Tags) */
+    --color-accent: #CD4800;         /* Laranja (Hover Menu, Compre Aqui, Gmail) */
+    --color-accent-hover: #F35820;   /* Laranja Hover */
+    --color-accent-alt: #F35821;     /* Laranja Secundário (Ícones de Benefícios/Tags) */
     
     /* --- Tons Verdes / Cores de Sucesso & Status Positivo --- */
     --color-success-dark: #00916E;   /* Verde Escuro (Orçamento, WhatsApp) */
