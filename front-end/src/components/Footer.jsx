@@ -25,7 +25,8 @@ export default function Footer() {
                             </svg>
                             <div>
                                 <h4>Endereço</h4>
-                                <p>Mercado do Núcleo Bandeirante Piso inferior Box 70/72, Brasília - DF, 7071500</p>
+                                <p>Mercado do Núcleo Bandeirante Piso inferior</p>
+                                <p>Box 70/72, Brasília - DF, 7071500</p>
                             </div>
                         </div>
 

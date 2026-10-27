@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css'; // <-- ESSENCIAL: Importa o estilo do mapa para ele aparecer -->
+import 'leaflet/dist/leaflet.css';
 
-// Correção do ícone de marcador do Leaflet que costuma quebrar no React
+// Correção dos ícones padrão do Leaflet no React
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
     iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -60,14 +60,41 @@ const produtosDestaque = [
         alt: 'Placa de mesa MDF branca.',
         linkVerMais: '#',
         msgWhats: 'Olá, gostaria de informações sobre a placa de mesa MDF.',
+    }
+];
+
+const listaDepoimentos = [
+    {
+        id: 1,
+        nome: "Juliana Costa",
+        empresa: "VEW Tech & Acessórios",
+        redesocial: "@vew_tech_loja",
+        img: "img/foto_de_perfil_ilustrativa_01.jpg",
+        titulo: "Produtos excelentes e atendimento impecavel!",
+        texto: "Fiz as canecas para o fim de ano da minha loja e ficaram perfeitas. A impressão é muito nítida e o brilho da cerâmica é incrível. Recomendo demais!"
     },
+    {
+        id: 2,
+        nome: "Marcos Silva",
+        empresa: "MS Presentes",
+        redesocial: "@ms_presentes",
+        img: "img/foto_de_perfil_ilustrativa_02.jpg",
+        titulo: "Agilidade e qualidade surpreendentes!",
+        texto: "Atendimento rápido e produtos excelentes. Me surpreendeu pela qualidade e pelo prazo de entrega antecipado."
+    },
+    {
+        id: 3,
+        nome: "Ana Paula",
+        empresa: "AP Gifts",
+        redesocial: "@ap_gifts",
+        img: "img/foto_de_perfil_ilustrativa_03.jpg",
+        titulo: "Estampas lindas e cores vivas!",
+        texto: "As estampas ficaram lindas! O suporte me ajudou muito na escolha das cores. Vou comprar sempre."
+    }
 ];
 
 export default function Home() {
-    // Controla a visibilidade do botão de voltar ao topo
     const [mostrarTopo, setMostrarTopo] = useState(false);
-
-    // Ref para garantir que o mapa não seja renderizado duas vezes no React
     const mapRef = useRef(null);
 
     // Efeito para o botão de scroll
@@ -84,11 +111,10 @@ export default function Home() {
         return () => window.removeEventListener('scroll', lidarComScroll);
     }, []);
 
-    // Efeito exclusivo para o Mapa Leaflet
+    // Efeito para o Mapa Leaflet
     useEffect(() => {
         const mapaContainer = document.getElementById('mapa-root');
 
-        // Só inicializa se o container existir e o mapa ainda NÃO estiver inicializado na Ref
         if (mapaContainer && !mapRef.current) {
             const coordenadas = [-15.8711, -47.9686];
             const map = L.map('mapa-root').setView(coordenadas, 16);
@@ -102,11 +128,9 @@ export default function Home() {
                 .bindPopup('<b>Central da Estampa</b><br>Av. Central, 227a - Núcleo Bandeirante')
                 .openPopup();
 
-            // Salva a instância do mapa na referência
             mapRef.current = map;
         }
 
-        // Função de limpeza: destrói o mapa ao sair da página (Resolve bugs do React Strict Mode)
         return () => {
             if (mapRef.current) {
                 mapRef.current.remove();
@@ -114,6 +138,17 @@ export default function Home() {
             }
         };
     }, []);
+
+    // Estado do carrossel
+    const [slideAtual, setSlideAtual] = useState(0);
+
+    const proximoSlide = () => {
+        setSlideAtual((atual) => (atual === listaDepoimentos.length - 1 ? 0 : atual + 1));
+    };
+
+    const slideAnterior = () => {
+        setSlideAtual((atual) => (atual === 0 ? listaDepoimentos.length - 1 : atual - 1));
+    };
 
     return (
         <main>
@@ -163,93 +198,69 @@ export default function Home() {
 
             {/* SEÇÃO CLIENTES */}
             <section id="clientes">
-                <h1 className="homepage-title clientes-title">CLIENTES</h1>
-                <div className="clientes-container">
+                <div className="clientes-layout">
+                    {/* Texto lateral */}
                     <div className="clientes-text">
+                        <h1 className="homepage-title clientes-title">
+                            CONFIANÇA QUE<br />TAMBÉM SE ESTAMPA.
+                        </h1>
                         <p className="clientes-p">
-                            Confiança estampada em cada detalhe. A satisfação de nossos clientes é a nossa maior garantia. Veja o que
-                            dizem sobre nossa agilidade e acabamento
+                            Confiança estampada em cada detalhe. A satisfação de nossos clientes é a nossa maior
+                            garantia. Veja o que dizem sobre nossa agilidade e acabamento
                         </p>
                     </div>
-                    <div className="carrossel-container">
-                        <input type="radio" name="grupo-radio" id="radio01" defaultChecked />
-                        <input type="radio" name="grupo-radio" id="radio02" />
-                        <input type="radio" name="grupo-radio" id="radio03" />
 
-                        <div className="janela-visivel">
-                            <div className="slides-track">
-                                <div className="slide">
-                                    <article className="cliente-card">
-                                        <div className="cliente-info-header">
-                                            <img src="img/foto_de_perfil_ilustrativa_01.jpg" alt="Foto de Perfil Cliente - Juliana" />
-                                            <div>
-                                                <h3>Juliana Costa</h3>
-                                                <span className="empresa">VEW Tech & Acessórios</span>
-                                            </div>
-                                        </div>
-                                        <p className="depoimento">
-                                            Fiz as canecas para o fim de ano da minha loja e ficaram perfeitas. A impressão é muito nítida e o
-                                            brilho da cerâmica é incrível.
-                                        </p>
-                                        <p className="redesocial">@vew_tech_loja</p>
-                                    </article>
-                                </div>
+                    {/* Carrossel Interativo */}
+                    <div className="carrossel-wrapper">
+                        <button className="seta-carrossel" onClick={slideAnterior} aria-label="Anterior">
+                            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg>
+                        </button>
 
-                                <div className="slide">
-                                    <article className="cliente-card">
-                                        <div className="cliente-info-header">
-                                            <img src="img/foto_de_perfil_ilustrativa_02.jpg" alt="Foto de Perfil Cliente - Marcos" />
-                                            <div>
-                                                <h3>Marcos Silva</h3>
-                                                <span className="empresa">MS Presentes</span>
-                                            </div>
+                        <div className="carrossel-container">
+                            <div className="janela-visivel">
+                                <div
+                                    className="slides-track"
+                                    style={{ transform: `translateX(-${slideAtual * 100}%)`, transition: 'transform 0.5s ease-in-out', display: 'flex' }}
+                                >
+                                    {listaDepoimentos.map((depoimento) => (
+                                        <div className="slide" key={depoimento.id}>
+                                            <article className="cliente-card">
+                                                <div className="cliente-estrelas">★★★★★</div>
+                                                <div className="cliente-card-body">
+                                                    <span className="cliente-aspas">❝</span>
+                                                    <div className="cliente-texto-box">
+                                                        <h4 className="cliente-titulo">{depoimento.titulo}</h4>
+                                                        <p className="depoimento-texto">{depoimento.texto}</p>
+                                                        <div className="cliente-perfil">
+                                                            <img src={depoimento.img} alt={`Foto de ${depoimento.nome}`} />
+                                                            <div className="cliente-dados">
+                                                                <strong>{depoimento.nome}</strong>
+                                                                <span>{depoimento.empresa} | {depoimento.redesocial}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </article>
                                         </div>
-                                        <p className="depoimento">
-                                            Atendimento rápido e produtos excelentes. Me surpreendeu pela qualidade e pelo prazo de entrega
-                                            antecipado.
-                                        </p>
-                                        <p className="redesocial">@ms_presentes</p>
-                                    </article>
+                                    ))}
                                 </div>
+                            </div>
 
-                                <div className="slide">
-                                    <article className="cliente-card">
-                                        <div className="cliente-info-header">
-                                            <img src="img/foto_de_perfil_ilustrativa_03.jpg" alt="Foto de Perfil Cliente - Ana" />
-                                            <div>
-                                                <h3>Ana Paula</h3>
-                                                <span className="empresa">AP Gifts</span>
-                                            </div>
-                                        </div>
-                                        <p className="depoimento">
-                                            As estampas ficaram lindas! O suporte me ajudou muito na escolha das cores. Vou comprar sempre.
-                                        </p>
-                                        <p className="redesocial">@ap_gifts</p>
-                                    </article>
-                                </div>
+                            <div className="navegacao-bolinhas">
+                                {listaDepoimentos.map((_, index) => (
+                                    <button
+                                        key={index}
+                                        className={`bolinha ${slideAtual === index ? 'ativa' : ''}`}
+                                        onClick={() => setSlideAtual(index)}
+                                        aria-label={`Slide ${index + 1}`}
+                                    ></button>
+                                ))}
                             </div>
                         </div>
 
-                        <div className="navegacao-setas">
-                            <div className="caso-slide01">
-                                <label htmlFor="radio03" className="seta-prev">&#10094;</label>
-                                <label htmlFor="radio02" className="seta-next">&#10095;</label>
-                            </div>
-                            <div className="caso-slide02">
-                                <label htmlFor="radio01" className="seta-prev">&#10094;</label>
-                                <label htmlFor="radio03" className="seta-next">&#10095;</label>
-                            </div>
-                            <div className="caso-slide03">
-                                <label htmlFor="radio02" className="seta-prev">&#10094;</label>
-                                <label htmlFor="radio01" className="seta-next">&#10095;</label>
-                            </div>
-                        </div>
-
-                        <div className="navegacao-bolinhas">
-                            <label htmlFor="radio01" className="bolinha"></label>
-                            <label htmlFor="radio02" className="bolinha"></label>
-                            <label htmlFor="radio03" className="bolinha"></label>
-                        </div>
+                        <button className="seta-carrossel" onClick={proximoSlide} aria-label="Próximo">
+                            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -257,36 +268,54 @@ export default function Home() {
             {/* SEÇÃO FAQ */}
             <section id="faq">
                 <h1 className="homepage-title faq-title">PERGUNTAS FREQUENTES</h1>
-                <details className="faq-item">
-                    <summary className="faq-pergunta pergunta-style">Qual a quantidade mínima para pedido?</summary>
-                    <div className="faq-resposta">
-                        <p className="faq-p">
-                            Para Silk-Screen (uniformes) o mínimo são 20 unidades. Para sublimação e presentes, não temos pedido
-                            mínimo!
-                        </p>
-                    </div>
-                </details>
-                <details className="faq-item">
-                    <summary className="faq-pergunta pergunta-style">Qual o prazo de entrega?</summary>
-                    <div className="faq-resposta">
-                        <p className="faq-p">Nosso prazo médio de produção é de 15 a 25 dias úteis após a aprovação da arte.</p>
-                    </div>
-                </details>
-                <details className="faq-item">
-                    <summary className="faq-pergunta pergunta-style">Vocês cobram pela criação da arte?</summary>
-                    <div className="faq-resposta">
-                        <p className="faq-p">Não! A criação da arte é totalmente gratuita para pedidos fechados.</p>
-                    </div>
-                </details>
-                <details className="faq-item">
-                    <summary className="faq-pergunta pergunta-style">Como faço para comprar?</summary>
-                    <div className="faq-resposta">
-                        <p className="faq-p">
-                            É simples: monte seu carrinho aqui no site e finalize o pedido no WhatsApp. Lá, acertamos os detalhes da
-                            estampa com você.
-                        </p>
-                    </div>
-                </details>
+
+                <div className="faq-grid">
+                    <details className="faq-item" open>
+                        <summary className="faq-pergunta pergunta-style">
+                            Qual a quantidade mínima para pedido?
+                            <svg className="faq-seta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M12 15.5l-6-6 1.41-1.41L12 12.67l4.59-4.58L18 9.5z" /></svg>
+                        </summary>
+                        <div className="faq-resposta">
+                            <p className="faq-p">
+                                Para Silk-Screen (uniformes) o mínimo são 20 unidades. Para sublimação e presentes, não temos pedido
+                                mínimo!
+                            </p>
+                        </div>
+                    </details>
+
+                    <details className="faq-item">
+                        <summary className="faq-pergunta pergunta-style">
+                            Vocês cobram pela criação da arte?
+                            <svg className="faq-seta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M12 15.5l-6-6 1.41-1.41L12 12.67l4.59-4.58L18 9.5z" /></svg>
+                        </summary>
+                        <div className="faq-resposta">
+                            <p className="faq-p">Não! A criação da arte é totalmente gratuita para pedidos fechados.</p>
+                        </div>
+                    </details>
+
+                    <details className="faq-item">
+                        <summary className="faq-pergunta pergunta-style">
+                            Qual o prazo de entrega?
+                            <svg className="faq-seta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M12 15.5l-6-6 1.41-1.41L12 12.67l4.59-4.58L18 9.5z" /></svg>
+                        </summary>
+                        <div className="faq-resposta">
+                            <p className="faq-p">Nosso prazo médio de produção é de 15 a 25 dias úteis após a aprovação da arte.</p>
+                        </div>
+                    </details>
+
+                    <details className="faq-item">
+                        <summary className="faq-pergunta pergunta-style">
+                            Como faço para comprar?
+                            <svg className="faq-seta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M12 15.5l-6-6 1.41-1.41L12 12.67l4.59-4.58L18 9.5z" /></svg>
+                        </summary>
+                        <div className="faq-resposta">
+                            <p className="faq-p">
+                                É simples: monte seu carrinho aqui no site e finalize o pedido no WhatsApp. Lá, acertamos os detalhes da
+                                estampa com você.
+                            </p>
+                        </div>
+                    </details>
+                </div>
             </section>
 
             {/* SEÇÃO INFORMAÇÕES E MAPA */}

@@ -84,7 +84,8 @@ header nav {
     transition: 0.3s ease;
 }
 
-/* ==================== FOOTER ==================== */
+
+/* ==================== FOOTER (DESKTOP) ==================== */
 footer {
     background-color: var(--color-black);
     position: relative;
@@ -92,7 +93,7 @@ footer {
     color: var(--color-white);
 }
 
-/* Faixa superior do rodapé que aparece nas páginas internas (Sobre, Produtos, etc.) */
+/* Rodapé de informações resumido */
 .footer-info-bar {
     position: relative;
     display: flex;
@@ -100,17 +101,6 @@ footer {
     justify-content: space-between;
     gap: 2rem;
     padding: 2.5rem 7%;
-}
-
-/* Linha gradiente no topo da faixa de informações */
-.footer-info-bar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 0.5px;
-    background: linear-gradient(90deg, var(--color-accent-hover), var(--color-secondary));
 }
 
 .footer-logo {
@@ -124,9 +114,10 @@ footer {
     align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 2.5rem;
+    /* CORRIGIDO: Estava 'nowwrap' e quebrava a tela */
+    gap: 2rem;
     flex: 1;
-    max-width: 950px;
+    max-width: 1250px;
 }
 
 .footer-contact-item {
@@ -171,13 +162,14 @@ footer {
     padding: 1.5rem 7%;
 }
 
+/* Linha de separação */
 .footer-bottom::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 0.5px;
+    height: 1px;
     background: linear-gradient(90deg, var(--color-accent-hover), var(--color-secondary));
 }
 
@@ -220,18 +212,31 @@ footer {
         gap: 1.25rem;
     }
 
-    footer {
-        gap: 0.75rem;
-        padding: 1.3rem 5%;
+    /* Faz a logo e a caixa de contatos ficarem uma embaixo da outra */
+    .footer-info-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        /* Alinha tudo à esquerda no mobile */
+        padding: 2.5rem 5%;
+        gap: 2.5rem;
     }
 
-    .footer-content {
+    /* Força os 4 itens de contato a se empilharem */
+    .footer-contacts {
+        flex-direction: column;
+        width: 100%;
+        gap: 1.8rem;
+    }
+
+    /* Centraliza a barra de direitos autorais no final */
+    .footer-bottom {
         flex-direction: column;
         text-align: center;
+        gap: 0.75rem;
+        padding: 1.5rem 5%;
     }
 
-    footer p {
-        padding-bottom: 0.3rem;
-        font-size: 0.7rem;
+    .footer-bottom p {
+        font-size: 0.75rem;
     }
 }

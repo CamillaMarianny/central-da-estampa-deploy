@@ -101,226 +101,282 @@
 
 /* ==================== SEÇÃO CLIENTES ==================== */
 #clientes {
-    background-color: #000000;
-    display: flex;
-    flex-direction: column;
-    padding: 4% 8%;
-    gap: 2.5rem;
+    background-color: var(--color-black, #000000);
+    padding: 6% 7%;
 }
 
-.clientes-title {
-    text-align: center;
-}
-
-.clientes-container {
+.clientes-layout {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
     gap: 3rem;
 }
 
 .clientes-text {
-    width: 32rem;
-    max-width: 100%;
+    flex: 1;
+    max-width: 450px;
+}
+
+.clientes-title {
+    color: var(--color-secondary, #0080FF);
+    text-align: left;
+    font-size: var(--fs-title-lg, 2.2rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
 }
 
 .clientes-p {
-    font-size: 1.1rem;
-    color: #ffffff;
-    text-align: center;
+    font-size: var(--fs-text-md, 1.1rem);
+    color: var(--color-white, #ffffff);
+    text-align: left;
     line-height: 1.6;
 }
 
+/* O wrapper que segura as setas e a janela do carrossel */
+.carrossel-wrapper {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 650px;
+}
+
+.seta-carrossel {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.seta-carrossel svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    fill: var(--color-secondary, #0080FF);
+    transition: transform 0.2s;
+}
+
+.seta-carrossel:hover svg {
+    transform: scale(1.2);
+}
+
+/* A janela onde o card aparece (Esconde o vazamento de tela) */
 .carrossel-container {
     width: 100%;
-    max-width: 550px;
     position: relative;
-}
-
-.carrossel-container input[type="radio"] {
-    display: none;
-}
-
-#radio01:checked~.janela-visivel .slides-track {
-    transform: translateX(0%);
-}
-
-#radio02:checked~.janela-visivel .slides-track {
-    transform: translateX(-33.333%);
-}
-
-#radio03:checked~.janela-visivel .slides-track {
-    transform: translateX(-66.666%);
+    overflow: hidden;
 }
 
 .janela-visivel {
     width: 100%;
     overflow: hidden;
-    border-radius: 10px;
-    padding-bottom: 3.5rem;
+    border-radius: var(--radius-xl, 12px);
 }
 
+/* O "trilho" que desliza as fotos. Agora configurado 100% via CSS! */
 .slides-track {
     display: flex;
-    width: 300%;
+    width: 100%;
     transition: transform 0.5s ease-in-out;
 }
 
+/* O Segredo do Responsivo: Cada slide é forçado a ter 100% da janela, e o padding dá o respiro lateral */
 .slide {
-    width: 33.333%;
-    padding: 10px;
+    min-width: 100%;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
 }
 
 .cliente-card {
-    background: #F4FAFF;
-    padding: 1.25rem;
-    border-radius: 10px;
+    background-color: var(--color-bg-light-1, #F4FAFF);
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius-xl, 12px);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 1rem;
-    min-height: 13rem;
+    height: 100%;
+    box-sizing: border-box;
 }
 
-.cliente-info-header {
+.cliente-estrelas {
+    color: var(--color-accent-alt, #F35820);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.cliente-card-body {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.cliente-aspas {
+    font-family: serif;
+    font-size: 4rem;
+    line-height: 0.8;
+    color: var(--color-black, #000);
+}
+
+.cliente-texto-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cliente-titulo {
+    font: var(--fw-bold, 700) var(--fs-text-md, 1.1rem) var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-black, #000);
+    margin: 0;
+}
+
+.depoimento-texto {
+    font: var(--fw-regular, 400) var(--fs-text-normal, 0.95rem) var(--ff-secondary, 'Open Sans', sans-serif);
+    color: var(--color-gray-medium, #333);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cliente-perfil {
     display: flex;
     align-items: center;
     gap: 1rem;
+    margin-top: 1rem;
 }
 
-.cliente-info-header img {
+.cliente-perfil img {
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 50%;
     object-fit: cover;
 }
 
-.depoimento {
-    font-size: 0.95rem;
-    color: #222;
+.cliente-dados strong {
+    display: block;
+    font: var(--fw-bold, 700) var(--fs-text-normal, 0.95rem) var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-black, #000);
 }
 
-.redesocial {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #0080FF;
-}
-
-.navegacao-setas {
-    position: absolute;
-    bottom: 0.938rem;
-    width: 100%;
-    padding: 0 3%;
-    display: flex;
-    pointer-events: none;
-    z-index: 30;
-}
-
-.caso-slide01,
-.caso-slide02,
-.caso-slide03 {
-    display: none;
-    width: 100%;
-    justify-content: space-between;
-}
-
-.seta-prev,
-.seta-next {
-    pointer-events: auto;
-    cursor: pointer;
-    color: #ffffff;
-    font-size: 1.5rem;
-    padding: 0 0.5rem;
-}
-
-#radio01:checked~.navegacao-setas .caso-slide01,
-#radio02:checked~.navegacao-setas .caso-slide02,
-#radio03:checked~.navegacao-setas .caso-slide03 {
-    display: flex;
+.cliente-dados span {
+    font: var(--fw-regular, 400) var(--fs-text-sm, 0.8rem) var(--ff-secondary, 'Open Sans', sans-serif);
+    color: var(--color-gray-normal, #555);
 }
 
 .navegacao-bolinhas {
     display: flex;
     justify-content: center;
     gap: 0.6rem;
+    margin-top: 1.5rem;
 }
 
 .bolinha {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #555;
+    background: var(--color-white, #ffffff);
+    border: none;
     cursor: pointer;
     transition: 0.3s;
 }
 
-#radio01:checked~.navegacao-bolinhas label[for="radio01"],
-#radio02:checked~.navegacao-bolinhas label[for="radio02"],
-#radio03:checked~.navegacao-bolinhas label[for="radio03"] {
-    background: #0080FF;
-    transform: scale(1.2);
+.bolinha.ativa {
+    background: var(--color-secondary, #0080FF);
+    transform: scale(1.3);
 }
 
 /* ==================== SEÇÃO FAQ ==================== */
 #faq {
+    padding: 5rem 7%;
+    background-color: var(--color-white, #ffffff);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 4% 7%;
+    align-items: center;
 }
 
 .faq-title {
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
     text-align: center;
+    color: var(--color-secondary, #0080ff);
+}
+
+/* Troquei o Grid por um Flex em Coluna para ficarem um embaixo do outro */
+.faq-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Espaço entre uma pergunta e outra */
+    width: 100%;
+    max-width: 800px;
+    /* Largura máxima para não ficar esticado demais em telas enormes */
 }
 
 .faq-item {
     width: 100%;
-    max-width: 45rem;
-    margin: 0 auto 1.25rem auto;
+    margin: 0;
 }
 
 .faq-pergunta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
-    text-align: left;
-    background-color: #E6EFF8;
-    border-radius: 12px 12px 0 0;
-    padding: 1rem 3rem 1rem 1.5rem;
-    border: 1px solid #d7eaf6;
+    background-color: #EBF2F9;
+    /* Tom de azul acinzentado claro da imagem */
+    border-radius: 8px;
+    padding: 1.2rem 2rem;
     cursor: pointer;
-    position: relative;
     list-style: none;
-}
-
-.pergunta-style {
+    /* Remove a setinha padrão do HTML */
     font: 600 1rem 'Open Sans', sans-serif;
+    color: var(--color-black, #000);
+    transition: background-color 0.3s ease;
 }
 
-.faq-pergunta::after {
-    content: "\2b9f";
-    position: absolute;
-    right: 1.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-    transition: 0.25s;
+.faq-pergunta:hover {
+    background-color: #e0ebf5;
 }
 
-details[open] .faq-pergunta::after {
-    transform: translateY(-50%) rotate(180deg);
+/* Remove a seta padrão extra no WebKit (Safari/Chrome antigos) */
+.faq-pergunta::-webkit-details-marker {
+    display: none;
+}
+
+.faq-seta {
+    fill: #000;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+
+/* Gira a seta quando a resposta está aberta */
+details[open] .faq-seta {
+    transform: rotate(180deg);
+}
+
+/* Quando aberto, arredonda só em cima no sumário */
+details[open] .faq-pergunta {
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid #D6E4F0;
 }
 
 .faq-resposta {
-    background-color: #e6eff88a;
-    padding: 1rem 1.5rem;
-    width: 100%;
-    border: 1px solid #e6f0f8;
+    background-color: #F8FBFE;
+    padding: 1.5rem 2rem;
+    border: 1px solid #EBF2F9;
     border-top: none;
-    border-radius: 0 0 12px 12px;
+    border-radius: 0 0 8px 8px;
 }
 
 .faq-p {
-    font: 300 1rem 'Open Sans', sans-serif;
+    font: 400 1rem 'Open Sans', sans-serif;
+    color: #333;
+    margin: 0;
+    line-height: 1.6;
 }
 
 /* ==================== SEÇÃO INFORMAÇÕES E MAPA ==================== */
@@ -463,6 +519,35 @@ details[open] .faq-pergunta::after {
    RESPONSIVIDADE DA HOME (TABLET E CELULAR)
    ========================================================================== */
 @media screen and (max-width: 1024px) {
+    .clientes-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2.5rem;
+    }
+
+    .clientes-text {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .clientes-title {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .clientes-p {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .carrossel-wrapper {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+
     .informacoes-wrapper {
         grid-template-columns: 1fr;
         gap: 2.5rem;
@@ -504,10 +589,8 @@ details[open] .faq-pergunta::after {
 }
 
 @media screen and (max-width: 768px) {
-
     #destaques,
-    #clientes,
-    #faq {
+    #clientes {
         padding: 2.5rem 5%;
     }
 
@@ -518,6 +601,55 @@ details[open] .faq-pergunta::after {
 
     .produtos-img {
         height: 14rem;
+    }
+
+    #clientes {
+        padding: 4rem 5%; /* Dá um respiro lateral na tela pequena */
+    }
+
+    .clientes-title {
+        font-size: 1.8rem; /* Reduz um pouquinho o título no celular para caber melhor */
+    }
+
+    .carrossel-wrapper {
+        gap: 0; 
+    }
+
+    .seta-carrossel svg {
+        width: 2rem;
+        height: 2rem;
+    }
+    
+    .cliente-card {
+        padding: 1.5rem;
+        margin: 0; 
+    }
+    
+    .cliente-card-body {
+        gap: 0.75rem;
+    }
+    
+    .cliente-aspas {
+        font-size: 3rem;
+    }
+    
+    .cliente-perfil {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    #faq {
+        padding: 3rem 5%;
+    }
+
+    .faq-pergunta {
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    .faq-resposta {
+        padding: 1.25rem;
     }
 }
 
