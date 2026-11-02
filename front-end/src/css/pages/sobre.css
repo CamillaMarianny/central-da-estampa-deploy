@@ -1,0 +1,334 @@
+/****** SECTION SOBRE ******/
+#section-about {
+    background-color: #ffffff;
+    margin: 0 7% 4%;
+}
+
+.about-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5rem;
+    width: 90%;
+}
+
+.quem-somos-title {
+    padding: 4% 0 2% 0;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    text-align: justify;
+    margin-bottom: 8px;
+}
+
+.about-image-wrapper {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+#central-da-estampa-img {
+    height: 10%;
+    width: 70%;
+}
+
+.benefits-card {
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 0 0 20px 20px;
+    padding: 2.5rem 1.2rem 0;
+    align-self: flex-start;
+    width: 100%;
+}
+
+.benefits-list {
+    list-style: none;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2.563rem;
+}
+
+.benefit-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    min-width: 4.5rem;
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.benefit-icon svg {
+    display: block;
+    fill: #F35820;
+    height: 3rem;
+    width: 3rem;
+}
+
+.benefit-item p {
+    font-size: 1.1rem;
+}
+
+
+/****** SECTION SERVIÇOS ******/
+.section-servicos {
+    margin: 5% 7%;
+}
+
+.servicos-title {
+    text-align: center;
+    margin-bottom: 5%;
+}
+
+.service-inner-left {
+    background-color: #e6eff87b;
+    margin: 0 3% 4% 9%;
+    padding: 3%;
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 4.563rem;
+    align-items: center;
+    border-left: 6px solid #0080FF;
+}
+
+.estamparia-title-h3 {
+    font: 700 1.5rem 'Montserrat', sans-serif;
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+.estamparia-subtitle-h4 {
+    font: 400 1.2rem 'Open Sans', sans-serif;
+    color: #000000;
+    margin-bottom: 1.6rem;
+}
+
+.estamparia-p {
+    font: 400 1rem 'Open Sans', sans-serif;
+    color: #000000;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+.service-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.service-icon-line {
+    display: flex;
+    align-items: center;
+    gap: 1.688rem;
+    font-size: 0.8rem;
+}
+
+.mini-icon {
+    fill: #000000;
+    width: 3rem;
+    height: 3rem;
+}
+
+.quality-estamparia {
+    font: 400 1rem 'Open Sans', sans-serif;
+}
+
+.service-image-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.estamparia-img {
+    display: block;
+    width: 27rem;
+    height: 27rem;
+    border-radius: 50%;
+}
+
+.service-inner-right {
+    background-color: #e6eff87b;
+    margin: 0 9% 4% 3%;
+    padding: 3%;
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 4.563rem;
+    align-items: center;
+    border-right: 6px solid #0080FF;
+}
+
+.service-inner-right .service-image-wrapper {
+    order: -1;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DA PÁGINA SOBRE (TABLET E CELULAR)
+   ========================================================================== */
+
+/* TABLETS E TELAS MÉDIAS (Até 1024px) */
+@media screen and (max-width: 1024px) {
+
+    /* Seção Quem Somos: Passa de 2 colunas para 1 coluna */
+    .about-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        width: 100%;
+    }
+
+    /* Ajuste no card lateral escuro para ocupar a largura toda */
+    .benefits-card {
+        border-radius: 20px;
+        /* Arredonda todos os cantos já que ele não está mais colado na lateral */
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    /* Seção Serviços: Empilha o texto e a ilustração (1 coluna) */
+    .service-inner-left,
+    .service-inner-right {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        margin: 0 5% 4% 5%;
+        /* Reduz a margem lateral para não ficar esmagado */
+    }
+
+    /* Remove a inversão de ordem do desktop para garantir padrão no mobile (Imagem embaixo ou em cima) */
+    .service-inner-right .service-image-wrapper {
+        order: 0;
+    }
+}
+
+/* CELULARES (Até 768px) */
+@media screen and (max-width: 768px) {
+    /* 1. QUEM SOMOS: Distância do header e respiro */
+    #section-about {
+        margin: 0;
+        /* Remove a margem lateral para permitir que o bloco preto vaze */
+        padding: 3rem 5% 0 5%;
+        /* 3rem de padding top afasta o texto do header */
+    }
+
+    .quem-somos-title {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+
+    /* Aumenta a imagem da loja para ocupar a tela toda */
+    .about-image-wrapper {
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    #central-da-estampa-img {
+        width: 100% !important;
+        /* Força 100% anulando os 70% do desktop */
+        height: auto !important;
+        object-fit: cover;
+        border-radius: 8px;
+        /* Dá um acabamento mais moderno */
+    }
+
+    /* 2. CARTÃO DE BENEFÍCIOS (Cobrindo tudo) */
+    .benefits-card {
+        /* Margens negativas puxam o card para cobrir as laterais da tela toda */
+        margin: 3rem -5% 0 -5%;
+        width: calc(100% + 10%);
+        border-radius: 20px 20px 0 0;
+        /* Deixa arredondado só em cima como no design */
+        padding: 3rem 5%;
+        box-sizing: border-box;
+    }
+
+    .benefit-item p {
+        font-size: 1rem;
+        /* Ajusta o tamanho da fonte para mobile */
+    }
+
+
+    /* 3. NOSSOS SERVIÇOS */
+    .section-servicos {
+        margin: 3rem 5% 4%;
+    }
+
+    .servicos-title {
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    /* Empilha os textos e a imagem um embaixo do outro */
+    .service-inner-left,
+    .service-inner-right {
+        display: flex;
+        flex-direction: column;
+        margin: 0 0 4rem 0;
+        padding: 0 0 0 1.2rem;
+        /* Espaço entre a linha azul e o texto */
+        border-left: 4px solid var(--color-secondary, #0080FF);
+        /* Recria a linha azul lateral */
+        background-color: transparent;
+        gap: 2rem;
+    }
+
+    .estamparia-title-h3 {
+        font-size: 1.5rem;
+        text-align: left;
+    }
+
+    .estamparia-subtitle-h4 {
+        font-size: 0.95rem;
+        text-align: left;
+        line-height: 1.4;
+        margin-bottom: 1rem;
+    }
+
+    .estamparia-p {
+        text-align: left;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Ajusta o alinhamento dos ícones do serviço */
+    .service-icons {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+
+    .service-icon-line {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .mini-icon svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: #000;
+        /* Garante que os ícones fiquem pretos */
+    }
+
+    /* Garante que a imagem fique embaixo do texto e com o corte arredondado no topo */
+    .service-inner-right .service-image-wrapper,
+    .service-inner-left .service-image-wrapper {
+        width: 100%;
+        order: 2;
+    }
+
+    .estamparia-img {
+        width: 100%;
+        height: auto;
+        /* Isso recria aquele corte em formato de cúpula/arco no topo da foto */
+        border-radius: 50% 50% 0 0 / 15% 15% 0 0;
+        object-fit: cover;
+    }
+}
