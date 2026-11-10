@@ -1,0 +1,24 @@
+{
+  "name": "central-da-estampa-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API REST documentada para o Projeto Integrador Central da Estampa.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "file-type": "^21.0.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.4"
+  }
+}

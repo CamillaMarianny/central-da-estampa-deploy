@@ -66,7 +66,14 @@ Implementação dos models e da área administrativa do sistema no Django, além
 
 ## 📂 Estrutura do projeto
 
-A organização do projeto segue uma estrutura voltada para facilitar a manutenção, o desenvolvimento e a separação dos diferentes elementos da aplicação.
+As implementações atuais ficam organizadas por tecnologia:
+
+- `front-end/` — aplicação React e Vite.
+- `backend-node/` — API REST em Node.js, Express e MySQL.
+- `backend_raiz/` — implementação Django, incluindo configuração, models e migrações.
+- `docs/` — relatório do Projeto Integrador.
+
+As pastas `back-end/` e `front-end-antigo/` foram mantidas porque contêm arquivos diferentes das implementações atuais. `back-end/` inclui um banco SQLite versionado; `front-end-antigo/` inclui páginas administrativas e versões antigas de páginas de produtos. Elas foram preservadas para não remover dados ou materiais que ainda possam ser importantes.
 
 
 Central-da-Estampa/  
