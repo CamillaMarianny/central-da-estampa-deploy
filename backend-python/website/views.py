@@ -1,16 +1,12 @@
-from django.shortcuts import render
 from rest_framework import viewsets
-from .models import Categoria, Item
-from .serializers import ItemSerializer
-from .models import Categoria, Produto, ProdutoImagem, Cliente, SolicitacaoOrcamento, ItemOrcamento, Portfolio
+from .models import (
+    Categoria, Produto, ProdutoImagem, Cliente, 
+    SolicitacaoOrcamento, ItemOrcamento, Portfolio
+)
 from .serializers import (
     CategoriaSerializer, ProdutoSerializer, ProdutoImagemSerializer, 
     ClienteSerializer, SolicitacaoOrcamentoSerializer, ItemOrcamentoSerializer, PortfolioSerializer
 )
-
-class ItemViewSet(viewsets.ModelViewSet):
-    queryset = Item.objects.all()
-    serializer_class = ItemSerializer
 
 class CategoriaViewSet(viewsets.ModelViewSet):
     queryset = Categoria.objects.all()
