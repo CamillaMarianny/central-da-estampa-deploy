@@ -1,89 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import '../css/pages/produtos.css';
 import { Link } from 'react-router-dom';
-
-const listaProdutos = [
-    {
-        id: 1,
-        nome: 'Azulejo de Mesa',
-        categoria: 'Azulejo de Mesa',
-        desc: 'Com suporte 15x15.\nVarejo e Atacado.',
-        img: '/img/produto_azulejo_de_mesa_01.png',
-        linkVerMais: '/produto/azulejo-de-mesa',
-    },
-    {
-        id: 2,
-        nome: 'Bloco de Notas',
-        categoria: 'Bloco de Notas',
-        desc: 'Capa Kraft e folhas\nautocolantes.\nVarejo e Atacado.',
-        img: '/img/produto_bloco_de_notas_ilustrativa_01.png',
-        linkVerMais: '/produto/bloco-de-notas',
-    },
-    {
-        id: 3,
-        nome: 'Bolsa mochila',
-        categoria: 'Bolsa Mochila',
-        desc: 'Malha Oxford resistente.\nMínimo: 45 unidades.',
-        img: '/img/produto_bolsa_mochila_ilustrativa_01.jpg',
-        linkVerMais: '/produto/bolsa-mochila',
-    },
-    {
-        id: 4,
-        nome: 'Caneca Branca',
-        categoria: 'Caneca',
-        desc: 'Porcelana premium 325ml.\nVarejo e Atacado.',
-        img: '/img/produto_caneca_ilustrativa_01.jpg',
-        linkVerMais: '/produto/caneca-branca',
-    },
-    {
-        id: 5,
-        nome: 'Camisa Gola Padre',
-        categoria: 'Camisas',
-        desc: 'Elegância moderna.\nVarejo e Atacado.',
-        img: '/img/produto_camisa_gola_padre_ilustrativa_01.jpg',
-        linkVerMais: '/produto/camisa-gola-padre',
-    },
-    {
-        id: 6,
-        nome: 'Camisa Gola Polo',
-        categoria: 'Camisas',
-        desc: 'Elegância e durabilidade.\nVarejo e Atacado.',
-        img: '/img/produto_camisa_gola_polo_ilustrativa_01.jpg',
-        linkVerMais: '/produto/camisa-gola-polo',
-    },
-    {
-        id: 7,
-        nome: 'Camisa Manga Curta',
-        categoria: 'Camisas',
-        desc: 'Malha fria anti-pilling.\nVarejo e Atacado.',
-        img: '/img/produto_camisa_manga_curta_ilustrativa_01.jpg',
-        linkVerMais: '/produto/camisa-manga-curta',
-    },
-    {
-        id: 8,
-        nome: 'Camisa Manga Longa',
-        categoria: 'Camisas',
-        desc: 'Proteção UV50 e secagem\nrápida.\nVarejo e Atacado.',
-        img: '/img/produto_camisa_manga_longa_ilustrativa_01.jpg',
-        linkVerMais: '/produto/camisa-manga-longa',
-    },
-    {
-        id: 9,
-        nome: 'Ecobag',
-        categoria: 'Ecobag',
-        desc: 'Tecido acetinado 25x35.\nMínimo: 10 unidades.',
-        img: '/img/produto_ecobag_ilustrativa_01.jpg',
-        linkVerMais: '/produto/ecobag',
-    },
-    {
-        id: 10,
-        nome: 'Placa de Mesa MDF',
-        categoria: 'Placa de Mesa MDF',
-        desc: 'Para QR Code.\nVarejo e Atacado.',
-        img: '/img/produto_placa_de_mesa_mdf_ilustrativa_01.jpg',
-        linkVerMais: '/produto/placa-de-mesa-mdf',
-    },
-];
 
 const categoriasDisponiveis = [
     'Todas as categorias',
@@ -97,13 +14,45 @@ const categoriasDisponiveis = [
 ];
 
 export default function Produtos() {
-    // Estado para armazenar qual categoria o usuário escolheu
+    const [produtos, setProdutos] = useState([]);
     const [categoriaAtual, setCategoriaAtual] = useState('Todas as categorias');
-    // Estado para abrir/fechar o menu dropdown no mobile
     const [dropdownAberto, setDropdownAberto] = useState(false);
 
-    // Filtra os produtos com base na categoria escolhida
-    const produtosFiltrados = listaProdutos.filter((produto) => {
+    useEffect(() => {
+        async function buscarProdutos() {
+            try {
+                // Faz a chamada para a API Node.js
+                const resposta = await fetch('http://localhost:3001/api/produtos');
+                if (!resposta.ok) return;
+
+                const dadosDoBanco = await resposta.json();
+
+                // Transforma o JSON do banco no formato que o seu visual espera
+                const produtosAdaptados = dadosDoBanco.map(item => {
+                    const imagemUrl = item.imagens && item.imagens.length > 0
+                        ? item.imagens[0].url_imagem
+                        : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+
+                    return {
+                        id: item.id_produto,
+                        nome: item.nome,
+                        categoria: item.categoria_nome,
+                        desc: item.descricao || '',
+                        img: imagemUrl,
+                        linkVerMais: `/produto/${item.id_produto}`, // Link agora usa o ID
+                    };
+                });
+
+                setProdutos(produtosAdaptados);
+            } catch (erro) {
+                console.error("Erro ao buscar os produtos:", erro);
+            }
+        }
+
+        buscarProdutos();
+    }, []);
+
+    const produtosFiltrados = produtos.filter((produto) => {
         if (categoriaAtual === 'Todas as categorias') return true;
         return produto.categoria === categoriaAtual;
     });
@@ -119,7 +68,6 @@ export default function Produtos() {
             <div className="catalogo-container">
                 {/* Menu lateral de Categorias (Ou Dropdown no Mobile) */}
                 <aside className="filtro-card">
-                    {/* O header agora é clicável no celular para abrir o menu */}
                     <div
                         className="filtro-header"
                         onClick={() => setDropdownAberto(!dropdownAberto)}
@@ -149,7 +97,7 @@ export default function Produtos() {
                                     setDropdownAberto(false); // Fecha o dropdown ao clicar
                                 }}
                             >
-                                {/* Usa um 'radio button' falso visual para ficar igual ao seu print */}
+                                {/* Usa um 'radio button' falso visual para ficar igual ao seu print  VERIFICAR ESSA PARTE*/}
                                 <div className="radio-falso">
                                     {categoriaAtual === categoria && <div className="radio-marcado"></div>}
                                 </div>
@@ -159,7 +107,6 @@ export default function Produtos() {
                     </ul>
                 </aside>
 
-                {/* Lista de Produtos (Agora exibe apenas os filtrados) */}
                 <section className="produtos-lista">
                     {produtosFiltrados.length > 0 ? (
                         produtosFiltrados.map((produto) => (
@@ -176,7 +123,7 @@ export default function Produtos() {
                                 <div className="produto-info">
                                     <h3>{produto.nome}</h3>
                                     <p>
-                                        {produto.desc.split('\n').map((linha, index) => (
+                                        {produto.desc?.split('\n').map((linha, index) => (
                                             <span key={index}>
                                                 {linha}
                                                 <br />

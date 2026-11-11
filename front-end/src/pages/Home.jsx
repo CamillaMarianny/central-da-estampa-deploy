@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -9,59 +10,6 @@ L.Icon.Default.mergeOptions({
     iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
-
-const produtosDestaque = [
-    {
-        id: 1,
-        nome: 'Camisa Manga Curta',
-        desc1: 'Malha fria anti-pilling.',
-        desc2: 'Varejo e Atacado.',
-        img: 'img/produto_camisa_manga_curta_ilustrativa_01.jpg',
-        alt: 'Camisa manga curta básica',
-        linkVerMais: '#',
-        msgWhats: 'Olá, gostaria de informações sobre a camiseta manga curta.',
-    },
-    {
-        id: 2,
-        nome: 'Camisa Gola Polo',
-        desc1: 'Elegância e durabilidade.',
-        desc2: 'Varejo e Atacado.',
-        img: 'img/produto_camisa_gola_polo_ilustrativa_01.jpg',
-        alt: 'Camisa gola polo preta',
-        linkVerMais: '#',
-        msgWhats: 'Olá, gostaria de informações sobre a camisa gola polo.',
-    },
-    {
-        id: 3,
-        nome: 'Ecobag',
-        desc1: 'Tecido acetinado 25x35.',
-        desc2: 'Mínimo 10 unidades.',
-        img: 'img/produto_ecobag_ilustrativa_01.jpg',
-        alt: 'Ecobag',
-        linkVerMais: '#',
-        msgWhats: 'Olá, gostaria de informações sobre a ecobag.',
-    },
-    {
-        id: 4,
-        nome: 'Caneca',
-        desc1: 'Porcelana premium 325ml.',
-        desc2: 'Varejo e Atacado.',
-        img: 'img/produto_caneca_ilustrativa_01.jpg',
-        alt: 'Caneca branca.',
-        linkVerMais: '#',
-        msgWhats: 'Olá, gostaria de informações sobre a caneca.',
-    },
-    {
-        id: 5,
-        nome: 'Placa de Mesa MDF',
-        desc1: 'Para QR Code.',
-        desc2: 'Varejo e Atacado.',
-        img: 'img/produto_placa_de_mesa_mdf_ilustrativa_01.jpg',
-        alt: 'Placa de mesa MDF branca.',
-        linkVerMais: '#',
-        msgWhats: 'Olá, gostaria de informações sobre a placa de mesa MDF.',
-    }
-];
 
 const listaDepoimentos = [
     {
@@ -95,7 +43,44 @@ const listaDepoimentos = [
 
 export default function Home() {
     const [mostrarTopo, setMostrarTopo] = useState(false);
+    const [produtosDestaque, setProdutosDestaque] = useState([]); 
     const mapRef = useRef(null);
+
+    // Efeito para buscar os produtos de destaque da API
+    useEffect(() => {
+        async function buscarDestaques() {
+            try {
+                const resposta = await fetch('http://localhost:3001/api/produtos');
+                if (!resposta.ok) return;
+
+                const dadosDoBanco = await resposta.json();
+
+                // Pega apenas os 4 primeiros produtos para exibir como destaque e adapta o formato
+                const destaquesAdaptados = dadosDoBanco.slice(0, 4).map(item => {
+                    const imagemUrl = item.imagens && item.imagens.length > 0
+                        ? item.imagens[0].url_imagem
+                        : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+
+                    return {
+                        id: item.id_produto,
+                        nome: item.nome,
+                        desc1: item.categoria_nome,
+                        desc2: item.descricao || 'Varejo e Atacado.',
+                        img: imagemUrl,
+                        alt: item.nome,
+                        linkVerMais: `/produto/${item.id_produto}`,
+                        msgWhats: `Olá, gostaria de informações sobre ${item.nome}.`,
+                    };
+                });
+
+                setProdutosDestaque(destaquesAdaptados);
+            } catch (erro) {
+                console.error("Erro ao buscar destaques:", erro);
+            }
+        }
+
+        buscarDestaques();
+    }, []);
 
     // Efeito para o botão de scroll
     useEffect(() => {
@@ -179,16 +164,16 @@ export default function Home() {
                                 <p className="produtos-p">{produto.desc2}</p>
                             </div>
                             <div className="produtos-botoes">
-                                <a href={produto.linkVerMais} className="a-produtos a-ver-mais">
+                                <Link to={produto.linkVerMais} className="a-produtos a-ver-mais">
                                     Ver mais
-                                </a>
+                                </Link>
                                 <a
                                     href={`https://wa.me/5561993401162?text=${encodeURIComponent(produto.msgWhats)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="a-produtos a-whatsapp"
                                 >
-                                    Comprar pelo Whatsap
+                                    Comprar pelo Whatsapp
                                 </a>
                             </div>
                         </div>
