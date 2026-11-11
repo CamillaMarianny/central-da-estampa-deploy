@@ -38,7 +38,7 @@ class Produto(models.Model):
 
 class ProdutoImagem(models.Model):
     produto = models.ForeignKey(Produto, on_delete=models.CASCADE, related_name='imagens')
-    url_imagem = models.CharField(max_length=255)
+    imagem = models.ImageField(upload_to='produtos/')
     texto_alternativo = models.CharField(max_length=150, blank=True, null=True)
     imagem_principal = models.BooleanField(default=False)
     criado_em = models.DateTimeField(auto_now_add=True)
