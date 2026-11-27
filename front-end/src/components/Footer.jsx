@@ -3,6 +3,14 @@ import { useLocation } from 'react-router-dom';
 export default function Footer() {
     const location = useLocation();
 
+    // Não renderiza o Footer (nenhuma variação) nas rotas de admin ou login
+    if (
+        location.pathname.startsWith('/admin') ||
+        location.pathname.includes('login')
+    ) {
+        return null;
+    }
+
     // Verifica se estamos na página inicial (Home)
     const isHomePage = location.pathname === '/';
 

@@ -26,7 +26,7 @@ p {
 .homepage-title,
 .sobre-title {
     font: 700 2rem var(--ff-primary, 'Montserrat', sans-serif);
-    color: var(--color-primary, #0080FF);
+    color: var(--color-secondary, #0080FF);
 }
 
 /* ==================== BOTÕES FLUTUANTES ==================== */

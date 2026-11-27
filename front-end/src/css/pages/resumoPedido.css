@@ -1,0 +1,270 @@
+.resumo-pedido {
+    background: var(--color-bg-light-main);
+}
+
+.resumo-pedido__conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.resumo-pedido__voltar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--color-secondary);
+    text-decoration: none;
+}
+
+.resumo-pedido__titulo {
+    margin: 0;
+    font-size:
+        var(--fs-title-main);
+}
+
+.resumo-pedido__intro {
+    margin: 6px 0 0;
+    font-size: var(--fs-text-normal);
+    color: var(--color-gray-medium);
+}
+
+.resumo-pedido__colunas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.resumo-pedido__itens {
+    flex: 1 1 440px;
+    min-width: 0;
+}
+
+.resumo-pedido__envio {
+    flex: 1 1 400px;
+    min-width: 0;
+}
+
+.resumo-pedido__bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+}
+
+.resumo-pedido__bloco h2 {
+    margin: 0;
+    font-size: var(--fs-text-md);
+}
+
+.resumo-pedido__vazio {
+    align-items: flex-start;
+}
+
+/* Um item do carrinho */
+.resumo-pedido__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.resumo-pedido__foto {
+    width: 84px;
+    height: 104px;
+    flex: none;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+}
+
+.resumo-pedido__info {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resumo-pedido__info strong {
+    font-size: var(--fs-text-md);
+}
+
+/* Etiquetas de tamanho, cor, modelo e material */
+.resumo-pedido__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.resumo-pedido__etiqueta {
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-light-2);
+    color: var(--color-primary);
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.resumo-pedido__controles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    font-size: var(--fs-text-md-sm);
+}
+
+/* Controle de quantidade: − 01 + */
+.resumo-pedido__quantidade {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-md);
+}
+
+.resumo-pedido__quantidade button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-text-lg);
+    cursor: pointer;
+}
+
+.resumo-pedido__quantidade span {
+    min-width: 28px;
+    text-align: center;
+    font-weight: var(--fw-semibold);
+}
+
+.resumo-pedido__remover {
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--color-danger-text);
+    cursor: pointer;
+}
+
+.resumo-pedido__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.resumo-pedido__total strong {
+    font-size: var(--fs-text-xl);
+}
+
+.resumo-pedido__nota {
+    margin: 0;
+    font-size: var(--fs-text-sm);
+    color: var(--color-gray-normal);
+}
+
+.resumo-pedido__nota--centro {
+    text-align: center;
+}
+
+/* Formulário */
+.resumo-pedido__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.resumo-pedido__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resumo-pedido__campo label,
+.resumo-pedido__rotulo {
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.resumo-pedido__campo input,
+.resumo-pedido__campo textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-lg);
+    font: inherit;
+    font-size: var(--fs-text-normal);
+}
+
+.resumo-pedido__campo textarea {
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+/* Prévia da mensagem: respeita as quebras de linha do texto */
+.resumo-pedido__previa {
+    margin-top: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-light-main);
+    font-size: var(--fs-text-md-sm);
+    line-height: 1.6;
+    color: var(--color-gray-medium);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Botão principal */
+.resumo-pedido__enviar {
+    min-height: 52px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: var(--fs-text-normal);
+    font-weight: var(--fw-bold);
+    cursor: pointer;
+    transition: filter var(--transition-fast);
+}
+
+.resumo-pedido__enviar:hover {
+    filter: brightness(1.12);
+}
+
+.resumo-pedido__botao-claro {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+    color: inherit;
+    text-decoration: none;
+}
+
+.resumo-pedido :focus-visible {
+    outline: 3px solid var(--color-accent-hover);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .resumo-pedido__conteudo {
+        padding: 24px 16px 48px;
+    }
+}

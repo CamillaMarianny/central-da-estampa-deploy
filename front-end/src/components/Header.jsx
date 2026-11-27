@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import CarrinhoSidebar from './CarrinhoSidebar';
 import BarraPesquisaSidebar from './BarraPesquisaSidebar';
 import { useCart } from '../context/CartContext';
@@ -8,6 +8,12 @@ export default function Header() {
     const [menuAberto, setMenuAberto] = useState(false);
     const { setCarrinhoAberto } = useCart();
     const [pesquisaAberta, setPesquisaAberta] = useState(false);
+    const location = useLocation();
+
+    // Se a URL começar com /admin, não renderiza o Header
+    if (location.pathname.startsWith('/admin')) {
+        return null;
+    }
 
     return (
         <>

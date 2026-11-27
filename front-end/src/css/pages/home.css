@@ -11,6 +11,109 @@
     object-fit: cover;
 }
 
+/* ==================== SEÇÃO COMO FUNCIONA ==================== */
+.como-funciona {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 64px 72px;
+    background: var(--color-black);
+}
+
+.como-funciona__intro {
+    max-width: 720px;
+    text-align: center;
+}
+
+.como-funciona__intro p {
+    margin: 12px 0 0;
+    line-height: 1.6;
+    color: var(--color-white);
+}
+
+/* Os 4 passos: lado a lado e quebram de linha em telas menores */
+.como-funciona__passos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.como-funciona__passo {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+}
+
+.como-funciona__passo-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-primary);
+}
+
+/* Bolinha com o número do passo */
+.como-funciona__numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-circle);
+    background: var(--color-accent);
+    font-weight: var(--fw-bold);
+    color: var(--color-white);
+}
+
+.como-funciona__passo h3 {
+    margin: 0;
+    font-size: var(--fs-text-md);
+}
+
+.como-funciona__passo p {
+    margin: 0;
+    font-size: var(--fs-text-normal);
+    line-height: 1.5;
+    color: var(--color-gray-dark);
+}
+
+/* Faixa de aviso */
+.como-funciona__aviso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0;
+    padding: 18px 24px;
+    border-radius: var(--radius-xl);
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: var(--fs-text-normal);
+    line-height: 1.5;
+}
+
+.como-funciona__aviso svg {
+    flex: none;
+}
+
+@media (max-width: 700px) {
+    .como-funciona {
+        padding: 48px 20px;
+    }
+}
+
+
 /* ==================== SEÇÃO DESTAQUES ==================== */
 #destaques {
     padding: 4% 5%;
@@ -589,6 +692,7 @@ details[open] .faq-pergunta {
 }
 
 @media screen and (max-width: 768px) {
+
     #destaques,
     #clientes {
         padding: 2.5rem 5%;
@@ -604,35 +708,37 @@ details[open] .faq-pergunta {
     }
 
     #clientes {
-        padding: 4rem 5%; /* Dá um respiro lateral na tela pequena */
+        padding: 4rem 5%;
+        /* Dá um respiro lateral na tela pequena */
     }
 
     .clientes-title {
-        font-size: 1.8rem; /* Reduz um pouquinho o título no celular para caber melhor */
+        font-size: 1.8rem;
+        /* Reduz um pouquinho o título no celular para caber melhor */
     }
 
     .carrossel-wrapper {
-        gap: 0; 
+        gap: 0;
     }
 
     .seta-carrossel svg {
         width: 2rem;
         height: 2rem;
     }
-    
+
     .cliente-card {
         padding: 1.5rem;
-        margin: 0; 
+        margin: 0;
     }
-    
+
     .cliente-card-body {
         gap: 0.75rem;
     }
-    
+
     .cliente-aspas {
         font-size: 3rem;
     }
-    
+
     .cliente-perfil {
         flex-direction: column;
         align-items: flex-start;

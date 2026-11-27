@@ -5,6 +5,8 @@ import Home from './pages/Home';
 import Sobre from './pages/Sobre';
 import Produtos from './pages/Produtos';
 import ProdutoDetalhe from './pages/ProdutoDetalhe';
+import ResumoPedido from './pages/ResumoPedido';
+import AdminLogin from './pages/Admin/AdminLogin';
 import { CartProvider } from './context/CartContext';
 
 export default function App() {
@@ -17,6 +19,8 @@ export default function App() {
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/produtos" element={<Produtos />} />
           <Route path="/produto/:id" element={<ProdutoDetalhe />} />
+          <Route path="/resumo-pedido" element={<ResumoPedido />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -41,9 +41,32 @@ const listaDepoimentos = [
     }
 ];
 
+const iconesComoFunciona = {
+    busca: 'M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+    carrinho: 'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z',
+    enviar: 'M2.01 21 23 12 2.01 3 2 10l15 2-15 2z',
+    whatsapp: 'M12.05 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.05 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.04l-.3-.18-3.1.82.83-3.03-.2-.31A8.1 8.1 0 0 1 12.05 3.8zM8.9 7.6c-.2 0-.5.07-.76.35-.26.28-1 .98-1 2.4s1.03 2.78 1.17 2.97c.14.2 2 3.07 4.85 4.3 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.14-1.68-.83-1.94-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.9 1.12-.17.19-.33.21-.62.07-.29-.14-1.2-.44-2.29-1.41-.85-.75-1.42-1.68-1.58-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.33.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.49z',
+    info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
+};
+
+const passosComoFunciona = [
+    { titulo: 'Escolha os produtos', icone: 'busca', texto: 'Navegue pela vitrine e veja tamanhos, cores e detalhes de cada item.' },
+    { titulo: 'Monte seu carrinho', icone: 'carrinho', texto: 'Adicione tudo o que você quer pedir. Dá para remover itens quando quiser.' },
+    { titulo: 'Envie o resumo', icone: 'enviar', texto: 'Clique em Finalizar pedido e envie o resumo para o WhatsApp da loja.' },
+    { titulo: 'Finalize com a loja', icone: 'whatsapp', texto: 'Lá você combina a arte da estampa e os detalhes finais do pedido com a gente.' },
+];
+
+function Icone({ nome, tamanho = 26 }) {
+    return (
+        <svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={iconesComoFunciona[nome]} />
+        </svg>
+    );
+}
+
 export default function Home() {
     const [mostrarTopo, setMostrarTopo] = useState(false);
-    const [produtosDestaque, setProdutosDestaque] = useState([]); 
+    const [produtosDestaque, setProdutosDestaque] = useState([]);
     const mapRef = useRef(null);
 
     // Efeito para buscar os produtos de destaque da API
@@ -144,6 +167,32 @@ export default function Home() {
                     alt="Banner Central da Estampa"
                     id="banner-inicio"
                 />
+            </section>
+
+            {/* SEÇÃO COMO FUNCIONA */}
+            <section className="como-funciona" aria-labelledby="titulo-como-funciona">
+                <div className="como-funciona__intro">
+                    <h1 className=" homepage-title destaques-title">COMO FUNCIONA</h1>
+                    <p>Nosso site é a vitrine da loja. Você escolhe o que quer e envia o pedido direto para a gente.</p>
+                </div>
+
+                <ol className="como-funciona__passos">
+                    {passosComoFunciona.map((passo, i) => (
+                        <li className="como-funciona__passo" key={passo.titulo}>
+                            <div className="como-funciona__passo-topo">
+                                <span className="como-funciona__numero">{i + 1}</span>
+                                <Icone nome={passo.icone} />
+                            </div>
+                            <h3>{passo.titulo}</h3>
+                            <p>{passo.texto}</p>
+                        </li>
+                    ))}
+                </ol>
+
+                <p className="como-funciona__aviso">
+                    <Icone nome="info" tamanho={24} />
+                    <span><strong>Aqui você não paga nada.</strong> A compra é finalizada pelo WhatsApp, direto com a loja.</span>
+                </p>
             </section>
 
             {/* SEÇÃO DESTAQUES */}
