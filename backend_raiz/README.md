@@ -50,17 +50,22 @@ python manage.py createsuperuser
 ```bash
 python manage.py runserver
 ```
-O servidor estará disponível em: `http://127.0.0`
+O servidor estará disponível em: ``${import.meta.env.VITE_API_URL}/produtos/`
+`
 
 ---
 
 ## 📖 Documentação Interativa e Administração
 Com o servidor rodando, você pode testar e explorar todos os endpoints diretamente pelo navegador:
 
-* **Painel Administrativo:** `http://127.0.0admin/`
-* **Swagger UI (Testes interativos):** `http://127.0.0api/docs/`
-* **Redoc (Documentação visual):** `http://127.0.0api/redoc/`
-* **Esquema OpenAPI (JSON/YAML):** `http://127.0.0api/schema/`
+* **Painel Administrativo:** ``${import.meta.env.VITE_API_URL}/produtos/`
+admin/`
+* **Swagger UI (Testes interativos):** ``${import.meta.env.VITE_API_URL}/produtos/`
+api/docs/`
+* **Redoc (Documentação visual):** ``${import.meta.env.VITE_API_URL}/produtos/`
+api/redoc/`
+* **Esquema OpenAPI (JSON/YAML):** ``${import.meta.env.VITE_API_URL}/produtos/`
+api/schema/`
 
 ---
 

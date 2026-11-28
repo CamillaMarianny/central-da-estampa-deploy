@@ -128,6 +128,7 @@ CORS_ALLOWED_ORIGINS = [origin.strip() for origin in os.getenv("CORS_ALLOWED_ORI
 CORS_ALLOW_ALL_ORIGINS = DEBUG  # Permite qualquer origem somente durante o desenvolvimento local.
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if origin.strip()]  # Lê origens HTTPS confiáveis para formulários administrativos.
 
+
 SECURE_SSL_REDIRECT = not DEBUG  # Redireciona requisições de produção para HTTPS.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https") if not DEBUG else None  # Reconhece HTTPS encaminhado pelo proxy do Render.
 SESSION_COOKIE_SECURE = not DEBUG  # Envia cookies de sessão somente por HTTPS em produção.
@@ -138,3 +139,14 @@ SECURE_HSTS_PRELOAD = False  # Não solicita pré-carregamento HSTS para um dom�
 SECURE_CONTENT_TYPE_NOSNIFF = True  # Impede que o navegador tente adivinhar o tipo de conteúdo.
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"  # Limita informações de referência enviadas a outros domínios.
 X_FRAME_OPTIONS = "DENY"  # Impede que páginas do Django sejam incorporadas em frames.
+
+# Configurações de CORS para comunicação com o Front-end
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "`${import.meta.env.VITE_API_URL}/produtos/`",
+]
+
+# Permite adicionar a URL do front-end publicado (ex: Vercel) via variável de ambiente no Render
+FRONTEND_URL = os.environ.get("FRONTEND_URL")
+if FRONTEND_URL:
+    CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)

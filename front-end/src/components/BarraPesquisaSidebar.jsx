@@ -11,7 +11,7 @@ export default function BarraPesquisaSidebar({ isOpen, onClose }) {
     useEffect(() => {
         async function buscarProdutosParaPesquisa() {
             try {
-                const resposta = await fetch('http://localhost:3001/api/produtos');
+                const resposta = await fetch('`${import.meta.env.VITE_API_URL}/produtos/`');
                 if (!resposta.ok) return;
 
                 const dadosDoBanco = await resposta.json();

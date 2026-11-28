@@ -22,7 +22,7 @@ export default function Produtos() {
         async function buscarProdutos() {
             try {
                 // Faz a chamada para a API Node.js
-                const resposta = await fetch('http://localhost:3001/api/produtos');
+                const resposta = await fetch('`${import.meta.env.VITE_API_URL}/produtos/`');
                 if (!resposta.ok) return;
 
                 const dadosDoBanco = await resposta.json();

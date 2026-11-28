@@ -21,7 +21,7 @@ export default function ProdutoDetalhe() {
             setCarregando(true);
             try {
                 // Faz a chamada para a API passando o ID
-                const resposta = await fetch(`http://localhost:3001/api/produtos/${id}`);
+                const resposta = await fetch(`${import.meta.env.VITE_API_URL}/produtos/${id}`);
 
                 if (!resposta.ok) {
                     setProduto(null);
