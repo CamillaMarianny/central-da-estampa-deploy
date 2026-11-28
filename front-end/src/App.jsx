@@ -12,7 +12,6 @@ import AdminDashboard from './pages/Admin/AdminDashboard';
 import AdminProdutos from "./pages/Admin/AdminProdutos";
 import AdminAdicionarProdutos from "./pages/Admin/AdminAdicionarProdutos";
 import AdminEditarProduto from "./pages/Admin/AdminEditarProdutos";
-import { CartProvider } from './context/CartContext';
 
 export default function App() {
   return (
