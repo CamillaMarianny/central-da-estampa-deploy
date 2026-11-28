@@ -1,8 +1,0 @@
-# Dependências locais instaladas pelo npm.
-node_modules/
-# Segredos e parâmetros privados do ambiente de execução.
-.env
-# Arquivos de referência de arte enviados ao formulário do UC-10.
-uploads/
-# Registros de diagnóstico gerados pelo npm.
-npm-debug.log*
