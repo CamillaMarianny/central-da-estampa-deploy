@@ -18,13 +18,16 @@ function comNegrito(texto) {
 }
 
 export default function ResumoPedido() {
-    const { itens, removerDoCarrinho, alterarQuantidade } = useCart();
-
-    const [nome, setNome] = useState('');
-    const [observacao, setObservacao] = useState('');
-
-    const subtotal = (item) => parseFloat(item.preco) * item.quantidade;
-    const total = itens.reduce((soma, item) => soma + subtotal(item), 0);
+    const { itens, removerDoCarrinho, alterarQuantidade, limparCarrinho } = useCart();
+    
+        const [nome, setNome] = useState('');
+        const [observacao, setObservacao] = useState('');
+    
+        // Guarda o link do WhatsApp depois do envio (para mostrar a tela de "pedido enviado")
+        const [linkEnviado, setLinkEnviado] = useState(null);
+    
+        const subtotal = (item) => parseFloat(item.preco) * item.quantidade;
+        const total = itens.reduce((soma, item) => soma + subtotal(item), 0);
 
     // Mensagem final: é a MESMA que aparece na prévia e que vai para o WhatsApp
     function montarMensagem() {
@@ -53,16 +56,37 @@ export default function ResumoPedido() {
     }
 
     const mensagem = montarMensagem();
-
-    function enviar(evento) {
-        evento.preventDefault(); // não recarrega a página
-        if (itens.length === 0) return;
-
-        // AQUI: registre o pedido no back-end (é o que vai aparecer na tela Pedidos do Admin)
-
-        const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
-        window.open(url, '_blank', 'noopener,noreferrer');
-    }
+    
+        function enviar(evento) {
+            evento.preventDefault(); // não recarrega a página
+            if (itens.length === 0) return;
+    
+            // AQUI: registre o pedido no back-end (é o que vai aparecer na tela Pedidos do Admin)
+    
+            const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+    
+            setLinkEnviado(url);   // guarda o link, caso o cliente precise abrir o WhatsApp de novo
+            limparCarrinho?.();    // esvazia o carrinho: o pedido já foi montado
+        }
+    
+        // Depois do envio: o carrinho já está vazio, então mostramos esta tela no lugar do resumo
+        if (linkEnviado) {
+            return (
+                <main className="resumo-pedido">
+                    <div className="resumo-pedido__conteudo">
+                        <h1 className="resumo-pedido__titulo">Resumo enviado para o WhatsApp</h1>
+                        <div className="resumo-pedido__bloco resumo-pedido__vazio">
+                            <p>Falta só tocar em enviar na conversa. A loja entra em contato para combinar a arte e os detalhes do pedido.</p>
+                            <a href={linkEnviado} target="_blank" rel="noopener noreferrer" className="resumo-pedido__enviar">
+                                ABRIR O WHATSAPP DE NOVO
+                            </a>
+                            <Link to="/produtos" className="resumo-pedido__botao-claro">Voltar para a loja</Link>
+                        </div>
+                    </div>
+                </main>
+            );
+        }
 
     // Carrinho vazio: não tem o que enviar
     if (itens.length === 0) {

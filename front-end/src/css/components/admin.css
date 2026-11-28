@@ -1,0 +1,808 @@
+.admin {
+    --alvo: 44px;
+    /* tamanho mínimo para clicar/tocar */
+}
+
+/* ---------- Base ---------- */
+.admin *,
+.admin *::before,
+.admin *::after {
+    box-sizing: border-box;
+}
+
+.admin {
+    margin: 0;
+    font-family: var(--ff-secondary);
+    color: var(--color-gray-dark);
+    background: var(--color-bg-light-main);
+}
+
+.admin h1,
+.admin h2 {
+    margin: 0;
+}
+
+.admin p {
+    margin: 0;
+}
+
+/* Foco visível para quem navega pelo teclado */
+.admin :focus-visible {
+    outline: 3px solid var(--color-accent-hover);
+    outline-offset: 2px;
+}
+
+/* Esconde o texto só visualmente (continua lido por leitores de tela) */
+.admin .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Ícones SVG (vêm do "sprite" no começo de cada página) */
+.admin .icone {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Estrutura: barra lateral + conteúdo ---------- */
+.admin .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+.admin .conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    /* deixa a tabela rolar em vez de estourar a tela */
+    padding: 32px 40px;
+}
+
+/* ---------- Barra lateral ---------- */
+.admin .lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px 18px;
+    background: var(--color-black);
+}
+
+.admin .logo {
+    padding: 0 6px;
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-xl);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+.admin .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin .menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--alvo);
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    font-size: var(--fs-text-normal);
+    font-weight: var(--fw-regular);
+    color: var(--color-gray-light);
+    text-decoration: none;
+}
+
+.admin .menu a:hover {
+    background: var(--color-gray-dark);
+}
+
+/* Página atual */
+.admin .menu a[aria-current="page"] {
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-weight: var(--fw-semibold);
+}
+
+.admin .usuario {
+    margin-top: auto;
+    /* empurra para o fim da barra */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid var(--color-gray-medium);
+}
+
+.admin .usuario__foto {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-circle);
+    background: var(--color-gray-muted);
+    /* troque por <img> quando tiver a foto */
+}
+
+.admin .usuario__nome {
+    flex: 1;
+    color: var(--color-white);
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.admin .usuario__cargo {
+    display: block;
+    color: var(--color-gray-light);
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-regular);
+}
+
+.admin .usuario button {
+    min-width: var(--alvo);
+    min-height: var(--alvo);
+    border: 0;
+    background: transparent;
+    color: var(--color-gray-light);
+    cursor: pointer;
+}
+
+/* ---------- Topo da página (título + ações) ---------- */
+.admin .topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin .topo h1 {
+    font-size: var(--fs-title-main);
+}
+
+.admin .topo p {
+    margin-top: 4px;
+    font-size: var(--fs-text-md-sm);
+    color: var(--color-gray-normal);
+}
+
+.admin .topo__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin .topo__acoes label {
+    font-size: var(--fs-text-md-sm);
+    color: var(--color-gray-normal);
+}
+
+.admin .voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--alvo);
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* ---------- Blocos brancos ---------- */
+.admin .caixa {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+}
+
+.admin .caixa h2 {
+    font-size: var(--fs-text-md);
+}
+
+.admin .caixa__ajuda {
+    margin-top: 4px;
+    font-size: var(--fs-text-sm);
+    color: var(--color-gray-normal);
+}
+
+/* ---------- Botões ---------- */
+.admin .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--alvo);
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    font: var(--fw-semibold) var(--fs-text-md-sm) var(--ff-secondary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter var(--transition-fast);
+}
+
+.admin .botao--azul {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.admin .botao--laranja {
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+
+.admin .botao--claro {
+    background: var(--color-white);
+    color: var(--color-gray-dark);
+    border-color: var(--color-gray-light);
+}
+
+.admin .botao--perigo {
+    background: transparent;
+    color: var(--color-danger-text);
+}
+
+.admin .botao:hover {
+    filter: brightness(1.12);
+}
+
+/* Botão só com ícone (editar, excluir) */
+.admin .botao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--alvo);
+    height: var(--alvo);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.admin .botao-icone--perigo {
+    color: var(--color-danger-text);
+}
+
+.admin .botao-icone:hover {
+    background: var(--color-bg-light-main);
+}
+
+/* ---------- Campos de formulário ---------- */
+.admin .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin .campo label {
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.admin .campo small {
+    font-size: var(--fs-text-sm);
+    color: var(--color-gray-normal);
+}
+
+.admin input[type="text"],
+.admin input[type="email"],
+.admin input[type="search"],
+.admin select,
+.admin textarea {
+    width: 100%;
+    min-height: var(--alvo);
+    padding: 0 14px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    font: var(--fw-regular) var(--fs-text-md-sm) var(--ff-secondary);
+    color: var(--color-gray-dark);
+}
+
+.admin textarea {
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+/* Campo que o usuário não pode mudar (ex.: ID) */
+.admin input[readonly] {
+    background: var(--color-gray-bg);
+    color: var(--color-gray-normal);
+}
+
+/* ---------- Cartões de números (dashboard) ---------- */
+.admin .cartoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.admin .cartao {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+}
+
+.admin .cartao__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-light-2);
+    color: var(--color-primary);
+}
+
+.admin .cartao__titulo {
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+    letter-spacing: .06em;
+    color: var(--color-gray-normal);
+}
+
+.admin .cartao__valor {
+    margin: 2px 0;
+    font-size: var(--fs-title-main);
+    font-weight: var(--fw-bold);
+}
+
+.admin .cartao__comparacao {
+    font-size: var(--fs-text-sm);
+    color: var(--color-gray-normal);
+}
+
+/* ---------- Gráfico de barras horizontais ---------- */
+.admin .barras {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin .barra {
+    display: grid;
+    grid-template-columns: 130px 1fr 40px;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--fs-text-md-sm);
+}
+
+.admin .barra__trilho {
+    height: 14px;
+    background: var(--color-gray-bg);
+    border-radius: var(--radius-md);
+}
+
+/* A largura vem do style="--valor: 38%" escrito no HTML */
+.admin .barra__preenchida {
+    width: var(--valor);
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-md);
+}
+
+.admin .barra__numero {
+    font-weight: var(--fw-semibold);
+    text-align: right;
+}
+
+/* ---------- Tabelas ---------- */
+.admin .tabela-rolagem {
+    overflow-x: auto;
+}
+
+/* em tela pequena a tabela rola para o lado */
+
+.admin table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-text-normal);
+}
+
+.admin th {
+    padding: 10px 12px;
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+    text-align: left;
+    color: var(--color-gray-normal);
+}
+
+.admin td {
+    padding: 14px 12px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.admin .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* números alinhados */
+.admin .centro {
+    text-align: center;
+}
+
+.admin .suave {
+    color: var(--color-gray-normal);
+}
+
+/* Etiquetas de status (cor + texto, nunca só a cor) */
+.admin .selo {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.admin .selo--alta {
+    background: #dcf3e3;
+    color: #14532d;
+}
+
+.admin .selo--media {
+    background: #fdebb0;
+    color: #5c3d00;
+}
+
+.admin .selo--baixa {
+    background: var(--color-gray-bg);
+    color: var(--color-gray-medium);
+}
+
+.admin .selo--neutro {
+    background: var(--color-gray-bg);
+    color: var(--color-gray-dark);
+    font-weight: var(--fw-regular);
+    padding: 4px 12px;
+}
+
+/* ---------- Lista de produtos ---------- */
+.admin .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin .filtros input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.admin .filtros select {
+    min-width: 220px;
+    width: auto;
+}
+
+.admin .produto {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: var(--fw-semibold);
+}
+
+/* Quadrado no lugar da foto. Troque por <img class="thumb" src="..."> */
+.admin .thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-light-2);
+    color: var(--color-primary);
+    object-fit: cover;
+}
+
+.admin .acoes {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---------- Formulário de produto (adicionar / editar) ---------- */
+.admin .form-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.admin .form-area__dados {
+    flex: 2 1 420px;
+    min-width: 0;
+    gap: 20px;
+}
+
+.admin .form-area__foto {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.admin .linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.admin .linha>* {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.admin .linha>.campo--grande {
+    flex: 2 1 260px;
+}
+
+.admin .foto-atual,
+.admin .upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 220px;
+    padding: 16px;
+    border-radius: var(--radius-xl);
+    text-align: center;
+}
+
+.admin .foto-atual {
+    background: var(--color-bg-light-2);
+    color: var(--color-primary);
+}
+
+/* Área de arrastar a imagem: o <input type="file"> fica escondido dentro do <label> */
+.admin .upload {
+    border: 2px dashed var(--color-gray-light);
+    background: var(--color-placeholder-bg);
+    color: var(--color-gray-normal);
+    font-size: var(--fs-text-md-sm);
+    cursor: pointer;
+}
+
+.admin .upload:focus-within {
+    outline: 3px solid var(--color-accent-hover);
+    outline-offset: 2px;
+}
+
+.admin .upload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.admin .botoes-foto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin .rodape-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+}
+
+.admin .rodape-form__botoes {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 900px) {
+    .admin .layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* A barra lateral vira uma faixa no topo */
+    .admin .lateral {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 16px;
+        gap: 12px 24px;
+    }
+
+    .admin .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .admin .usuario {
+        margin: 0 0 0 auto;
+        border-top: 0;
+        padding: 0;
+    }
+
+    .admin .conteudo {
+        padding: 24px 16px;
+    }
+
+    .admin .barra {
+        grid-template-columns: 100px 1fr 36px;
+    }
+}
+
+/* =========================================================
+   Páginas extras: Pedidos, Configurações e popup de excluir
+   ========================================================= */
+
+/* Conteúdo mais estreito (Configurações) */
+.admin .conteudo--estreito {
+    max-width: 900px;
+}
+
+/* ---------- Pedidos: lista à esquerda, resumo à direita ---------- */
+.admin .pedidos-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.admin .pedidos-area__lista {
+    flex: 2 1 520px;
+    min-width: 0;
+}
+
+.admin .pedidos-area__resumo {
+    flex: 1 1 320px;
+    min-width: 0;
+    gap: 14px;
+}
+
+/* Linha do pedido que está aberto no painel */
+.admin .linha-ativa td {
+    background: var(--color-bg-light-1);
+}
+
+/* Número do pedido (é um botão para abrir o resumo) */
+.admin .link-pedido {
+    min-height: var(--alvo);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: var(--fw-semibold) var(--fs-text-normal) var(--ff-secondary);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.admin .selo--enviado {
+    background: var(--color-gray-bg);
+    color: var(--color-gray-medium);
+}
+
+.admin .selo--atendido {
+    background: #dcf3e3;
+    color: #14532d;
+}
+
+/* Itens dentro do painel do pedido */
+.admin .itens-pedido {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin .itens-pedido li {
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border-light);
+    font-size: var(--fs-text-md-sm);
+}
+
+.admin .itens-pedido span {
+    display: block;
+    color: var(--color-gray-normal);
+}
+
+.admin .subtitulo {
+    margin-bottom: 4px;
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--color-gray-normal);
+}
+
+.admin .painel-botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.admin .painel-botoes__linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin .painel-botoes__linha .botao {
+    flex: 1 1 130px;
+}
+
+/* ---------- Popup de confirmar exclusão (<dialog>) ---------- */
+.admin .dialogo {
+    width: 440px;
+    max-width: calc(100% - 32px);
+    padding: 28px;
+    border: 0;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+    color: var(--color-gray-dark);
+}
+
+/* Fundo escurecido atrás do popup */
+.admin .dialogo::backdrop {
+    background: rgba(11, 11, 15, .6);
+}
+
+.admin .dialogo__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-circle);
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+}
+
+.admin .dialogo h2 {
+    margin-bottom: 12px;
+    font-size: var(--fs-text-lg);
+}
+
+.admin .dialogo p {
+    font-size: var(--fs-text-normal);
+    line-height: 1.5;
+    color: var(--color-gray-medium);
+}
+
+.admin .dialogo__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.admin .botao--excluir {
+    background: var(--color-danger-text);
+    color: var(--color-white);
+}

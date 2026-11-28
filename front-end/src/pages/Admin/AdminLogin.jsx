@@ -16,7 +16,7 @@ export default function LoginAdmin() {
         if (email === 'admin@admin.com' && password === '123456') {
             setErro('');
             // Redireciona via React Router (sem recarregar a página)
-            navigate('/adm-estatisticas');
+            navigate('/admin/dashboard');
         } else {
             setErro('Credenciais inválidas. Tente novamente.');
             setPassword('');

@@ -41,12 +41,28 @@ export function CartProvider({ children }) {
         setItens((prevItens) => prevItens.filter((_, index) => index !== indexParaRemover));
     };
 
+    // Muda a quantidade de um item (nunca fica menor que 1). Usada pelos botões − e + do resumo.
+    const alterarQuantidade = (index, novaQuantidade) => {
+        setItens((prevItens) =>
+            prevItens.map((item, i) =>
+                i === index ? { ...item, quantidade: Math.max(1, novaQuantidade) } : item
+            )
+        );
+    };
+
+    // Esvazia o carrinho. Usada depois que o cliente envia o resumo para o WhatsApp.
+    const limparCarrinho = () => {
+        setItens([]);
+    };
+
     return (
         <CartContext.Provider
             value={{
                 itens,
                 adicionarAoCarrinho,
                 removerDoCarrinho,
+                alterarQuantidade,
+                limparCarrinho,
                 carrinhoAberto,
                 setCarrinhoAberto
             }}

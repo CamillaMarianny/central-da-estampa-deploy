@@ -143,7 +143,7 @@ X_FRAME_OPTIONS = "DENY"  # Impede que páginas do Django sejam incorporadas em 
 # Configurações de CORS para comunicação com o Front-end
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "`${import.meta.env.VITE_API_URL}/produtos/`",
+    "http://127.0.0.1:5173",
 ]
 
 # Permite adicionar a URL do front-end publicado (ex: Vercel) via variável de ambiente no Render
