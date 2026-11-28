@@ -1,0 +1,25 @@
+# Define um Blueprint do Render para publicar a API Django.
+services: # Inicia os serviços web gerenciados pelo Blueprint.
+  - type: web # Cria um serviço HTTP para a aplicação.
+    name: central-da-estampa-api # Define o nome do serviço e do subdomínio Render.
+    runtime: python # Usa o runtime Python nativo do Render.
+    plan: free # Mantém o serviço no plano gratuito, sujeito às limitações atuais do Render.
+    rootDir: backend_raiz # Executa os comandos de implantação na pasta do Django.
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate # Instala dependências, coleta estáticos e aplica migrações.
+    startCommand: gunicorn backend.wsgi:application --bind 0.0.0.0:$PORT # Inicia o servidor WSGI na porta atribuída pelo Render.
+    healthCheckPath: /api/ # Verifica se o endpoint raiz da API responde.
+    envVars: # Declara as variáveis de configuração do serviço.
+      - key: PYTHON_VERSION # Seleciona uma versão estável do Python disponível no Render.
+        value: 3.14.10 # Mantém a versão compatível com o ambiente local e as dependências atuais.
+      - key: DEBUG # Desativa as páginas detalhadas de erro em produção.
+        value: "false" # Mantém DEBUG desativado no serviço publicado.
+      - key: SECRET_KEY # Define a chave secreta fora do código-fonte.
+        generateValue: true # Solicita ao Render a geração e proteção da chave.
+      - key: ALLOWED_HOSTS # Restringe os domínios permitidos pelo Django.
+        value: central-da-estampa-api.onrender.com # Permite o domínio atribuído a este serviço.
+      - key: DATABASE_URL # Recebe a conexão do PostgreSQL sem gravar credenciais no repositório.
+        sync: false # Solicita que a URL privada seja configurada no painel do Render.
+      - key: CORS_ALLOWED_ORIGINS # Recebe somente a origem pública do frontend.
+        sync: false # Solicita a origem do frontend no painel do Render.
+      - key: CSRF_TRUSTED_ORIGINS # Configura a origem HTTPS confiável do painel administrativo.
+        value: https://central-da-estampa-api.onrender.com # Confia no domínio HTTPS do serviço.
