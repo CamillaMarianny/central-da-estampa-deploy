@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import AdminIcone from "./AdminIcone";   // mesma pasta (components/admin)
-import "../../css/components/Admin.css";
+import "../../css/components/admin.css";
 
 // Popup "Excluir ...?". Use dentro de uma página do Admin (dentro do <AdminLayout>).
 //

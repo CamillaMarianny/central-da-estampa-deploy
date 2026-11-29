@@ -6,3 +6,4 @@ media/
 .vscode
 .venv/
 .github/
+front-end/.env

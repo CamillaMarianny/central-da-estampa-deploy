@@ -73,28 +73,29 @@ export default function Home() {
     useEffect(() => {
         async function buscarDestaques() {
             try {
-                const resposta = await fetch('`${import.meta.env.VITE_API_URL}/produtos/`');
+                const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+                const resposta = await fetch(`${API_URL}/produtos/`);
                 if (!resposta.ok) return;
 
                 const dadosDoBanco = await resposta.json();
 
                 // Pega apenas os 4 primeiros produtos para exibir como destaque e adapta o formato
-                const destaquesAdaptados = dadosDoBanco.slice(0, 4).map(item => {
-                    const imagemUrl = item.imagens && item.imagens.length > 0
-                        ? item.imagens[0].url_imagem
-                        : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+            const destaquesAdaptados = dadosDoBanco.slice(0, 4).map(item => {
+                const imagemUrl = item.imagens && item.imagens.length > 0
+                    ? item.imagens[0].url_imagem
+                    : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
 
-                    return {
-                        id: item.id_produto,
-                        nome: item.nome,
-                        desc1: item.categoria_nome,
-                        desc2: item.descricao || 'Varejo e Atacado.',
-                        img: imagemUrl,
-                        alt: item.nome,
-                        linkVerMais: `/produto/${item.id_produto}`,
-                        msgWhats: `Olá, gostaria de informações sobre ${item.nome}.`,
-                    };
-                });
+                return {
+                    id: item.id,
+                    nome: item.nome,
+                    desc1: item.categoria_nome || `Categoria ${item.categoria}`,
+                    desc2: item.descricao || 'Varejo e Atacado.',
+                    img: imagemUrl,
+                    alt: item.nome,
+                    linkVerMais: `/produto/${item.id}`,
+                    msgWhats: `Olá, gostaria de informações sobre ${item.nome}.`,
+                };
+            });
 
                 setProdutosDestaque(destaquesAdaptados);
             } catch (erro) {

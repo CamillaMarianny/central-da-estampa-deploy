@@ -1,12 +1,14 @@
+
 """Serializadores e exemplos usados pela API e pela documentação OpenAPI."""
 
+from django.db import transaction  # NOVO: permite criar a solicitação e seus itens em uma única transação.
 from drf_spectacular.utils import OpenApiExample, extend_schema_serializer  # Importa recursos para documentar exemplos de entrada e saída.
 from rest_framework import serializers  # Importa os serializadores do Django REST Framework.
 
 from .models import Categoria, Cliente, Item, ItemOrcamento, Portfolio, Produto, ProdutoImagem, SolicitacaoOrcamento  # Importa os modelos expostos pelos endpoints.
 
 
-def _resource_examples(resource_name, request_data, response_data):  # Agrupa exemplos de requisição e resposta para um recurso.
+def _resource_examples(resource_name, request_data, response_data):  # Agrupa exemplos de requisição e saída para um recurso.
     return [  # Devolve exemplos separados para entrada e saída na documentação.
         OpenApiExample(  # Cria um exemplo que aparece no corpo de requisição.
             name=f"Requisição - {resource_name}",  # Nomeia o exemplo de entrada.
@@ -48,20 +50,6 @@ class CategoriaSerializer(serializers.ModelSerializer):  # Converte categorias e
         model = Categoria  # Associa o serializador ao modelo Categoria.
         fields = "__all__"  # Expõe todos os campos do modelo.
 
-
-@extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de Produto.
-    "Produto",  # Identifica o recurso documentado.
-    {"categoria": 1, "nome": "Camiseta básica", "descricao": "Camiseta para personalização.", "quantidade_minima": 1, "ativo": True},  # Exemplifica os campos de entrada do produto.
-    {"id": 1, "categoria": 1, "nome": "Camiseta básica", "descricao": "Camiseta para personalização.", "tipo_tecido": None, "cores_disponiveis": None, "tamanhos_disponiveis": None, "quantidade_minima": 1, "ativo": True, "criado_em": "2026-01-01T10:00:00Z", "atualizado_em": "2026-01-01T10:00:00Z"},  # Exemplifica a resposta completa.
-))  # Finaliza os exemplos do serializador.
-class ProdutoSerializer(serializers.ModelSerializer):  # Converte produtos entre modelos Django e JSON.
-    """Serializa os campos do modelo Produto."""  # Explica a função deste serializador.
-
-    class Meta:  # Declara as opções do serializador.
-        model = Produto  # Associa o serializador ao modelo Produto.
-        fields = "__all__"  # Expõe todos os campos do modelo.
-
-
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de ProdutoImagem.
     "ProdutoImagem",  # Identifica o recurso documentado.
     {"produto": 1, "url_imagem": "https://exemplo.com/camiseta.jpg", "texto_alternativo": "Camiseta azul", "imagem_principal": True},  # Exemplifica os campos de entrada da imagem.
@@ -75,6 +63,61 @@ class ProdutoImagemSerializer(serializers.ModelSerializer):  # Converte imagens 
         fields = "__all__"  # Expõe todos os campos do modelo.
 
 
+
+@extend_schema_serializer(examples=_resource_examples(
+    "Produto",
+    {
+        "categoria": 1,
+        "nome": "Camiseta básica",
+        "descricao": "Camiseta para personalização.",
+        "quantidade_minima": 1,
+        "ativo": True
+    },
+    {
+        "id": 1,
+        "categoria": 1,
+        "categoria_nome": "Camisetas",
+        "nome": "Camiseta básica",
+        "descricao": "Camiseta para personalização.",
+        "tipo_tecido": "Algodão",
+        "cores_disponiveis": "Preto, Branco",
+        "tamanhos_disponiveis": "P, M, G, GG",
+        "quantidade_minima": 1,
+        "ativo": True,
+        "imagens": [
+            {
+                "id": 1,
+                "produto": 1,
+                "url_imagem": "https://exemplo.com/camiseta.jpg",
+                "texto_alternativo": "Camiseta básica",
+                "imagem_principal": True,
+                "criado_em": "2026-01-01T10:00:00Z"
+            }
+        ],
+        "criado_em": "2026-01-01T10:00:00Z",
+        "atualizado_em": "2026-01-01T10:00:00Z"
+    }
+))
+class ProdutoSerializer(serializers.ModelSerializer):
+    """Serializa os dados do produto, incluindo categoria e imagens relacionadas."""
+
+    # NOVO: retorna o nome da categoria para facilitar a exibição no frontend.
+    categoria_nome = serializers.CharField(
+        source="categoria.nome",
+        read_only=True
+    )
+
+    # NOVO: retorna todas as imagens cadastradas para o produto.
+    imagens = ProdutoImagemSerializer(
+        many=True,
+        read_only=True
+    )
+
+    class Meta:
+        model = Produto
+        fields = "__all__"
+
+
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de Cliente.
     "Cliente",  # Identifica o recurso documentado.
     {"nome": "Ana Silva", "telefone": "61999990000", "email": "ana@example.com"},  # Exemplifica os campos de entrada do cliente.
@@ -86,34 +129,187 @@ class ClienteSerializer(serializers.ModelSerializer):  # Converte clientes entre
     class Meta:  # Declara as opções do serializador.
         model = Cliente  # Associa o serializador ao modelo Cliente.
         fields = "__all__"  # Expõe todos os campos do modelo.
+        # NOVO: impede que o cliente ou a aplicação alterem o identificador e a data de criação.
+        read_only_fields = ("id", "criado_em")
 
 
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de ItemOrcamento.
     "ItemOrcamento",  # Identifica o recurso documentado.
-    {"solicitacao": 1, "produto": 1, "quantidade": 2, "tamanho": "M", "cor": "Azul"},  # Exemplifica os campos de entrada do item.
-    {"id": 1, "solicitacao": 1, "produto": 1, "quantidade": 2, "tamanho": "M", "cor": "Azul", "observacoes_personalizacao": None, "referencia_arte": None},  # Exemplifica a resposta completa.
+    {
+        "produto": 1,
+        "quantidade": 2,
+        "tamanho": "M",
+        "cor": "Azul",
+        "observacoes_personalizacao": "Estampa na frente.",
+        "referencia_arte": "https://exemplo.com/arte.png",
+    },  # ALTERAÇÃO: exemplifica os dados enviados dentro da solicitação, sem exigir o ID da solicitação.
+    {
+        "id": 1,
+        "solicitacao": 1,
+        "produto": 1,
+        "quantidade": 2,
+        "tamanho": "M",
+        "cor": "Azul",
+        "observacoes_personalizacao": "Estampa na frente.",
+        "referencia_arte": "https://exemplo.com/arte.png",
+    },  # Exemplifica a resposta completa.
 ))  # Finaliza os exemplos do serializador.
 class ItemOrcamentoSerializer(serializers.ModelSerializer):  # Converte itens de orçamento entre modelos Django e JSON.
     """Serializa os campos do modelo ItemOrcamento."""  # Explica a função deste serializador.
 
+    # NOVO: o cliente informa o ID de um produto existente e ativo.
+    # O vínculo com a solicitação será preenchido automaticamente na criação.
+    produto = serializers.PrimaryKeyRelatedField(
+        queryset=Produto.objects.filter(ativo=True)
+    )
+
     class Meta:  # Declara as opções do serializador.
         model = ItemOrcamento  # Associa o serializador ao modelo ItemOrcamento.
         fields = "__all__"  # Expõe todos os campos do modelo.
+        # NOVO: o ID do item e a solicitação relacionada são definidos pelo backend.
+        read_only_fields = ("id", "solicitacao")
 
 
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de SolicitacaoOrcamento.
     "SolicitacaoOrcamento",  # Identifica o recurso documentado.
-    {"cliente": 1, "status": "pendente", "observacoes": "Solicito orçamento para camisetas."},  # Exemplifica os campos de entrada da solicitação.
-    {"id": 1, "cliente": 1, "data_solicitacao": "2026-01-01T10:00:00Z", "status": "pendente", "observacoes": "Solicito orçamento para camisetas.", "itens": []},  # Exemplifica a resposta completa.
+    {
+        "cliente": {
+            "nome": "Ana Silva",
+            "telefone": "61999990000",
+            "email": "ana@example.com",
+        },
+        "observacoes": "Solicito orçamento para camisetas.",
+        "itens": [
+            {
+                "produto": 1,
+                "quantidade": 10,
+                "tamanho": "M",
+                "cor": "Preto",
+                "observacoes_personalizacao": "Estampa na frente e nas costas.",
+                "referencia_arte": "https://exemplo.com/arte.png",
+            }
+        ],
+    },  # ALTERAÇÃO: agora o exemplo representa a criação de cliente, solicitação e itens em uma única requisição.
+    {
+        "id": 1,
+        "cliente": {
+            "id": 1,
+            "nome": "Ana Silva",
+            "telefone": "61999990000",
+            "email": "ana@example.com",
+            "criado_em": "2026-01-01T10:00:00Z",
+        },
+        "data_solicitacao": "2026-01-01T10:00:00Z",
+        "status": "pendente",
+        "observacoes": "Solicito orçamento para camisetas.",
+        "itens": [
+            {
+                "id": 1,
+                "solicitacao": 1,
+                "produto": 1,
+                "quantidade": 10,
+                "tamanho": "M",
+                "cor": "Preto",
+                "observacoes_personalizacao": "Estampa na frente e nas costas.",
+                "referencia_arte": "https://exemplo.com/arte.png",
+            }
+        ],
+    },  # ALTERAÇÃO: exemplifica a resposta com os dados relacionados.
 ))  # Finaliza os exemplos do serializador.
 class SolicitacaoOrcamentoSerializer(serializers.ModelSerializer):  # Converte solicitações de orçamento entre modelos Django e JSON.
-    """Inclui os itens associados ao orçamento apenas para leitura."""  # Explica o campo relacionado somente para leitura.
+    """Permite criar uma solicitação com os dados do cliente e seus itens associados."""
 
-    itens = ItemOrcamentoSerializer(many=True, read_only=True)  # Inclui os itens existentes sem permitir criá-los neste endpoint.
+    # ALTERAÇÃO: os dados do cliente passam a ser recebidos junto com a solicitação.
+    cliente = ClienteSerializer()
+
+    # ALTERAÇÃO: os itens passam a ser recebidos junto com a solicitação.
+    # allow_empty=False exige pelo menos um produto no orçamento.
+    itens = ItemOrcamentoSerializer(many=True, allow_empty=False)
 
     class Meta:  # Declara as opções do serializador.
         model = SolicitacaoOrcamento  # Associa o serializador ao modelo SolicitacaoOrcamento.
-        fields = "__all__"  # Expõe todos os campos do modelo e o relacionamento somente para leitura.
+        fields = "__all__"  # Mantém todos os campos do modelo e os relacionamentos aninhados.
+        # NOVO: identificador e data são gerados pelo próprio banco/backend.
+        read_only_fields = ("id", "data_solicitacao")
+
+    # NOVO: valida os dados gerais antes de iniciar a criação da solicitação.
+    def validate(self, attrs):
+        # Uma nova solicitação pública sempre deve começar como pendente.
+        # O status não pode ser definido pelo cliente no formulário.
+        if self.instance is None:
+            status = attrs.get("status", "pendente")
+
+            if status != "pendente":
+                raise serializers.ValidationError({
+                    "status": "Uma nova solicitação deve iniciar como pendente."
+                })
+
+        return attrs
+
+    # NOVO: cria cliente, solicitação e itens de forma atômica.
+    # Se qualquer etapa falhar, o banco desfaz todas as operações.
+    @transaction.atomic
+    def create(self, validated_data):
+        # Separa os dados aninhados para criar cada registro na ordem correta.
+        cliente_data = validated_data.pop("cliente")
+        itens_data = validated_data.pop("itens")
+
+        # O status inicial é definido pelo backend, nunca pelo formulário público.
+        validated_data.pop("status", None)
+
+        # Primeiro, registra os dados de contato do cliente.
+        cliente = Cliente.objects.create(**cliente_data)
+
+        # Em seguida, cria a solicitação vinculada ao cliente.
+        solicitacao = SolicitacaoOrcamento.objects.create(
+            cliente=cliente,
+            status="pendente",
+            **validated_data,
+        )
+
+        # Por fim, registra todos os produtos relacionados à solicitação.
+        for item_data in itens_data:
+            ItemOrcamento.objects.create(
+                solicitacao=solicitacao,
+                **item_data,
+            )
+
+        return solicitacao
+
+    # NOVO: permite que a equipe administrativa atualize os dados da solicitação.
+    # Se os itens forem enviados novamente, os itens anteriores serão substituídos.
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        cliente_data = validated_data.pop("cliente", None)
+        itens_data = validated_data.pop("itens", None)
+
+        # Atualiza os dados do cliente somente quando forem enviados.
+        if cliente_data is not None:
+            for campo, valor in cliente_data.items():
+                setattr(instance.cliente, campo, valor)
+
+            instance.cliente.save()
+
+        # Atualiza os campos diretos da solicitação, como status e observações.
+        for campo, valor in validated_data.items():
+            setattr(instance, campo, valor)
+
+        instance.save()
+
+
+        instance.save()
+
+        # Substitui os itens somente se a requisição administrativa os enviar.
+        if itens_data is not None:
+            instance.itens.all().delete()
+
+            for item_data in itens_data:
+                ItemOrcamento.objects.create(
+                    solicitacao=instance,
+                    **item_data,
+                )
+
+        return instance
 
 
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de Portfolio.

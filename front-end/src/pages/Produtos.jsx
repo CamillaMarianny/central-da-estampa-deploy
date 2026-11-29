@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import '../css/pages/produtos.css';
 import { Link } from 'react-router-dom';
+// Endereço-base da API Django.
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
 
 const categoriasDisponiveis = [
     'Todas as categorias',
@@ -22,27 +24,26 @@ export default function Produtos() {
         async function buscarProdutos() {
             try {
                 // Faz a chamada para a API Node.js
-                const resposta = await fetch('`${import.meta.env.VITE_API_URL}/produtos/`');
+                const resposta = await fetch(`${API_URL}/produtos/`);
                 if (!resposta.ok) return;
 
                 const dadosDoBanco = await resposta.json();
 
                 // Transforma o JSON do banco no formato que o seu visual espera
-                const produtosAdaptados = dadosDoBanco.map(item => {
-                    const imagemUrl = item.imagens && item.imagens.length > 0
-                        ? item.imagens[0].url_imagem
-                        : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+            const produtosAdaptados = dadosDoBanco.map(item => {
+                const imagemUrl = item.imagens && item.imagens.length > 0
+                    ? item.imagens[0].url_imagem
+                    : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
 
-                    return {
-                        id: item.id_produto,
-                        nome: item.nome,
-                        categoria: item.categoria_nome,
-                        desc: item.descricao || '',
-                        img: imagemUrl,
-                        linkVerMais: `/produto/${item.id_produto}`, // Link agora usa o ID
-                    };
-                });
-
+                return {
+                    id: item.id,
+                    nome: item.nome,
+                    categoria: item.categoria_nome || `Categoria ${item.categoria}`,
+                    desc: item.descricao || '',
+                    img: imagemUrl,
+                    linkVerMais: `/produto/${item.id}`,
+                };
+            });
                 setProdutos(produtosAdaptados);
             } catch (erro) {
                 console.error("Erro ao buscar os produtos:", erro);

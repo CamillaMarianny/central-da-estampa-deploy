@@ -14,6 +14,7 @@ export function CartProvider({ children }) {
             // Verifica se o produto com as mesmas características já está no carrinho
             const itemExistente = prevItens.find(
                 (item) =>
+                    item.produtoId === produtoSelecionado.produtoId &&
                     item.nome === produtoSelecionado.nome &&
                     item.tamanho === produtoSelecionado.tamanho &&
                     item.cor === produtoSelecionado.cor &&

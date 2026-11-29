@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import '../css/components/pesquisa.css';
+// Endereço-base da API Django.
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
 
 export default function BarraPesquisaSidebar({ isOpen, onClose }) {
     const [termoPesquisa, setTermoPesquisa] = useState('');
@@ -11,25 +13,25 @@ export default function BarraPesquisaSidebar({ isOpen, onClose }) {
     useEffect(() => {
         async function buscarProdutosParaPesquisa() {
             try {
-                const resposta = await fetch('`${import.meta.env.VITE_API_URL}/produtos/`');
+                const resposta = await fetch(`${API_URL}/produtos/`);
                 if (!resposta.ok) return;
 
                 const dadosDoBanco = await resposta.json();
 
-                // 3. Traduz o JSON do banco para o formato que a pesquisa entende
-                const produtosAdaptados = dadosDoBanco.map(item => {
-                    const imagemUrl = item.imagens && item.imagens.length > 0
-                        ? item.imagens[0].url_imagem
-                        : 'https://via.placeholder.com/150x150?text=Sem+Imagem';
+                // Traduz o JSON do banco para o formato que a pesquisa entende
+            const produtosAdaptados = dadosDoBanco.map(item => {
+                const imagemUrl = item.imagens && item.imagens.length > 0
+                    ? item.imagens[0].url_imagem
+                    : 'https://via.placeholder.com/150x150?text=Sem+Imagem';
 
-                    return {
-                        id: item.id_produto,
-                        nome: item.nome,
-                        // Usamos a descrição e a categoria para enriquecer a busca
-                        desc1: `${item.categoria_nome} ${item.descricao || ''}`,
-                        img: imagemUrl,
-                    };
-                });
+                return {
+                    id: item.id,
+                    nome: item.nome,
+                    // Usa a descrição e a categoria para enriquecer a busca
+                    desc1: `${item.categoria_nome || `Categoria ${item.categoria}`} ${item.descricao || ''}`,
+                    img: imagemUrl,
+                };
+            });
 
                 setProdutos(produtosAdaptados);
             } catch (erro) {

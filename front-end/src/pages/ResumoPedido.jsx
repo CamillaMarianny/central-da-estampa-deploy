@@ -5,10 +5,13 @@ import '../css/pages/resumoPedido.css';
 
 const WHATSAPP_LOJA = '5561993401162';
 
-// 59.9 -> "R$ 59,90"
-const moeda = (valor) => `R$ ${valor.toFixed(2).replace('.', ',')}`;
+// URL-base da API configurada nas variáveis de ambiente do Vite.
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
-// Mostra o texto entre *asteriscos* em negrito, como o WhatsApp faz
+// 59.9 -> "R$ 59,90"
+const moeda = (valor) => `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
+
+// Mostra o texto entre *asteriscos* em negrito, como o WhatsApp faz.
 function comNegrito(texto) {
     return texto.split(/(\*[^*\n]+\*)/g).map((parte, i) =>
         parte.startsWith('*') && parte.endsWith('*') && parte.length > 2
@@ -19,22 +22,35 @@ function comNegrito(texto) {
 
 export default function ResumoPedido() {
     const { itens, removerDoCarrinho, alterarQuantidade, limparCarrinho } = useCart();
-    
-        const [nome, setNome] = useState('');
-        const [observacao, setObservacao] = useState('');
-    
-        // Guarda o link do WhatsApp depois do envio (para mostrar a tela de "pedido enviado")
-        const [linkEnviado, setLinkEnviado] = useState(null);
-    
-        const subtotal = (item) => parseFloat(item.preco) * item.quantidade;
-        const total = itens.reduce((soma, item) => soma + subtotal(item), 0);
 
-    // Mensagem final: é a MESMA que aparece na prévia e que vai para o WhatsApp
-    function montarMensagem() {
+    // Dados de identificação do cliente.
+    const [nome, setNome] = useState('');
+    const [telefone, setTelefone] = useState('');
+    const [email, setEmail] = useState('');
+    const [observacao, setObservacao] = useState('');
+
+    // Controla o envio e apresenta mensagens de erro.
+    const [carregando, setCarregando] = useState(false);
+    const [erro, setErro] = useState('');
+
+    // Guarda o link do WhatsApp e o identificador da solicitação criada.
+    const [linkEnviado, setLinkEnviado] = useState(null);
+    const [solicitacaoId, setSolicitacaoId] = useState(null);
+
+    const subtotal = (item) => Number(item.preco || 0) * item.quantidade;
+    const total = itens.reduce((soma, item) => soma + subtotal(item), 0);
+
+    // Mensagem final: é a mesma que aparece na prévia e vai para o WhatsApp.
+    // O identificador é acrescentado depois que a API confirma o cadastro.
+    function montarMensagem(idSolicitacao = null) {
         const linhas = [
             'Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:',
             '',
         ];
+
+        if (idSolicitacao) {
+            linhas.push(`*Número da solicitação: ${idSolicitacao}*`, '');
+        }
 
         itens.forEach((item, index) => {
             linhas.push(`*Item ${index + 1}:* ${item.nome}`);
@@ -48,47 +64,172 @@ export default function ResumoPedido() {
         });
 
         linhas.push(`*VALOR TOTAL APROXIMADO: ${moeda(total)}*`, '');
-        linhas.push(`Nome: ${nome || '[seu nome]'}`);
-        if (observacao) linhas.push(`Observação: ${observacao}`);
-        linhas.push('', 'Fico no aguardo do contato para definir a arte da estampa!');
+        linhas.push(`Nome: ${nome}`);
+        linhas.push(`Telefone: ${telefone}`);
+        if (email.trim()) linhas.push(`E-mail: ${email.trim()}`);
+        if (observacao.trim()) linhas.push(`Observação: ${observacao.trim()}`);
+        linhas.push('', 'Fico no aguardo do contato para definir a arte da estampa e os detalhes do orçamento!');
 
         return linhas.join('\n');
     }
 
     const mensagem = montarMensagem();
-    
-        function enviar(evento) {
-            evento.preventDefault(); // não recarrega a página
-            if (itens.length === 0) return;
-    
-            // AQUI: registre o pedido no back-end (é o que vai aparecer na tela Pedidos do Admin)
-    
-            const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-    
-            setLinkEnviado(url);   // guarda o link, caso o cliente precise abrir o WhatsApp de novo
-            limparCarrinho?.();    // esvazia o carrinho: o pedido já foi montado
-        }
-    
-        // Depois do envio: o carrinho já está vazio, então mostramos esta tela no lugar do resumo
-        if (linkEnviado) {
-            return (
-                <main className="resumo-pedido">
-                    <div className="resumo-pedido__conteudo">
-                        <h1 className="resumo-pedido__titulo">Resumo enviado para o WhatsApp</h1>
-                        <div className="resumo-pedido__bloco resumo-pedido__vazio">
-                            <p>Falta só tocar em enviar na conversa. A loja entra em contato para combinar a arte e os detalhes do pedido.</p>
-                            <a href={linkEnviado} target="_blank" rel="noopener noreferrer" className="resumo-pedido__enviar">
-                                ABRIR O WHATSAPP DE NOVO
-                            </a>
-                            <Link to="/produtos" className="resumo-pedido__botao-claro">Voltar para a loja</Link>
-                        </div>
-                    </div>
-                </main>
-            );
+
+    // Converte os dados do carrinho para o formato esperado pelo backend.
+    function montarItensParaAPI() {
+        return itens.map((item) => {
+            // O backend exige o ID de um produto existente no banco.
+            if (!item.produtoId) {
+                throw new Error(
+                    `O produto "${item.nome}" não possui um identificador válido. Remova-o do carrinho e adicione-o novamente pela página do produto.`
+                );
+            }
+
+            // Características que não possuem campos próprios no modelo
+            // são preservadas nas observações de personalização.
+            const detalhes = [
+                item.modelo ? `Modelo: ${item.modelo}` : '',
+                item.material ? `Material: ${item.material}` : '',
+            ].filter(Boolean);
+
+            return {
+                produto: item.produtoId,
+                quantidade: item.quantidade,
+                tamanho: item.tamanho || '',
+                cor: item.cor || '',
+                observacoes_personalizacao: [
+                    ...detalhes,
+                    observacao.trim(),
+                ].filter(Boolean).join('\n'),
+                referencia_arte: '',
+            };
+        });
+    }
+
+    // Registra a solicitação no backend antes de encaminhar o cliente ao WhatsApp.
+    async function enviar(evento) {
+        evento.preventDefault();
+
+        if (itens.length === 0 || carregando) return;
+
+        setErro('');
+
+        if (!API_URL) {
+            setErro('A URL da API não está configurada. Verifique a variável VITE_API_URL.');
+            return;
         }
 
-    // Carrinho vazio: não tem o que enviar
+        // Abre uma aba vazia durante o clique do usuário para evitar
+        // que o navegador bloqueie a abertura posterior do WhatsApp.
+        const janelaWhatsApp = window.open('about:blank', '_blank');
+
+        try {
+            setCarregando(true);
+
+            const dadosSolicitacao = {
+                cliente: {
+                    nome: nome.trim(),
+                    telefone: telefone.trim(),
+                    email: email.trim() || null,
+                },
+                observacoes: observacao.trim(),
+                itens: montarItensParaAPI(),
+            };
+
+            const resposta = await fetch(`${API_URL}/solicitacoes-orcamento/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify(dadosSolicitacao),
+            });
+
+            // Lê a resposta da API para identificar possíveis erros de validação.
+            const dadosResposta = await resposta.json().catch(() => ({}));
+
+            if (!resposta.ok) {
+                throw new Error(
+                    dadosResposta.detail ||
+                    JSON.stringify(dadosResposta) ||
+                    `Não foi possível registrar a solicitação (HTTP ${resposta.status}).`
+                );
+            }
+
+            // A solicitação só é considerada registrada após a confirmação da API.
+            setSolicitacaoId(dadosResposta.id);
+
+            // Monta o link do WhatsApp com o número da solicitação registrada.
+            const mensagemFinal = montarMensagem(dadosResposta.id);
+            const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagemFinal)}`;
+
+            // Se a aba foi aberta, direciona para o WhatsApp.
+            if (janelaWhatsApp) {
+                janelaWhatsApp.opener = null;
+                janelaWhatsApp.location.href = url;
+            }
+
+            setLinkEnviado(url);
+
+            // Esvazia o carrinho somente depois que a API confirma o cadastro.
+            limparCarrinho?.();
+
+        } catch (erroEnvio) {
+            // Fecha a aba vazia caso o cadastro não tenha sido concluído.
+            if (janelaWhatsApp && !janelaWhatsApp.closed) {
+                janelaWhatsApp.close();
+            }
+
+            console.error('Erro ao registrar solicitação:', erroEnvio);
+            setErro(
+                erroEnvio.message ||
+                'Não foi possível registrar sua solicitação. Tente novamente.'
+            );
+        } finally {
+            setCarregando(false);
+        }
+    }
+
+    // Depois do envio: a solicitação já foi registrada no banco.
+    if (linkEnviado) {
+        return (
+            <main className="resumo-pedido">
+                <div className="resumo-pedido__conteudo">
+                    <h1 className="resumo-pedido__titulo">Solicitação registrada!</h1>
+
+                    <div className="resumo-pedido__bloco resumo-pedido__vazio">
+                        <p>
+                            Sua solicitação de orçamento foi registrada com sucesso.
+                        </p>
+
+                        <p>
+                            <strong>Número da solicitação: #{solicitacaoId}</strong>
+                        </p>
+
+                        <p>
+                            Falta apenas enviar a mensagem na conversa do WhatsApp.
+                            A loja entrará em contato para combinar a arte e os detalhes do orçamento.
+                        </p>
+
+                        <a
+                            href={linkEnviado}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="resumo-pedido__enviar"
+                        >
+                            ABRIR O WHATSAPP NOVAMENTE
+                        </a>
+
+                        <Link to="/produtos" className="resumo-pedido__botao-claro">
+                            Voltar para a loja
+                        </Link>
+                    </div>
+                </div>
+            </main>
+        );
+    }
+
+    // Carrinho vazio: não há itens para enviar.
     if (itens.length === 0) {
         return (
             <main className="resumo-pedido">
@@ -96,7 +237,9 @@ export default function ResumoPedido() {
                     <h1 className="resumo-pedido__titulo">Resumo do pedido</h1>
                     <div className="resumo-pedido__bloco resumo-pedido__vazio">
                         <p>Seu carrinho está vazio.</p>
-                        <Link to="/produtos" className="resumo-pedido__botao-claro">Explore a loja</Link>
+                        <Link to="/produtos" className="resumo-pedido__botao-claro">
+                            Explore a loja
+                        </Link>
                     </div>
                 </div>
             </main>
@@ -107,47 +250,88 @@ export default function ResumoPedido() {
         <main className="resumo-pedido">
             <div className="resumo-pedido__conteudo">
                 <div>
-                    <Link to="/produtos" className="resumo-pedido__voltar">← Continuar adicionando</Link>
+                    <Link to="/produtos" className="resumo-pedido__voltar">
+                        ← Continuar adicionando
+                    </Link>
+
                     <h1 className="resumo-pedido__titulo">Resumo do pedido</h1>
+
                     <p className="resumo-pedido__intro">
-                        Confira os itens e envie para a loja. Você não paga nada aqui: a compra é finalizada na conversa pelo WhatsApp.
+                        Confira os itens e envie para a loja. Você não paga nada aqui:
+                        a compra é finalizada na conversa pelo WhatsApp.
                     </p>
                 </div>
 
                 <div className="resumo-pedido__colunas">
                     {/* ===== Itens do carrinho ===== */}
-                    <section className="resumo-pedido__bloco resumo-pedido__itens" aria-labelledby="rp-itens">
+                    <section
+                        className="resumo-pedido__bloco resumo-pedido__itens"
+                        aria-labelledby="rp-itens"
+                    >
                         <h2 id="rp-itens">Seus itens</h2>
 
                         {itens.map((item, index) => (
                             <div className="resumo-pedido__item" key={index}>
-                                <img src={item.imagem} alt={item.nome} className="resumo-pedido__foto" />
+                                <img
+                                    src={item.imagem}
+                                    alt={item.nome}
+                                    className="resumo-pedido__foto"
+                                />
 
                                 <div className="resumo-pedido__info">
                                     <strong>{item.nome}</strong>
+
                                     <div className="resumo-pedido__etiquetas">
-                                        {/* Só mostra as características que o produto tem */}
+                                        {/* Só mostra as características que o produto tem. */}
                                         {[item.tamanho, item.cor, item.modelo, item.material]
                                             .filter(Boolean)
-                                            .map((valor) => <span className="resumo-pedido__etiqueta" key={valor}>{valor}</span>)}
+                                            .map((valor, i) => (
+                                                <span
+                                                    className="resumo-pedido__etiqueta"
+                                                    key={`${valor}-${i}`}
+                                                >
+                                                    {valor}
+                                                </span>
+                                            ))}
                                     </div>
-                                    <span>{moeda(parseFloat(item.preco))}</span>
+
+                                    <span>{moeda(item.preco)}</span>
                                 </div>
 
                                 <div className="resumo-pedido__controles">
                                     {alterarQuantidade ? (
                                         <div className="resumo-pedido__quantidade">
-                                            <button type="button" aria-label={`Diminuir quantidade de ${item.nome}`}
-                                                onClick={() => alterarQuantidade(index, item.quantidade - 1)}>−</button>
+                                            <button
+                                                type="button"
+                                                aria-label={`Diminuir quantidade de ${item.nome}`}
+                                                onClick={() =>
+                                                    alterarQuantidade(index, item.quantidade - 1)
+                                                }
+                                            >
+                                                −
+                                            </button>
+
                                             <span>{String(item.quantidade).padStart(2, '0')}</span>
-                                            <button type="button" aria-label={`Aumentar quantidade de ${item.nome}`}
-                                                onClick={() => alterarQuantidade(index, item.quantidade + 1)}>+</button>
+
+                                            <button
+                                                type="button"
+                                                aria-label={`Aumentar quantidade de ${item.nome}`}
+                                                onClick={() =>
+                                                    alterarQuantidade(index, item.quantidade + 1)
+                                                }
+                                            >
+                                                +
+                                            </button>
                                         </div>
                                     ) : (
                                         <span>Qtd: {String(item.quantidade).padStart(2, '0')}</span>
                                     )}
-                                    <button type="button" className="resumo-pedido__remover"
-                                        onClick={() => removerDoCarrinho(index)}>
+
+                                    <button
+                                        type="button"
+                                        className="resumo-pedido__remover"
+                                        onClick={() => removerDoCarrinho(index)}
+                                    >
                                         Remover
                                     </button>
                                 </div>
@@ -158,37 +342,101 @@ export default function ResumoPedido() {
                             <span>Total estimado</span>
                             <strong>{moeda(total)}</strong>
                         </div>
-                        <p className="resumo-pedido__nota">Os valores finais são confirmados pela loja na conversa.</p>
+
+                        <p className="resumo-pedido__nota">
+                            Os valores finais são confirmados pela loja na conversa.
+                        </p>
                     </section>
 
                     {/* ===== Dados e envio ===== */}
-                    <section className="resumo-pedido__bloco resumo-pedido__envio" aria-labelledby="rp-envio">
+                    <section
+                        className="resumo-pedido__bloco resumo-pedido__envio"
+                        aria-labelledby="rp-envio"
+                    >
                         <h2 id="rp-envio">Para quem vamos enviar?</h2>
 
                         <form onSubmit={enviar} className="resumo-pedido__form">
                             <div className="resumo-pedido__campo">
                                 <label htmlFor="rp-nome">Seu nome *</label>
-                                <input id="rp-nome" type="text" required placeholder="Como devemos te chamar?"
-                                    value={nome} onChange={(e) => setNome(e.target.value)} />
+                                <input
+                                    id="rp-nome"
+                                    type="text"
+                                    required
+                                    maxLength={150}
+                                    placeholder="Como devemos te chamar?"
+                                    value={nome}
+                                    onChange={(e) => setNome(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="resumo-pedido__campo">
+                                <label htmlFor="rp-telefone">Seu telefone *</label>
+                                <input
+                                    id="rp-telefone"
+                                    type="tel"
+                                    required
+                                    maxLength={20}
+                                    placeholder="Ex.: (61) 99999-0000"
+                                    value={telefone}
+                                    onChange={(e) => setTelefone(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="resumo-pedido__campo">
+                                <label htmlFor="rp-email">E-mail (opcional)</label>
+                                <input
+                                    id="rp-email"
+                                    type="email"
+                                    maxLength={150}
+                                    placeholder="seuemail@exemplo.com"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                />
                             </div>
 
                             <div className="resumo-pedido__campo">
                                 <label htmlFor="rp-obs">Observação (opcional)</label>
-                                <textarea id="rp-obs" rows={3} placeholder="Ex.: preciso da camisa com a minha logo"
-                                    value={observacao} onChange={(e) => setObservacao(e.target.value)} />
+                                <textarea
+                                    id="rp-obs"
+                                    rows={3}
+                                    placeholder="Ex.: preciso da camisa com a minha logo"
+                                    value={observacao}
+                                    onChange={(e) => setObservacao(e.target.value)}
+                                />
                             </div>
 
-                            {/* Prévia: muda enquanto o cliente digita */}
+                            {/* Prévia: muda enquanto o cliente digita. */}
                             <div>
-                                <div className="resumo-pedido__rotulo">Mensagem que será enviada</div>
-                                <div className="resumo-pedido__previa">{comNegrito(mensagem)}</div>
+                                <div className="resumo-pedido__rotulo">
+                                    Mensagem que será enviada
+                                </div>
+
+                                <div className="resumo-pedido__previa">
+                                    {comNegrito(mensagem)}
+                                </div>
                             </div>
 
-                            <button type="submit" className="resumo-pedido__enviar">
-                                ENVIAR RESUMO PELO WHATSAPP
+                            {/* Exibe erros de comunicação ou validação da API. */}
+                            {erro && (
+                                <p role="alert" className="resumo-pedido__nota">
+                                    {erro}
+                                </p>
+                            )}
+
+
+                            <button
+                                type="submit"
+                                className="resumo-pedido__enviar"
+                                disabled={carregando}
+                            >
+                                {carregando
+                                    ? 'REGISTRANDO SOLICITAÇÃO...'
+                                    : 'ENVIAR RESUMO PELO WHATSAPP'}
                             </button>
+
                             <p className="resumo-pedido__nota resumo-pedido__nota--centro">
-                                Você será levado ao WhatsApp com a mensagem pronta para enviar.
+                                Primeiro registraremos sua solicitação. Depois, você será
+                                direcionado ao WhatsApp para enviar a mensagem à loja.
                             </p>
                         </form>
                     </section>

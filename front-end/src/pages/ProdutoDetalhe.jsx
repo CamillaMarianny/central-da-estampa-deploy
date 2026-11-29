@@ -32,7 +32,7 @@ export default function ProdutoDetalhe() {
 
                 // O NOSSO ADAPTADOR: Transforma o JSON do banco para não quebrar o seu visual
                 const produtoFormatado = {
-                    id: dadosDoBanco.id_produto,
+                    id: dadosDoBanco.id, // Utiliza o identificador real retornado pela API.
                     tipo: dadosDoBanco.categoria_nome?.toLowerCase().includes('camisa') ? 'camisa' : 'brinde',
                     nome: dadosDoBanco.nome,
                     subtitulo: `${dadosDoBanco.categoria_nome} ${dadosDoBanco.tipo_tecido ? '- ' + dadosDoBanco.tipo_tecido : ''}`,
@@ -146,6 +146,7 @@ function ProdutoDetalheConteudo({ produto }) {
 
             tamanhosEscolhidos.forEach(([tamanho, quantidade]) => {
                 adicionarAoCarrinho({
+                    produtoId: produto.id, // ID real do produto cadastrado no banco.
                     nome: produto.nome,
                     imagem: imgPrincipal,
                     preco: precoAtual,
@@ -159,6 +160,7 @@ function ProdutoDetalheConteudo({ produto }) {
 
         } else {
             adicionarAoCarrinho({
+                produtoId: produto.id, // ID real do produto cadastrado no banco.
                 nome: produto.nome,
                 imagem: imgPrincipal,
                 preco: precoAtual,
