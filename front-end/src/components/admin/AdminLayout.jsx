@@ -1,7 +1,7 @@
 import { NavLink, Link } from "react-router-dom";
 import AdminIcone from "./AdminIcone";               // precisa estar na MESMA pasta que este arquivo
 import { ROTA_BASE } from "../../data/adminDados";
-import "../../css/components/Admin.css";
+import "../../css/components/admin.css";
 
 // Itens do menu lateral
 const itensMenu = [

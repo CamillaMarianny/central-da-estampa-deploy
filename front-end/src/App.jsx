@@ -7,7 +7,7 @@ import Produtos from './pages/Produtos';
 import ProdutoDetalhe from './pages/ProdutoDetalhe';
 import ResumoPedido from './pages/ResumoPedido';
 import AdminLogin from './pages/Admin/AdminLogin';
-import AdminLayout from './components/admin/AdminLayout';
+import AdminLayout from './components/Admin/AdminLayout';
 import AdminDashboard from './pages/Admin/AdminDashboard';
 import AdminProdutos from "./pages/Admin/AdminProdutos";
 import AdminAdicionarProdutos from "./pages/Admin/AdminAdicionarProdutos";
