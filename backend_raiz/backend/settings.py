@@ -144,6 +144,8 @@ X_FRAME_OPTIONS = "DENY"  # Impede que páginas do Django sejam incorporadas em 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+     "https://central-da-estampa-six.vercel.app",
+    "https://central-da-estampa-central-da-estampa.vercel.app",
 ]
 
 # Permite adicionar a URL do front-end publicado (ex: Vercel) via variável de ambiente no Render
