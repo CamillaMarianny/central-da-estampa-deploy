@@ -6,6 +6,7 @@ import Sobre from './pages/Sobre';
 import Produtos from './pages/Produtos';
 import ProdutoDetalhe from './pages/ProdutoDetalhe';
 import ResumoPedido from './pages/ResumoPedido';
+import Portfolio from './pages/Portfolio';
 import AdminLogin from './pages/Admin/AdminLogin';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboard from './pages/Admin/AdminDashboard';
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/produtos" element={<Produtos />} />
         <Route path="/produto/:id" element={<ProdutoDetalhe />} />
         <Route path="/resumo-pedido" element={<ResumoPedido />} />
+        <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/*" element={<AdminLayout />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />

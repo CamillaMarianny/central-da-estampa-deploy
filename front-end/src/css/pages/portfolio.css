@@ -1,0 +1,205 @@
+.portfolio {
+    --pf-raio: 20px;
+    /* cantos arredondados do Figma */
+    font-family: var(--ff-primary);
+    color: var(--color-black);
+    background: var(--color-white);
+}
+
+/* ---------- Topo preto (junto com o menu preto do site, vira uma faixa só) ---------- */
+.portfolio-topo {
+    padding: 2.5rem 5% 3rem;
+    background: var(--color-black);
+    color: var(--color-white);
+    text-align: center;
+}
+
+.portfolio-titulo {
+    margin: 0 0 1rem;
+    font-family: var(--ff-primary);
+    font-size: var(--fs-title-main);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    color: var(--color-secondary);
+}
+
+.portfolio-subtitulo {
+    max-width: 900px;
+    margin: 0 auto;
+    /* centraliza o texto sob o título */
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-md);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-white);
+}
+
+/* Borda ondulada logo abaixo do topo (a sombra cinza é a do seu design).
+   O "margin-top: -1px" encosta a onda no topo preto, para não aparecer nenhuma linha clara entre os dois. */
+.portfolio-onda {
+    display: block;
+    width: 100%;
+    height: clamp(40px, 4.9vw, 94px);
+    margin-top: -1px;
+    fill: var(--color-black);
+    filter: drop-shadow(0 10px 10px var(--color-gray-light));
+}
+
+/* ---------- Filtros ---------- */
+.portfolio-filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin-top: 3rem;
+    padding: 0 5%;
+}
+
+.portfolio-filtro {
+    min-width: 8rem;
+    height: 3.25rem;
+    padding: 0 1.25rem;
+    border: 3px solid transparent;
+    border-radius: var(--pf-raio);
+    background: transparent;
+    font: 500 var(--fs-text-md) var(--ff-primary);
+    color: var(--color-black);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Espaço maior depois do "Todos", como no Figma */
+.portfolio-filtro:first-child {
+    margin-right: 2.5rem;
+}
+
+.portfolio-filtro:hover {
+    border-color: rgba(243, 88, 32, 0.5);
+}
+
+/* Categoria escolhida: contorno laranja e texto em negrito */
+.portfolio-filtro.ativo {
+    border-color: var(--color-accent-hover);
+    font-weight: var(--fw-bold);
+}
+
+.portfolio-filtro:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* ---------- Galeria: 3 colunas ---------- */
+.portfolio-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem clamp(1.25rem, 4.4vw, 5.25rem);
+    width: 90%;
+    max-width: 1620px;
+    margin: clamp(2.5rem, 6vw, 7.5rem) auto clamp(4rem, 6vw, 6.5rem);
+}
+
+.portfolio-vazio {
+    margin: 4rem 5%;
+    text-align: center;
+    font-size: var(--fs-text-normal);
+}
+
+.portfolio-card {
+    position: relative;
+}
+
+.portfolio-card-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--pf-raio);
+    transition: box-shadow var(--transition-normal);
+}
+
+/* Passar o mouse: sombra na foto (como no primeiro card do Figma) */
+.portfolio-card:hover .portfolio-card-img {
+    box-shadow: 0 10px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Legenda: faixa escura DENTRO da foto, colada embaixo */
+.portfolio-card-legenda {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 0 0 var(--pf-raio) var(--pf-raio);
+    color: var(--color-white);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.portfolio-card:hover .portfolio-card-legenda,
+.portfolio-card:focus-within .portfolio-card-legenda {
+    opacity: 1;
+    transform: none;
+}
+
+.portfolio-card-titulo {
+    margin: 0 0 0.35rem;
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-md);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-white);
+}
+
+.portfolio-card-texto {
+    margin: 0;
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-regular);
+    line-height: 1.4;
+    color: var(--color-white);
+}
+
+/* Celular e tablet: não existe "passar o mouse", então a legenda fica sempre visível */
+@media (hover: none) {
+    .portfolio-card-legenda {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==================== TELAS MENORES ==================== */
+@media screen and (max-width: 1024px) {
+    .portfolio-galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .portfolio-titulo {
+        font-size: var(--fs-text-xl);
+    }
+
+    .portfolio-subtitulo {
+        font-size: var(--fs-text-normal);
+    }
+
+    .portfolio-filtro {
+        min-width: 6.5rem;
+        height: 3rem;
+        padding: 0 1rem;
+        font-size: var(--fs-text-normal);
+    }
+
+    .portfolio-filtro:first-child {
+        margin-right: 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .portfolio-galeria {
+        grid-template-columns: 1fr;
+    }
+}

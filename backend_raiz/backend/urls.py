@@ -2,14 +2,25 @@
 
 from django.contrib import admin
 from django.urls import path, include
-from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView  # Importa as views do esquema, Swagger UI e Redoc.
+
+# Importa as views do esquema, Swagger UI e Redoc.
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularRedocView,
+    SpectacularSwaggerView,
+)
+# Roteador responsável por gerar automaticamente as rotas dos ViewSets.
 from rest_framework.routers import DefaultRouter
-from rest_framework.authtoken.views import obtain_auth_token  # Importa o endpoint que emite tokens de acesso.
+
+# Endpoint de autenticação que gera um token a partir de usuário e senha.
+from rest_framework.authtoken.views import obtain_auth_token
+
+
+# Importa os ViewSets responsáveis pelas operações de cada recurso da API.
 from website.views import (
     CategoriaViewSet,
     ClienteViewSet,
     ItemOrcamentoViewSet,
-    ItemViewSet,
     PortfolioViewSet,
     ProdutoImagemViewSet,
     ProdutoViewSet,
@@ -18,7 +29,6 @@ from website.views import (
 
 # Centraliza os endpoints REST para que o roteador gere as rotas de cada recurso.
 router = DefaultRouter()
-router.register(r'itens', ItemViewSet)
 router.register(r'categorias', CategoriaViewSet)
 router.register(r'produtos', ProdutoViewSet)
 router.register(r'produto-imagens', ProdutoImagemViewSet)
@@ -29,11 +39,41 @@ router.register(r'portfolio', PortfolioViewSet)
 
 # Expõe o painel administrativo e os recursos da API sob o prefixo /api/.
 urlpatterns = [
+    # Painel administrativo nativo do Django.
     path('admin/', admin.site.urls),
-    path('api/auth/token/', obtain_auth_token, name='api-token-auth'),  # Permite obter token com usuário e senha válidos.
-    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),  # Disponibiliza o esquema OpenAPI da API.
-    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),  # Disponibiliza a interface Swagger.
-    path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),  # Disponibiliza uma interface alternativa da documentação.
+
+    # Autenticação da API.
+    # Recebe username e password e retorna um token de acesso
+    # para autenticar as próximas requisições administrativas.
+    path(
+        'api/auth/token/',
+        obtain_auth_token,
+        name='api-token-auth'
+    ),
+
+    # Disponibiliza o esquema OpenAPI com a descrição dos endpoints,
+    # parâmetros, campos e respostas da API.
+    path(
+        'api/schema/',
+        SpectacularAPIView.as_view(),
+        name='schema'
+    ),
+
+    # Interface Swagger para visualizar e testar as requisições da API.
+    path(
+        'api/docs/',
+        SpectacularSwaggerView.as_view(url_name='schema'),
+        name='swagger-ui'
+    ),
+
+    # Interface alternativa de documentação da API.
+    path(
+        'api/redoc/',
+        SpectacularRedocView.as_view(url_name='schema'),
+        name='redoc'
+    ),
+
+    # Inclui todas as rotas criadas pelo DefaultRouter sob o prefixo /api/.
     path('api/', include(router.urls)),
 ]
 

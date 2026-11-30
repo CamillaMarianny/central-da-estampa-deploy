@@ -31,7 +31,7 @@ export default function Header() {
                         <Link className="a-navbar" to="/">INÍCIO</Link>
                         <Link className="a-navbar" to="/sobre">SOBRE</Link>
                         <Link className="a-navbar" to="/produtos">PRODUTOS</Link>
-                        <a className="a-navbar" href="#portifolio">PORTIFÓLIO</a>
+                        <Link className="a-navbar" to="/portfolio">PORTIFÓLIO</Link>
                     </nav>
                 </div>
 

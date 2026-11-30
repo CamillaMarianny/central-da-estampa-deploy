@@ -4,13 +4,21 @@ django-cors-headers==4.9.0
 djangorestframework==3.18.3
 sqlparse==0.6.1
 tzdata==2026.6
-# Converte a variável DATABASE_URL da hospedagem em configuração do Django.
+
+# Configura o banco de dados a partir da variável DATABASE_URL.
 dj-database-url==3.1.2
-# Gera o esquema OpenAPI e a interface Swagger/Redoc da API.
+
+# Gera a documentação OpenAPI e as interfaces Swagger e Redoc.
 drf-spectacular==0.30.0
-# Executa a aplicação WSGI na infraestrutura Render.
+
+# Executa a aplicação Django em produção.
 gunicorn==27.0.1
-# Fornece o driver PostgreSQL com binários para a conexão de produção.
+
+# Driver utilizado para conectar ao PostgreSQL.
 psycopg[binary]==3.3.9
-# Serve os arquivos estáticos coletados pelo Django em produção.
+
+# Gerencia os arquivos estáticos em produção.
 whitenoise==6.12.0
+
+# Permite trabalhar com imagens nos campos ImageField.
+Pillow

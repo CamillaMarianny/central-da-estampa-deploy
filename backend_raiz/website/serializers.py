@@ -4,8 +4,15 @@
 from django.db import transaction  # NOVO: permite criar a solicitação e seus itens em uma única transação.
 from drf_spectacular.utils import OpenApiExample, extend_schema_serializer  # Importa recursos para documentar exemplos de entrada e saída.
 from rest_framework import serializers  # Importa os serializadores do Django REST Framework.
-
-from .models import Categoria, Cliente, Item, ItemOrcamento, Portfolio, Produto, ProdutoImagem, SolicitacaoOrcamento  # Importa os modelos expostos pelos endpoints.
+from .models import (
+    Categoria,
+    Cliente,
+    ItemOrcamento,
+    Portfolio,
+    Produto,
+    ProdutoImagem,
+    SolicitacaoOrcamento,
+)  # Importa os modelos expostos pelos endpoints.
 
 
 def _resource_examples(resource_name, request_data, response_data):  # Agrupa exemplos de requisição e saída para um recurso.
@@ -25,24 +32,13 @@ def _resource_examples(resource_name, request_data, response_data):  # Agrupa ex
     ]  # Finaliza a lista de exemplos.
 
 
-@extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de Item.
-    "Item",  # Identifica o recurso documentado.
-    {"nome": "Camiseta personalizada", "descricao": "Camiseta estampada sob encomenda."},  # Exemplifica os campos obrigatórios de entrada.
-    {"id": 1, "nome": "Camiseta personalizada", "descricao": "Camiseta estampada sob encomenda.", "criado_em": "2026-01-01T10:00:00Z"},  # Exemplifica a resposta completa.
-))  # Finaliza os exemplos do serializador.
-class ItemSerializer(serializers.ModelSerializer):  # Converte itens entre modelos Django e JSON.
-    """Serializa os campos do modelo Item."""  # Explica a função deste serializador.
-
-    class Meta:  # Declara as opções do serializador.
-        model = Item  # Associa o serializador ao modelo Item.
-        fields = "__all__"  # Expõe todos os campos do modelo.
-
-
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de Categoria.
     "Categoria",  # Identifica o recurso documentado.
     {"nome": "Camisetas", "descricao": "Peças personalizadas.", "ativo": True},  # Exemplifica os campos de entrada da categoria.
     {"id": 1, "nome": "Camisetas", "descricao": "Peças personalizadas.", "ativo": True, "criado_em": "2026-01-01T10:00:00Z", "atualizado_em": "2026-01-01T10:00:00Z"},  # Exemplifica a resposta completa.
 ))  # Finaliza os exemplos do serializador.
+
+
 class CategoriaSerializer(serializers.ModelSerializer):  # Converte categorias entre modelos Django e JSON.
     """Serializa os campos do modelo Categoria."""  # Explica a função deste serializador.
 
@@ -50,17 +46,55 @@ class CategoriaSerializer(serializers.ModelSerializer):  # Converte categorias e
         model = Categoria  # Associa o serializador ao modelo Categoria.
         fields = "__all__"  # Expõe todos os campos do modelo.
 
-@extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de ProdutoImagem.
-    "ProdutoImagem",  # Identifica o recurso documentado.
-    {"produto": 1, "url_imagem": "https://exemplo.com/camiseta.jpg", "texto_alternativo": "Camiseta azul", "imagem_principal": True},  # Exemplifica os campos de entrada da imagem.
-    {"id": 1, "produto": 1, "url_imagem": "https://exemplo.com/camiseta.jpg", "texto_alternativo": "Camiseta azul", "imagem_principal": True, "criado_em": "2026-01-01T10:00:00Z"},  # Exemplifica a resposta completa.
+@extend_schema_serializer(examples=_resource_examples(
+    "ProdutoImagem",
+    {
+        "produto": 1,
+        "url_imagem": "https://exemplo.com/camiseta.jpg",
+        "texto_alternativo": "Camiseta azul",
+        "imagem_principal": True
+    },
+    {
+        "id": 1,
+        "produto": 1,
+        "url_imagem": "https://exemplo.com/camiseta.jpg",
+        "arquivo": None,
+        "texto_alternativo": "Camiseta azul",
+        "imagem_principal": True,
+        "criado_em": "2026-01-01T10:00:00Z"
+    }
 ))  # Finaliza os exemplos do serializador.
-class ProdutoImagemSerializer(serializers.ModelSerializer):  # Converte imagens de produto entre modelos Django e JSON.
-    """Serializa os campos do modelo ProdutoImagem."""  # Explica a função deste serializador.
 
-    class Meta:  # Declara as opções do serializador.
-        model = ProdutoImagem  # Associa o serializador ao modelo ProdutoImagem.
-        fields = "__all__"  # Expõe todos os campos do modelo.
+
+class ProdutoImagemSerializer(serializers.ModelSerializer):  # Converte imagens de produto entre modelos Django e JSON.
+    """Serializa imagens de produtos, aceitando arquivos enviados ou URLs externas."""
+
+    class Meta:
+        model = ProdutoImagem
+        fields = "__all__"
+        read_only_fields = ("id", "criado_em")
+
+    def validate(self, attrs):
+        # Recupera os valores enviados na requisição.
+        arquivo = attrs.get("arquivo")
+        url_imagem = attrs.get("url_imagem")
+
+        # Em atualizações, preserva os valores existentes quando
+        # o campo não foi enviado na requisição.
+        if self.instance:
+            if "arquivo" not in attrs:
+                arquivo = self.instance.arquivo
+
+            if "url_imagem" not in attrs:
+                url_imagem = self.instance.url_imagem
+
+        # Exige pelo menos uma fonte de imagem.
+        if not arquivo and not url_imagem:
+            raise serializers.ValidationError(
+                "Informe um arquivo de imagem ou uma URL externa."
+            )
+
+        return attrs
 
 
 
@@ -68,46 +102,70 @@ class ProdutoImagemSerializer(serializers.ModelSerializer):  # Converte imagens 
     "Produto",
     {
         "categoria": 1,
+        "tipo": "camisa",
         "nome": "Camiseta básica",
+        "subtitulo": "Camiseta personalizada",
         "descricao": "Camiseta para personalização.",
-        "quantidade_minima": 1,
+        "tecnica": "Silk screen",
+        "area_impressao": "Frente e costas",
+        "cores": [
+            {"nome": "Preto", "hex": "#000000"},
+            {"nome": "Branco", "hex": "#FFFFFF"}
+        ],
+        "tamanhos": ["P", "M", "G", "GG"],
+        "materiais": [
+            {"nome": "Algodão", "descricao": "Tecido confortável."}
+        ],
+        "modelos": ["Regular", "Babylook"],
+        "quantidade_minima": 10,
+        "preco_varejo": "35.00",
+        "preco_atacado": "28.00",
+        "quantidade_atacado": 20,
         "ativo": True
     },
     {
         "id": 1,
         "categoria": 1,
         "categoria_nome": "Camisetas",
+        "tipo": "camisa",
         "nome": "Camiseta básica",
+        "slug": "camiseta-basica",
+        "subtitulo": "Camiseta personalizada",
         "descricao": "Camiseta para personalização.",
-        "tipo_tecido": "Algodão",
-        "cores_disponiveis": "Preto, Branco",
-        "tamanhos_disponiveis": "P, M, G, GG",
-        "quantidade_minima": 1,
-        "ativo": True,
-        "imagens": [
-            {
-                "id": 1,
-                "produto": 1,
-                "url_imagem": "https://exemplo.com/camiseta.jpg",
-                "texto_alternativo": "Camiseta básica",
-                "imagem_principal": True,
-                "criado_em": "2026-01-01T10:00:00Z"
-            }
+        "tecnica": "Silk screen",
+        "area_impressao": "Frente e costas",
+        "cores": [
+            {"nome": "Preto", "hex": "#000000"},
+            {"nome": "Branco", "hex": "#FFFFFF"}
         ],
+        "tamanhos": ["P", "M", "G", "GG"],
+        "materiais": [
+            {"nome": "Algodão", "descricao": "Tecido confortável."}
+        ],
+        "modelos": ["Regular", "Babylook"],
+        "quantidade_minima": 10,
+        "preco_varejo": "35.00",
+        "preco_atacado": "28.00",
+        "quantidade_atacado": 20,
+        "acrescimo_especial": None,
+        "ativo": True,
+        "imagens": [],
         "criado_em": "2026-01-01T10:00:00Z",
         "atualizado_em": "2026-01-01T10:00:00Z"
     }
 ))
+
+
 class ProdutoSerializer(serializers.ModelSerializer):
     """Serializa os dados do produto, incluindo categoria e imagens relacionadas."""
 
-    # NOVO: retorna o nome da categoria para facilitar a exibição no frontend.
+    # Retorna o nome da categoria para facilitar a exibição no frontend.
     categoria_nome = serializers.CharField(
         source="categoria.nome",
         read_only=True
     )
 
-    # NOVO: retorna todas as imagens cadastradas para o produto.
+    # Retorna todas as imagens cadastradas para o produto.
     imagens = ProdutoImagemSerializer(
         many=True,
         read_only=True
@@ -116,6 +174,12 @@ class ProdutoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Produto
         fields = "__all__"
+        read_only_fields = (
+            "id",
+            "slug",
+            "criado_em",
+            "atualizado_em"
+        )
 
 
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de Cliente.
@@ -123,6 +187,8 @@ class ProdutoSerializer(serializers.ModelSerializer):
     {"nome": "Ana Silva", "telefone": "61999990000", "email": "ana@example.com"},  # Exemplifica os campos de entrada do cliente.
     {"id": 1, "nome": "Ana Silva", "telefone": "61999990000", "email": "ana@example.com", "criado_em": "2026-01-01T10:00:00Z"},  # Exemplifica a resposta completa.
 ))  # Finaliza os exemplos do serializador.
+
+
 class ClienteSerializer(serializers.ModelSerializer):  # Converte clientes entre modelos Django e JSON.
     """Serializa os campos do modelo Cliente."""  # Explica a função deste serializador.
 
@@ -142,7 +208,7 @@ class ClienteSerializer(serializers.ModelSerializer):  # Converte clientes entre
         "cor": "Azul",
         "observacoes_personalizacao": "Estampa na frente.",
         "referencia_arte": "https://exemplo.com/arte.png",
-    },  # ALTERAÇÃO: exemplifica os dados enviados dentro da solicitação, sem exigir o ID da solicitação.
+    },  # Exemplifica os dados enviados dentro da solicitação, sem exigir o ID da solicitação.
     {
         "id": 1,
         "solicitacao": 1,
@@ -154,19 +220,24 @@ class ClienteSerializer(serializers.ModelSerializer):  # Converte clientes entre
         "referencia_arte": "https://exemplo.com/arte.png",
     },  # Exemplifica a resposta completa.
 ))  # Finaliza os exemplos do serializador.
+
+
 class ItemOrcamentoSerializer(serializers.ModelSerializer):  # Converte itens de orçamento entre modelos Django e JSON.
     """Serializa os campos do modelo ItemOrcamento."""  # Explica a função deste serializador.
 
-    # NOVO: o cliente informa o ID de um produto existente e ativo.
+    # O cliente informa o ID de um produto existente e ativo.
     # O vínculo com a solicitação será preenchido automaticamente na criação.
     produto = serializers.PrimaryKeyRelatedField(
-        queryset=Produto.objects.filter(ativo=True)
-    )
+        queryset=Produto.objects.filter(
+            ativo=True,
+            categoria__ativo=True
+        )
+)
 
     class Meta:  # Declara as opções do serializador.
         model = ItemOrcamento  # Associa o serializador ao modelo ItemOrcamento.
         fields = "__all__"  # Expõe todos os campos do modelo.
-        # NOVO: o ID do item e a solicitação relacionada são definidos pelo backend.
+        # O ID do item e a solicitação relacionada são definidos pelo backend.
         read_only_fields = ("id", "solicitacao")
 
 
@@ -216,6 +287,7 @@ class ItemOrcamentoSerializer(serializers.ModelSerializer):  # Converte itens de
         ],
     },  # ALTERAÇÃO: exemplifica a resposta com os dados relacionados.
 ))  # Finaliza os exemplos do serializador.
+
 class SolicitacaoOrcamentoSerializer(serializers.ModelSerializer):  # Converte solicitações de orçamento entre modelos Django e JSON.
     """Permite criar uma solicitação com os dados do cliente e seus itens associados."""
 
@@ -293,9 +365,6 @@ class SolicitacaoOrcamentoSerializer(serializers.ModelSerializer):  # Converte s
         # Atualiza os campos diretos da solicitação, como status e observações.
         for campo, valor in validated_data.items():
             setattr(instance, campo, valor)
-
-        instance.save()
-
 
         instance.save()
 
