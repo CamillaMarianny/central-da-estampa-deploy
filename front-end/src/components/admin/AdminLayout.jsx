@@ -1,4 +1,4 @@
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import AdminIcone from "./AdminIcone";               // precisa estar na MESMA pasta que este arquivo
 import { ROTA_BASE } from "../../data/adminDados";
 import "../../css/components/admin.css";
@@ -14,6 +14,14 @@ const itensMenu = [
 // Barra lateral + área de conteúdo das páginas do Admin.
 // A classe "admin" na primeira <div> é o que prende o CSS só aqui dentro.
 export default function AdminLayout({ children, classeConteudo = "conteudo" }) {
+    const navigate = useNavigate();
+
+    function sairDaConta() {
+        sessionStorage.removeItem("token_admin");
+        localStorage.removeItem("token_admin");
+        navigate("/admin/login", { replace: true });
+    }
+
     return (
         <div className="admin">
             <div className="layout">
@@ -46,7 +54,7 @@ export default function AdminLayout({ children, classeConteudo = "conteudo" }) {
                         <div className="usuario__nome">
                             Usuário <span className="usuario__cargo">Cargo</span>
                         </div>
-                        <button type="button" aria-label="Sair da conta">
+                        <button type="button" aria-label="Sair da conta" onClick={sairDaConta}>
                             <AdminIcone nome="sair" />
                         </button>
                     </div>

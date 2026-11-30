@@ -36,7 +36,8 @@ class Produto(models.Model):
     # Classificação e apresentação
     tipo = models.CharField(
         max_length=20,
-        choices=TIPO_CHOICES
+        choices=TIPO_CHOICES,
+        default="brinde",
     )
 
     subtitulo = models.CharField(max_length=200, blank=True)

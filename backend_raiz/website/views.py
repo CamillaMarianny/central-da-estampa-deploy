@@ -1,6 +1,17 @@
 
 """Viewsets que disponibilizam os recursos do aplicativo pela API REST."""
 
+from django.contrib.auth import authenticate, get_user_model
+
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.authtoken.models import Token
+from rest_framework.decorators import (
+    api_view,
+    permission_classes,
+    authentication_classes,
+)
+from rest_framework.response import Response
+from rest_framework import status
 from rest_framework import viewsets
 from rest_framework.parsers import (
     JSONParser,
@@ -198,3 +209,89 @@ class PortfolioViewSet(PublicReadAdminWriteViewSet):
 
         # Visitantes visualizam somente trabalhos publicados/ativos.
         return queryset.filter(ativo=True)
+
+@api_view(["POST"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def login_admin(request):
+    """
+    Autentica um administrador usando nome de usuário ou email.
+
+    Retorna um token que será utilizado nas próximas requisições.
+    """
+
+    identificador = (
+        request.data.get("username")
+        or request.data.get("email")
+        or request.data.get("identificador")
+    )
+    senha = request.data.get("password")
+
+    if not identificador or not senha:
+        return Response(
+            {"detail": "Informe seu usuário ou email e sua senha."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    User = get_user_model()
+
+    # Primeiro tenta autenticar pelo nome de usuário.
+    usuario = authenticate(
+        request,
+        username=identificador,
+        password=senha,
+    )
+
+    # Se não encontrar, tenta localizar uma conta pelo email.
+    if usuario is None and "@" in identificador:
+        usuarios = User.objects.filter(email__iexact=identificador)
+
+        # Só aceita o email se ele pertencer a uma única conta.
+        if usuarios.count() == 1:
+            usuario_encontrado = usuarios.first()
+
+            usuario = authenticate(
+                request,
+                username=usuario_encontrado.get_username(),
+                password=senha,
+            )
+
+    # Não permite acesso a contas inexistentes, inativas ou sem
+    # permissão administrativa.
+    if (
+        usuario is None
+        or not usuario.is_active
+        or not usuario.is_staff
+    ):
+        return Response(
+            {"detail": "Credenciais inválidas ou usuário sem permissão administrativa."},
+            status=status.HTTP_401_UNAUTHORIZED,
+        )
+
+    # Cria um token ou reutiliza o token existente do administrador.
+    token, criado = Token.objects.get_or_create(user=usuario)
+
+    return Response({
+        "token": token.key,
+        "usuario": {
+            "id": usuario.id,
+            "username": usuario.get_username(),
+            "email": usuario.email,
+            "is_staff": usuario.is_staff,
+        },
+    })
+
+
+@api_view(["GET"])
+@permission_classes([IsAdminUser])
+def verificar_admin(request):
+    """
+    Verifica se o token pertence a um administrador autenticado.
+    """
+
+    return Response({
+        "id": request.user.id,
+        "username": request.user.get_username(),
+        "email": request.user.email,
+        "is_staff": request.user.is_staff,
+    })

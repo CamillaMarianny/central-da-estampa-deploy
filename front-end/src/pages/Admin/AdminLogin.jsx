@@ -2,24 +2,48 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../css/pages/admin/adminLogin.css';
 
+import { api, salvarToken, removerToken } from '../../services/api';
+
 export default function LoginAdmin() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [erro, setErro] = useState('');
+    const [lembrar, setLembrar] = useState(false);
+    const [carregando, setCarregando] = useState(false);
 
     const navigate = useNavigate();
 
-    const fazerLogin = (evento) => {
+    const fazerLogin = async (evento) => {
         evento.preventDefault();
 
-        // Simula uma validação por Banco de Dados - Temporário
-        if (email === 'admin@admin.com' && password === '123456') {
-            setErro('');
-            // Redireciona via React Router (sem recarregar a página)
+        setErro('');
+        setCarregando(true);
+
+        try {
+            // Envia usuário/email e senha para o Django.
+            const resposta = await api.login(email.trim(), password);
+
+            // Guarda o token recebido do backend.
+            salvarToken(resposta.token, lembrar);
+
+            // Confirma que a conta possui acesso administrativo.
+            await api.verificarAdmin();
+
+            // Acessa o painel somente depois da autenticação.
             navigate('/admin/dashboard');
-        } else {
-            setErro('Credenciais inválidas. Tente novamente.');
+
+        } catch (erro) {
+            removerToken();
+            
+            setErro(
+                erro.message ||
+                'Não foi possível realizar o login. Verifique suas credenciais.'
+            );
+
             setPassword('');
+
+        } finally {
+            setCarregando(false);
         }
     };
 
@@ -54,15 +78,20 @@ export default function LoginAdmin() {
                         <div className="input-group">
                             {/* placeholder=" " ativa o efeito de label flutuante do CSS */}
                             <input
-                                type="email"
+                                type="text"
                                 id="email"
-                                name="email"
+                                name="username"
                                 required
                                 placeholder=" "
+                                autoComplete="username"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
-                            <label htmlFor="email" className="label-form">Email</label>
+
+                            <label htmlFor="email" className="label-form">
+                                Usuário ou email
+                            </label>
+
                             <span className="input-line"></span>
                         </div>
 
@@ -73,23 +102,46 @@ export default function LoginAdmin() {
                                 name="password"
                                 required
                                 placeholder=" "
+                                autoComplete="current-password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
-                            <label htmlFor="password" className="label-form">Senha</label>
+
+                            <label htmlFor="password" className="label-form">
+                                Senha
+                            </label>
+
                             <span className="input-line"></span>
                         </div>
 
                         <div className="form-actions">
                             <label className="remember-me">
-                                <input type="checkbox" name="remember" id="remember" />
+                                <input
+                                    type="checkbox"
+                                    name="remember"
+                                    id="remember"
+                                    checked={lembrar}
+                                    onChange={(e) => setLembrar(e.target.checked)}
+                                />
+
                                 <span className="checkbox-custom"></span>
-                                <span className="remember-text">Lembrar-me</span>
+                                <span className="remember-text">
+                                    Lembrar-me
+                                </span>
                             </label>
-                            <a href="#" className="forgot-password">Esqueceu a senha?</a>
+
+                            <a href="#" className="forgot-password">
+                                Esqueceu a senha?
+                            </a>
                         </div>
 
-                        <button type="submit" className="btn-login">Entrar</button>
+                        <button
+                            type="submit"
+                            className="btn-login"
+                            disabled={carregando}
+                        >
+                            {carregando ? 'Entrando...' : 'Entrar'}
+                        </button>
                     </form>
                 </div>
             </div>

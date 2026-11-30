@@ -1,46 +1,157 @@
-// Endereço-base da API Django definido no arquivo .env.
-const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
-console.log("URL BASE DA API:", API_URL);
-console.log("URL DE PRODUTOS:", `${API_URL}/produtos/`);
-console.log("URL DE CATEGORIAS:", `${API_URL}/categorias/`);
-console.log("URL DE PORTFOLIO:", `${API_URL}/portfolio/`);
-console.log("URL DE ITENS:", `${API_URL}/itens/`);
 
-// Função para realizar requisições GET.
+// Endereço-base da API Django.
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
+
+// Recupera o token salvo no navegador.
+function obterToken() {
+  return (
+    sessionStorage.getItem("token_admin") ||
+    localStorage.getItem("token_admin")
+  );
+}
+
+// Salva o token conforme a opção "Lembrar-me".
+export function salvarToken(token, lembrar = false) {
+  // Remove versões anteriores para evitar tokens duplicados.
+  sessionStorage.removeItem("token_admin");
+  localStorage.removeItem("token_admin");
+
+  if (lembrar) {
+    localStorage.setItem("token_admin", token);
+  } else {
+    sessionStorage.setItem("token_admin", token);
+  }
+}
+
+// Remove o token ao sair do painel.
+export function removerToken() {
+  sessionStorage.removeItem("token_admin");
+  localStorage.removeItem("token_admin");
+}
+
+// Monta os cabeçalhos das requisições.
+function obterHeaders(incluirJson = true) {
+  const headers = {};
+
+  if (incluirJson) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const token = obterToken();
+
+  if (token) {
+    headers["Authorization"] = `Token ${token}`;
+  }
+
+  return headers;
+}
+
+// Converte respostas de erro em mensagens compreensíveis.
+async function tratarErro(response) {
+  const erro = await response.json().catch(() => ({}));
+
+  const mensagem =
+    erro.detail ||
+    erro.non_field_errors?.[0] ||
+    JSON.stringify(erro) ||
+    `Erro ${response.status}`;
+
+  throw new Error(mensagem);
+}
+
+// Requisições GET.
 async function get(endpoint) {
-  const response = await fetch(`${API_URL}${endpoint}`);
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: "GET",
+    headers: obterHeaders(),
+  });
 
   if (!response.ok) {
-    throw new Error(`Erro na requisição: ${response.status}`);
+    await tratarErro(response);
   }
 
   return response.json();
 }
 
-// Função para realizar requisições POST.
+// Requisições POST.
 async function post(endpoint, dados) {
   const response = await fetch(`${API_URL}${endpoint}`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: obterHeaders(),
     body: JSON.stringify(dados),
   });
 
   if (!response.ok) {
-    const erro = await response.json().catch(() => ({}));
-    throw new Error(JSON.stringify(erro) || `Erro ${response.status}`);
+    await tratarErro(response);
   }
 
   return response.json();
 }
 
+// Requisições PATCH (editar). Reaproveita o mesmo padrão do POST.
+async function patch(endpoint, dados) {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: "PATCH",
+    headers: obterHeaders(),
+    body: JSON.stringify(dados),
+  });
+
+  if (!response.ok) {
+    await tratarErro(response);
+  }
+
+  return response.json();
+}
+
+// Requisições DELETE. O Django responde sem corpo (204), então não lê JSON.
+async function remover(endpoint) {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: "DELETE",
+    headers: obterHeaders(false),
+  });
+
+  if (!response.ok) {
+    await tratarErro(response);
+  }
+}
+
 // Centraliza as chamadas utilizadas pelo frontend.
 export const api = {
+  // Autenticação.
+  login: (usuario, senha) =>
+    post("/auth/token/", {
+      username: usuario,
+      password: senha,
+    }),
+
+  verificarAdmin: () => get("/auth/verificar/"),
+
+  // Produtos.
   listarProdutos: () => get("/produtos/"),
+
+  buscarProduto: (id) => get(`/produtos/${id}/`),
+
+  criarProduto: (dados) => post("/produtos/", dados),
+
+  atualizarProduto: (id, dados) => patch(`/produtos/${id}/`, dados),
+  
+  excluirProduto: (id) => remover(`/produtos/${id}/`),
+
+  // Categorias.
   listarCategorias: () => get("/categorias/"),
+
+  // Portfólio.
   listarPortfolio: () => get("/portfolio/"),
-  listarItens: () => get("/itens/"),
+
+  // Itens de orçamento.
+  listarItens: () => get("/itens-orcamento/"),
+
+  // Pedidos (solicitações de orçamento), usado no painel.
+  listarSolicitacoes: () => get("/solicitacoes-orcamento/"),
+
+  // Clientes e solicitações.
   criarCliente: (dados) => post("/clientes/", dados),
   enviarOrcamento: (dados) => post("/solicitacoes-orcamento/", dados),
 };

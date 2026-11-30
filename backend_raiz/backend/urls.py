@@ -12,10 +12,6 @@ from drf_spectacular.views import (
 # Roteador responsável por gerar automaticamente as rotas dos ViewSets.
 from rest_framework.routers import DefaultRouter
 
-# Endpoint de autenticação que gera um token a partir de usuário e senha.
-from rest_framework.authtoken.views import obtain_auth_token
-
-
 # Importa os ViewSets responsáveis pelas operações de cada recurso da API.
 from website.views import (
     CategoriaViewSet,
@@ -25,7 +21,10 @@ from website.views import (
     ProdutoImagemViewSet,
     ProdutoViewSet,
     SolicitacaoOrcamentoViewSet,
+    login_admin,
+    verificar_admin,
 )
+
 
 # Centraliza os endpoints REST para que o roteador gere as rotas de cada recurso.
 router = DefaultRouter()
@@ -43,12 +42,18 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     # Autenticação da API.
-    # Recebe username e password e retorna um token de acesso
-    # para autenticar as próximas requisições administrativas.
+    # Login administrativo por usuário ou email.
     path(
         'api/auth/token/',
-        obtain_auth_token,
+        login_admin,
         name='api-token-auth'
+    ),
+
+    # Verifica se o token pertence a um administrador.
+    path(
+        'api/auth/verificar/',
+        verificar_admin,
+        name='api-verificar-admin'
     ),
 
     # Disponibiliza o esquema OpenAPI com a descrição dos endpoints,

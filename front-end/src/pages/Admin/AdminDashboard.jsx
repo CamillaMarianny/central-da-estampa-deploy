@@ -1,18 +1,74 @@
+import { useEffect, useState } from "react";
 import Layout from "../../components/admin/AdminLayout";
 import Icone from "../../components/admin/AdminIcone";
-import { categoriasDashboard } from "../../data/adminDados";
-
-// Números do topo (troque os 0 pelos valores reais da API)
-const cartoes = [
-    { titulo: "PRODUTOS CADASTRADOS", icone: "produtos", valor: 0 },
-    { titulo: "PEDIDOS ENVIADOS NO MÊS", icone: "check", valor: 0 },
-    { titulo: "ITENS PEDIDOS NO MÊS", icone: "carrinho", valor: 0 },
-];
+import { api } from "../../services/api";
 
 // Demanda "Média" vira a classe "selo--media", e assim por diante
 const classeDoSelo = { Alta: "alta", Média: "media", Baixa: "baixa" };
 
+// Se o Django usar paginação, a lista vem dentro de "results"
+const lista = (d) => d.results ?? d;
+
 export default function Dashboard() {
+    const [produtos, setProdutos] = useState([]);
+    const [solicitacoes, setSolicitacoes] = useState([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState("");
+
+    // Busca os dados no Django quando a página abre
+    useEffect(() => {
+        Promise.all([api.listarProdutos(), api.listarSolicitacoes()])
+            .then(([p, s]) => {
+                setProdutos(lista(p));
+                setSolicitacoes(lista(s));
+            })
+            .catch(() => setErro("Não foi possível carregar os dados."))
+            .finally(() => setCarregando(false));
+    }, []);
+
+    // O Layout fica em volta para a sidebar não sumir
+    if (carregando) return <Layout><p>Carregando...</p></Layout>;
+    if (erro) return <Layout><p>{erro}</p></Layout>;
+
+    // Só os pedidos do mês atual
+    const agora = new Date();
+    const doMes = solicitacoes.filter((s) => {
+        const d = new Date(s.data_solicitacao);
+        return d.getMonth() === agora.getMonth() && d.getFullYear() === agora.getFullYear();
+    });
+    const itensDoMes = doMes.flatMap((s) => s.itens);
+
+    // Números do topo
+    const cartoes = [
+        { titulo: "PRODUTOS CADASTRADOS", icone: "produtos", valor: produtos.length },
+        { titulo: "PEDIDOS ENVIADOS NO MÊS", icone: "check", valor: doMes.length },
+        { titulo: "ITENS PEDIDOS NO MÊS", icone: "carrinho", valor: itensDoMes.length },
+    ];
+
+    // Descobre a categoria de cada produto pelo id
+    const categoriaDoProduto = Object.fromEntries(
+        produtos.map((p) => [p.id, p.categoria_nome])
+    );
+
+    // Conta quantos itens foram pedidos por categoria (começa com 0 em todas)
+    const contagem = {};
+    produtos.forEach((p) => {
+        contagem[p.categoria_nome] = contagem[p.categoria_nome] || 0;
+    });
+    itensDoMes.forEach((i) => {
+        const nome = categoriaDoProduto[i.produto];
+        if (nome) contagem[nome] += 1;
+    });
+    const maior = Math.max(1, ...Object.values(contagem));
+
+    // Monta a lista que o gráfico e a tabela usam
+    const categoriasDashboard = Object.entries(contagem).map(([nome, qtd]) => ({
+        nome,
+        qtd,
+        valor: Math.round((qtd / maior) * 100), // tamanho da barra (0 a 100)
+        demanda: qtd === 0 ? "Baixa" : qtd / maior > 0.66 ? "Alta" : qtd / maior > 0.33 ? "Média" : "Baixa",
+    }));
+
     return (
         <Layout>
             <header className="topo">
