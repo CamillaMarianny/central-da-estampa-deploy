@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import '../css/components/carrinho.css';
 
+// Formata valores recebidos da API para exibição em reais.
 const moeda = (valor) =>
     `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
 
+// Mostra os itens do carrinho e os valores calculados no backend.
 export default function CarrinhoSidebar() {
     const {
         itens,
@@ -12,8 +14,12 @@ export default function CarrinhoSidebar() {
         setCarrinhoAberto,
         removerDoCarrinho,
         alterarQuantidade,
+        resumoPedido,
+        resumoCarregando,
+        erroResumo,
     } = useCart();
 
+    // Fecha o painel lateral do carrinho.
     const onClose = () => setCarrinhoAberto(false);
 
     // Soma as quantidades de cada produto, mesmo quando existem tamanhos,
@@ -33,14 +39,14 @@ export default function CarrinhoSidebar() {
             Number(quantidadePorProduto[item.produtoId] || 0) < minimo;
     });
 
-    const totalFinal = itens.reduce(
-        (total, item) =>
-            total + Number(item.preco || 0) * Number(item.quantidade || 0),
-        0
-    );
-
+    // Abre o WhatsApp usando os valores calculados e retornados pela API.
     const finalizarPedido = () => {
         if (itens.length === 0) return;
+
+        if (!resumoPedido || resumoCarregando) {
+            alert(erroResumo || 'Aguarde o cálculo do resumo pela API.');
+            return;
+        }
 
         if (produtosAbaixoDoMinimo.length > 0) {
             const nomes = produtosAbaixoDoMinimo
@@ -60,20 +66,25 @@ export default function CarrinhoSidebar() {
         let resumo = 'Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:\n\n';
 
         itens.forEach((item, index) => {
-            const precoItem = Number(item.preco || 0);
-            const totalItem = precoItem * Number(item.quantidade || 0);
-
+            const itemCalculado = resumoPedido.itens[index];
             resumo += `*Item ${index + 1}:* ${item.nome}\n`;
             if (item.tamanho) resumo += `- Tamanho: ${item.tamanho}\n`;
             if (item.cor) resumo += `- Cor: ${item.cor}\n`;
             if (item.modelo) resumo += `- Modelo: ${item.modelo}\n`;
             if (item.material) resumo += `- Material: ${item.material}\n`;
             resumo += `- Quantidade: ${item.quantidade} un\n`;
-            resumo += `- Preço unitário: ${moeda(precoItem)}\n`;
-            resumo += `- Total do item: ${moeda(totalItem)}\n\n`;
+            resumo += `- Preço unitário: ${moeda(itemCalculado.preco_unitario)}\n`;
+            resumo += `- Subtotal: ${moeda(itemCalculado.subtotal)}\n`;
+            if (Number(itemCalculado.desconto) > 0) {
+                resumo += `- Desconto: ${moeda(itemCalculado.desconto)}\n`;
+            }
+            resumo += '\n';
         });
 
-        resumo += `*VALOR TOTAL APROXIMADO: ${moeda(totalFinal)}*\n\n`;
+        resumo += `Subtotal: ${moeda(resumoPedido.subtotal)}\n`;
+        resumo += `Desconto: ${moeda(resumoPedido.desconto)}\n`;
+        resumo += `Frete: ${moeda(resumoPedido.frete)} (${resumoPedido.frete_observacao})\n`;
+        resumo += `*TOTAL ESTIMADO: ${moeda(resumoPedido.total)}*\n\n`;
         resumo += 'Fico no aguardo do contato para definir a arte da estampa!';
 
         const urlWhats = `https://wa.me/5561993401162?text=${encodeURIComponent(resumo)}`;
@@ -132,8 +143,8 @@ export default function CarrinhoSidebar() {
                     <>
                         <div className="carrinho-conteudo">
                             {itens.map((item, index) => {
-                                const precoUnitario = Number(item.preco || 0);
                                 const quantidade = Number(item.quantidade || 0);
+                                const itemCalculado = resumoPedido?.itens?.[index];
 
                                 return (
                                     <div className="carrinho-item" key={`${item.produtoId}-${item.tamanho}-${item.cor}-${item.modelo}-${item.material}-${index}`}>
@@ -148,13 +159,17 @@ export default function CarrinhoSidebar() {
                                                     {item.modelo && <span className="tag-badge">{item.modelo}</span>}
                                                 </div>
                                                 <p className="item-preco">
-                                                    {moeda(precoUnitario)} por unidade
+                                                    {itemCalculado
+                                                        ? `${moeda(itemCalculado.preco_unitario)} por unidade`
+                                                        : (resumoCarregando ? 'Calculando valores...' : 'Valores indisponíveis')}
                                                 </p>
-                                                {item.atacadoAplicado && (
+                                                {itemCalculado?.atacado_aplicado && (
                                                     <small>Preço de atacado aplicado</small>
                                                 )}
                                                 <p className="item-subtotal">
-                                                    Subtotal: {moeda(precoUnitario * quantidade)}
+                                                    Subtotal: {itemCalculado
+                                                        ? moeda(itemCalculado.subtotal)
+                                                        : '—'}
                                                 </p>
                                             </div>
                                         </div>
@@ -198,15 +213,25 @@ export default function CarrinhoSidebar() {
                         </div>
 
                         <div className="carrinho-footer">
+                            {erroResumo && <p role="alert">{erroResumo}</p>}
                             <div className="carrinho-total">
-                                <strong>Total aproximado:</strong>
-                                <strong>{moeda(totalFinal)}</strong>
+                                <strong>Total estimado:</strong>
+                                <strong>
+                                    {resumoPedido
+                                        ? moeda(resumoPedido.total)
+                                        : (resumoCarregando ? 'Calculando...' : 'Indisponível')}
+                                </strong>
                             </div>
 
                             <button type="button" className="btn-carrinho-continuar" onClick={onClose}>
                                 CONTINUAR ADICIONANDO
                             </button>
-                            <button type="button" className="btn-carrinho-finalizar" onClick={finalizarPedido}>
+                            <button
+                                type="button"
+                                className="btn-carrinho-finalizar"
+                                onClick={finalizarPedido}
+                                disabled={resumoCarregando || !resumoPedido}
+                            >
                                 FINALIZAR PEDIDO
                             </button>
                         </div>

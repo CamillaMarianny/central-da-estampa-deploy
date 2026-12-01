@@ -189,6 +189,8 @@ export const api = {
   // Pedidos (solicitações de orçamento), usado no painel.
   listarSolicitacoes: () => get("/solicitacoes-orcamento/"),
   atualizarSolicitacao: (id, dados) => patch(`/solicitacoes-orcamento/${id}/`, dados),
+  // Solicita ao backend os valores calculados para os itens ainda não enviados.
+  calcularResumoPedido: (dados) => post("/solicitacoes-orcamento/resumo/", dados),
 
   // Dados da loja (contato e mensagem do pedido).
   buscarConfiguracao: () => get("/configuracao/"),

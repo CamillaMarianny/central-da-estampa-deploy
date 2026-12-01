@@ -1,12 +1,13 @@
 """Testes de CRUD, validação, autenticação e documentação da API."""
 
 from django.contrib.auth import get_user_model  # Obtém o modelo de usuário configurado pelo Django.
+from decimal import Decimal
 from django.urls import reverse  # Resolve nomes de rota sem codificar caminhos nos testes.
 from rest_framework import status  # Fornece constantes legíveis para códigos HTTP.
 from rest_framework.authtoken.models import Token  # Cria tokens reais para testar autenticação.
 from rest_framework.test import APITestCase  # Oferece cliente de teste com suporte à API REST.
 
-from .models import Cliente  # Importa o modelo necessário para testar uma solicitação de orçamento.
+from .models import Categoria, Cliente, Produto  # Importa modelos usados nos testes de orçamento.
 
 
 class ApiTests(APITestCase):  # Agrupa testes integrados dos endpoints da aplicação.
@@ -48,6 +49,69 @@ class ApiTests(APITestCase):  # Agrupa testes integrados dos endpoints da aplica
         cliente = Cliente.objects.create(nome="Cliente de teste", telefone="61999990000")  # Cria o cliente associado à solicitação.
         resposta = self.client.post(reverse("solicitacaoorcamento-list"), {"cliente": cliente.id, "status": "invalido"}, format="json")  # Envia um status não permitido.
         self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)  # Confirma que a opção inválida é recusada.
+
+    def test_previa_e_resposta_do_pedido_calculam_valores_no_backend(self):  # Confirma cálculos autoritativos e a resposta da criação.
+        categoria = Categoria.objects.create(nome="Camisetas")
+        produto = Produto.objects.create(
+            categoria=categoria,
+            nome="Camiseta",
+            tamanhos=["M", "G1"],
+            preco_varejo=Decimal("35.00"),
+            preco_atacado=Decimal("28.00"),
+            quantidade_atacado=3,
+            acrescimo_especial=Decimal("5.00"),
+        )
+        itens = [
+            {
+                "produto": produto.id,
+                "quantidade": 2,
+                "tamanho": "G1",
+                "cor": "Preto",
+                "subtotal": "0.00",
+                "desconto": "999.00",
+            },
+            {
+                "produto": produto.id,
+                "quantidade": 1,
+                "tamanho": "M",
+                "cor": "Preto",
+            },
+        ]
+
+        previa = self.client.post(
+            reverse("solicitacaoorcamento-resumo"),
+            {"itens": itens},
+            format="json",
+        )
+
+        self.assertEqual(previa.status_code, status.HTTP_200_OK)
+        self.assertEqual(previa.data["subtotal"], Decimal("115.00"))
+        self.assertEqual(previa.data["desconto"], Decimal("21.00"))
+        self.assertEqual(previa.data["frete"], Decimal("0.00"))
+        self.assertEqual(previa.data["total"], Decimal("94.00"))
+        self.assertTrue(previa.data["itens"][0]["atacado_aplicado"])
+        self.assertEqual(Cliente.objects.count(), 0)
+
+        resposta = self.client.post(
+            reverse("solicitacaoorcamento-list"),
+            {
+                "cliente": {
+                    "nome": "Ana Silva",
+                    "telefone": "61999990000",
+                },
+                "itens": itens,
+            },
+            format="json",
+        )
+
+        self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(resposta.data["subtotal"], Decimal("115.00"))
+        self.assertEqual(resposta.data["desconto"], Decimal("21.00"))
+        self.assertEqual(resposta.data["total"], Decimal("94.00"))
+        self.assertEqual(
+            resposta.data["itens"][0]["preco_unitario"],
+            Decimal("40.00"),
+        )
 
     def test_endpoint_de_token_rejeita_senha_incorreta_e_emite_token_valido(self):  # Verifica as credenciais inválidas e válidas.
         token_url = reverse("api-token-auth")  # Obtém a rota de emissão de tokens.

@@ -13,10 +13,10 @@ const LOJA_PADRAO = {
 // URL-base da API configurada nas variáveis de ambiente do Vite.
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
-// 59.9 -> "R$ 59,90"
+// Formata valores recebidos da API para exibição em reais.
 const moeda = (valor) => `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
 
-// Mostra o texto entre *asteriscos* em negrito, como o WhatsApp faz.
+// Mostra em negrito os trechos delimitados por asteriscos.
 function comNegrito(texto) {
     return texto.split(/(\*[^*\n]+\*)/g).map((parte, i) =>
         parte.startsWith('*') && parte.endsWith('*') && parte.length > 2
@@ -25,8 +25,17 @@ function comNegrito(texto) {
     );
 }
 
+// Apresenta o carrinho e registra a solicitação com valores calculados pela API.
 export default function ResumoPedido() {
-    const { itens, removerDoCarrinho, alterarQuantidade, limparCarrinho } = useCart();
+    const {
+        itens,
+        removerDoCarrinho,
+        alterarQuantidade,
+        limparCarrinho,
+        resumoPedido,
+        resumoCarregando,
+        erroResumo,
+    } = useCart();
 
         // WhatsApp e saudação configurados no painel
     const [loja, setLoja] = useState(LOJA_PADRAO);
@@ -54,12 +63,10 @@ export default function ResumoPedido() {
     const [linkEnviado, setLinkEnviado] = useState(null);
     const [solicitacaoId, setSolicitacaoId] = useState(null);
 
-    const subtotal = (item) => Number(item.preco || 0) * item.quantidade;
-    const total = itens.reduce((soma, item) => soma + subtotal(item), 0);
+    // Monta a mensagem usando exclusivamente os valores devolvidos pelo backend.
+    function montarMensagem(resumo, idSolicitacao = null) {
+        if (!resumo) return '';
 
-    // Mensagem final: é a mesma que aparece na prévia e vai para o WhatsApp.
-    // O identificador é acrescentado depois que a API confirma o cadastro.
-    function montarMensagem(idSolicitacao = null) {
         const linhas = [
             loja.saudacao,
             '',
@@ -70,17 +77,25 @@ export default function ResumoPedido() {
         }
 
         itens.forEach((item, index) => {
+            const itemCalculado = resumo.itens[index];
             linhas.push(`*Item ${index + 1}:* ${item.nome}`);
             if (item.tamanho) linhas.push(`- Tamanho: ${item.tamanho}`);
             if (item.cor) linhas.push(`- Cor: ${item.cor}`);
             if (item.modelo) linhas.push(`- Modelo: ${item.modelo}`);
             if (item.material) linhas.push(`- Material: ${item.material}`);
             linhas.push(`- Quantidade: ${item.quantidade} un`);
-            linhas.push(`- Preço (somado): ${moeda(subtotal(item))}`);
+            linhas.push(`- Preço unitário: ${moeda(itemCalculado.preco_unitario)}`);
+            linhas.push(`- Subtotal: ${moeda(itemCalculado.subtotal)}`);
+            if (Number(itemCalculado.desconto) > 0) {
+                linhas.push(`- Desconto: ${moeda(itemCalculado.desconto)}`);
+            }
             linhas.push('');
         });
 
-        linhas.push(`*VALOR TOTAL APROXIMADO: ${moeda(total)}*`, '');
+        linhas.push(`Subtotal: ${moeda(resumo.subtotal)}`);
+        linhas.push(`Desconto: ${moeda(resumo.desconto)}`);
+        linhas.push(`Frete: ${moeda(resumo.frete)} (${resumo.frete_observacao})`);
+        linhas.push(`*TOTAL ESTIMADO: ${moeda(resumo.total)}*`, '');
         linhas.push(`Nome: ${nome}`);
         linhas.push(`Telefone: ${telefone}`);
         if (email.trim()) linhas.push(`E-mail: ${email.trim()}`);
@@ -90,9 +105,9 @@ export default function ResumoPedido() {
         return linhas.join('\n');
     }
 
-    const mensagem = montarMensagem();
+    const mensagem = montarMensagem(resumoPedido);
 
-    // Converte os dados do carrinho para o formato esperado pelo backend.
+    // Prepara os dados do carrinho sem enviar preços ou totais calculados no navegador.
     function montarItensParaAPI() {
         return itens.map((item) => {
             // O backend exige o ID de um produto existente no banco.
@@ -128,6 +143,11 @@ export default function ResumoPedido() {
         evento.preventDefault();
 
         if (itens.length === 0 || carregando) return;
+
+        if (!resumoPedido || resumoCarregando) {
+            setErro(erroResumo || 'Aguarde o cálculo do resumo pela API antes de enviar.');
+            return;
+        }
 
         setErro('');
 
@@ -177,7 +197,7 @@ export default function ResumoPedido() {
             setSolicitacaoId(dadosResposta.id);
 
             // Monta o link do WhatsApp com o número da solicitação registrada.
-            const mensagemFinal = montarMensagem(dadosResposta.id);
+            const mensagemFinal = montarMensagem(dadosResposta, dadosResposta.id);
             const url = `https://wa.me/${loja.whatsapp}?text=${encodeURIComponent(mensagemFinal)}`;
 
             // Se a aba foi aberta, direciona para o WhatsApp.
@@ -312,7 +332,23 @@ export default function ResumoPedido() {
                                             ))}
                                     </div>
 
-                                    <span>{moeda(item.preco)}</span>
+                                    {resumoPedido?.itens?.[index] ? (
+                                        <div>
+                                            <span>
+                                                {moeda(resumoPedido.itens[index].preco_unitario)} por unidade
+                                            </span>
+                                            <span>
+                                                Subtotal: {moeda(resumoPedido.itens[index].subtotal)}
+                                            </span>
+                                            {Number(resumoPedido.itens[index].desconto) > 0 && (
+                                                <span>
+                                                    Desconto: {moeda(resumoPedido.itens[index].desconto)}
+                                                </span>
+                                            )}
+                                        </div>
+                                    ) : (
+                                        <span>{resumoCarregando ? 'Calculando valores...' : 'Valores indisponíveis'}</span>
+                                    )}
                                 </div>
 
                                 <div className="resumo-pedido__controles">
@@ -356,8 +392,20 @@ export default function ResumoPedido() {
                         ))}
 
                         <div className="resumo-pedido__total">
-                            <span>Total estimado</span>
-                            <strong>{moeda(total)}</strong>
+                            {resumoPedido ? (
+                                <div>
+                                    <p>Subtotal: {moeda(resumoPedido.subtotal)}</p>
+                                    <p>Desconto: {moeda(resumoPedido.desconto)}</p>
+                                    <p>
+                                        Frete: {moeda(resumoPedido.frete)} — {resumoPedido.frete_observacao}
+                                    </p>
+                                    <strong>Total estimado: {moeda(resumoPedido.total)}</strong>
+                                </div>
+                            ) : (
+                                <strong>
+                                    {resumoCarregando ? 'Calculando resumo...' : 'Resumo indisponível'}
+                                </strong>
+                            )}
                         </div>
 
                         <p className="resumo-pedido__nota">
@@ -422,14 +470,16 @@ export default function ResumoPedido() {
                                 />
                             </div>
 
-                            {/* Prévia: muda enquanto o cliente digita. */}
+                            {/* A prévia usa os valores devolvidos pela API. */}
                             <div>
                                 <div className="resumo-pedido__rotulo">
                                     Mensagem que será enviada
                                 </div>
 
                                 <div className="resumo-pedido__previa">
-                                    {comNegrito(mensagem)}
+                                    {resumoPedido
+                                        ? comNegrito(mensagem)
+                                        : (erroResumo || 'Aguardando o cálculo do resumo pela API...')}
                                 </div>
                             </div>
 
@@ -444,9 +494,9 @@ export default function ResumoPedido() {
                             <button
                                 type="submit"
                                 className="resumo-pedido__enviar"
-                                disabled={carregando}
+                                disabled={carregando || resumoCarregando || !resumoPedido}
                             >
-                                {carregando
+                                {carregando || resumoCarregando
                                     ? 'REGISTRANDO SOLICITAÇÃO...'
                                     : 'ENVIAR RESUMO PELO WHATSAPP'}
                             </button>

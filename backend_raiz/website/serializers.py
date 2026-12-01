@@ -1,8 +1,10 @@
 
 """Serializadores e exemplos usados pela API e pela documentação OpenAPI."""
 
+from decimal import Decimal
+
 from django.db import transaction  # NOVO: permite criar a solicitação e seus itens em uma única transação.
-from drf_spectacular.utils import OpenApiExample, extend_schema_serializer  # Importa recursos para documentar exemplos de entrada e saída.
+from drf_spectacular.utils import OpenApiExample, extend_schema, extend_schema_serializer  # Importa recursos para documentar exemplos de entrada e saída.
 from rest_framework import serializers  # Importa os serializadores do Django REST Framework.
 from .models import (
     Categoria,
@@ -244,6 +246,96 @@ class ItemOrcamentoSerializer(serializers.ModelSerializer):  # Converte itens de
         read_only_fields = ("id", "solicitacao")
 
 
+class ResumoOrcamentoEntradaSerializer(serializers.Serializer):
+    """Valida os itens enviados para calcular uma prévia do orçamento."""
+
+    itens = ItemOrcamentoSerializer(many=True, allow_empty=False)
+
+
+class ResumoOrcamentoSerializer(serializers.Serializer):
+    """Define os campos monetários calculados e devolvidos pela API."""
+
+    itens = serializers.ListField(child=serializers.DictField())
+    subtotal = serializers.DecimalField(max_digits=12, decimal_places=2)
+    desconto = serializers.DecimalField(max_digits=12, decimal_places=2)
+    frete = serializers.DecimalField(max_digits=12, decimal_places=2)
+    frete_observacao = serializers.CharField()
+    total = serializers.DecimalField(max_digits=12, decimal_places=2)
+
+
+def calcular_resumo_orcamento(itens):
+    """Calcula valores do orçamento usando preços e regras cadastrados no backend."""
+    zero = Decimal("0.00")
+    centavo = Decimal("0.01")
+    quantidades_por_produto = {}
+
+    # Agrupa as quantidades de todas as variações para aplicar o preço de atacado.
+    for item in itens:
+        produto = item["produto"]
+        quantidades_por_produto[produto.pk] = (
+            quantidades_por_produto.get(produto.pk, 0) + item["quantidade"]
+        )
+
+    linhas = []
+    subtotal = zero
+    desconto = zero
+
+    # Calcula cada linha apenas com os dados do produto persistidos no banco.
+    for item in itens:
+        produto = item["produto"]
+        quantidade = item["quantidade"]
+        tamanho = (item.get("tamanho") or "").upper()
+        preco_varejo = produto.preco_varejo or zero
+        preco_atacado = produto.preco_atacado
+        atacado_aplicado = (
+            preco_atacado is not None
+            and preco_atacado > zero
+            and produto.quantidade_atacado is not None
+            and produto.quantidade_atacado > 0
+            and quantidades_por_produto[produto.pk] >= produto.quantidade_atacado
+        )
+        acrescimo = (
+            produto.acrescimo_especial or zero
+            if tamanho in {"G1", "G2", "G3", "G4"}
+            else zero
+        )
+        preco_unitario = (preco_varejo + acrescimo).quantize(centavo)
+        subtotal_linha = (preco_unitario * quantidade).quantize(centavo)
+        desconto_unitario = (
+            max(preco_varejo - preco_atacado, zero)
+            if atacado_aplicado
+            else zero
+        )
+        desconto_linha = (desconto_unitario * quantidade).quantize(centavo)
+        total_linha = (subtotal_linha - desconto_linha).quantize(centavo)
+
+        linhas.append({
+            "produto": produto.pk,
+            "produto_nome": produto.nome,
+            "quantidade": quantidade,
+            "tamanho": item.get("tamanho"),
+            "cor": item.get("cor"),
+            "preco_unitario": preco_unitario,
+            "subtotal": subtotal_linha,
+            "desconto": desconto_linha,
+            "total": total_linha,
+            "atacado_aplicado": atacado_aplicado,
+        })
+        subtotal += subtotal_linha
+        desconto += desconto_linha
+
+    # O frete permanece pendente de confirmação com a loja pelo WhatsApp.
+    frete = zero
+    return {
+        "itens": linhas,
+        "subtotal": subtotal.quantize(centavo),
+        "desconto": desconto.quantize(centavo),
+        "frete": frete,
+        "frete_observacao": "Frete a combinar com a loja pelo WhatsApp.",
+        "total": (subtotal - desconto + frete).quantize(centavo),
+    }
+
+
 @extend_schema_serializer(examples=_resource_examples(  # Associa exemplos de entrada e saída ao esquema de SolicitacaoOrcamento.
     "SolicitacaoOrcamento",  # Identifica o recurso documentado.
     {
@@ -281,13 +373,24 @@ class ItemOrcamentoSerializer(serializers.ModelSerializer):  # Converte itens de
                 "id": 1,
                 "solicitacao": 1,
                 "produto": 1,
+                "produto_nome": "Camiseta básica",
                 "quantidade": 10,
                 "tamanho": "M",
                 "cor": "Preto",
+                "preco_unitario": "35.00",
+                "subtotal": "350.00",
+                "desconto": "0.00",
+                "total": "350.00",
+                "atacado_aplicado": False,
                 "observacoes_personalizacao": "Estampa na frente e nas costas.",
                 "referencia_arte": "https://exemplo.com/arte.png",
             }
         ],
+        "subtotal": "350.00",
+        "desconto": "0.00",
+        "frete": "0.00",
+        "frete_observacao": "Frete a combinar com a loja pelo WhatsApp.",
+        "total": "350.00",
     },  # ALTERAÇÃO: exemplifica a resposta com os dados relacionados.
 ))  # Finaliza os exemplos do serializador.
 
@@ -306,6 +409,31 @@ class SolicitacaoOrcamentoSerializer(serializers.ModelSerializer):  # Converte s
         fields = "__all__"  # Mantém todos os campos do modelo e os relacionamentos aninhados.
         # NOVO: identificador e data são gerados pelo próprio banco/backend.
         read_only_fields = ("id", "data_solicitacao")
+
+    def to_representation(self, instance):
+        """Acrescenta à resposta os valores calculados pelo backend."""
+        resposta = super().to_representation(instance)
+        itens = [
+            {
+                "produto": item.produto,
+                "quantidade": item.quantidade,
+                "tamanho": item.tamanho,
+                "cor": item.cor,
+            }
+            for item in instance.itens.select_related("produto").all()
+        ]
+        resumo = calcular_resumo_orcamento(itens)
+
+        # Mantém os campos existentes dos itens e inclui os valores calculados.
+        for item_resposta, item_calculado in zip(resposta["itens"], resumo["itens"]):
+            item_resposta.update(item_calculado)
+
+        resposta.update({
+            campo: valor
+            for campo, valor in resumo.items()
+            if campo != "itens"
+        })
+        return resposta
 
     # NOVO: valida os dados gerais antes de iniciar a criação da solicitação.
     def validate(self, attrs):

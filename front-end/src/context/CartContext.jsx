@@ -1,38 +1,77 @@
 
-import { createContext, useState, useContext } from "react";
+import { createContext, useEffect, useMemo, useState, useContext } from "react";
+import { api } from "../services/api";
 
 const CartContext = createContext();
-
-function recalcularPrecos(itens) {
-    return itens.map((item) => {
-        const quantidadeProduto = itens
-            .filter((outro) => outro.produtoId === item.produtoId)
-            .reduce((total, outro) => total + Number(outro.quantidade || 0), 0);
-
-        const temAtacado =
-            Number(item.precoAtacado) > 0 &&
-            Number(item.quantidadeAtacado) > 0;
-
-        const atacadoAplicado =
-            temAtacado &&
-            quantidadeProduto >= Number(item.quantidadeAtacado);
-
-        const precoBase = atacadoAplicado
-            ? Number(item.precoAtacado)
-            : Number(item.precoVarejo ?? item.preco ?? 0);
-
-        return {
-            ...item,
-            preco: precoBase + Number(item.adicionalTamanho || 0),
-            atacadoAplicado,
-        };
-    });
-}
 
 export function CartProvider({ children }) {
     const [itens, setItens] = useState([]);
     const [carrinhoAberto, setCarrinhoAberto] = useState(false);
+    const [estadoResumo, setEstadoResumo] = useState(null);
 
+    // Prepara somente identificadores e quantidades para a prévia autoritativa da API.
+    const itensParaResumo = useMemo(
+        () =>
+            itens.map((item) => ({
+                produto: item.produtoId,
+                quantidade: Number(item.quantidade),
+                tamanho: item.tamanho || "",
+                cor: item.cor || "",
+            })),
+        [itens]
+    );
+    const chaveResumo = JSON.stringify(itensParaResumo);
+
+    // Busca novamente o resumo sempre que a composição do carrinho muda.
+    useEffect(() => {
+        if (itensParaResumo.length === 0) return undefined;
+
+        let requisicaoAtiva = true;
+        const temporizador = setTimeout(() => {
+            setEstadoResumo({
+                chave: chaveResumo,
+                carregando: true,
+                erro: "",
+                dados: null,
+            });
+
+            api.calcularResumoPedido({ itens: itensParaResumo })
+                .then((dados) => {
+                    if (requisicaoAtiva) {
+                        setEstadoResumo({
+                            chave: chaveResumo,
+                            carregando: false,
+                            erro: "",
+                            dados,
+                        });
+                    }
+                })
+                .catch((erro) => {
+                    if (requisicaoAtiva) {
+                        setEstadoResumo({
+                            chave: chaveResumo,
+                            carregando: false,
+                            erro: erro.message,
+                            dados: null,
+                        });
+                    }
+                });
+        }, 250);
+
+        return () => {
+            requisicaoAtiva = false;
+            clearTimeout(temporizador);
+        };
+    }, [itensParaResumo, chaveResumo]);
+
+    const resumoValido = estadoResumo?.chave === chaveResumo;
+    const resumoPedido = resumoValido ? estadoResumo.dados : null;
+    const resumoCarregando = itens.length > 0 && (
+        !resumoValido || estadoResumo.carregando
+    );
+    const erroResumo = resumoValido ? estadoResumo.erro : "";
+
+    // Adiciona uma variação ao carrinho ou soma a quantidade da variação existente.
     const adicionarAoCarrinho = (produtoSelecionado) => {
         setItens((anteriores) => {
             const existente = anteriores.find(
@@ -57,20 +96,20 @@ export function CartProvider({ children }) {
                 )
                 : [...anteriores, produtoSelecionado];
 
-            return recalcularPrecos(atualizados);
+            return atualizados;
         });
 
         setCarrinhoAberto(true);
     };
 
+    // Remove do carrinho o item selecionado.
     const removerDoCarrinho = (indexParaRemover) => {
         setItens((anteriores) =>
-            recalcularPrecos(
-                anteriores.filter((_, index) => index !== indexParaRemover)
-            )
+            anteriores.filter((_, index) => index !== indexParaRemover)
         );
     };
 
+    // Atualiza a quantidade sem calcular preços no navegador.
     const alterarQuantidade = (index, novaQuantidade) => {
         setItens((anteriores) => {
             const itemAtual = anteriores[index];
@@ -108,10 +147,11 @@ export function CartProvider({ children }) {
                     : item
             );
 
-            return recalcularPrecos(atualizados);
+            return atualizados;
         });
     };
 
+    // Esvazia o carrinho após a confirmação do pedido.
     const limparCarrinho = () => {
         setItens([]);
     };
@@ -126,6 +166,9 @@ export function CartProvider({ children }) {
                 limparCarrinho,
                 carrinhoAberto,
                 setCarrinhoAberto,
+                resumoPedido,
+                resumoCarregando,
+                erroResumo,
             }}
         >
             {children}
@@ -134,6 +177,7 @@ export function CartProvider({ children }) {
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
+// Expõe o contexto do carrinho aos componentes que o consomem.
 export function useCart() {
     return useContext(CartContext);
 }

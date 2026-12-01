@@ -9,6 +9,7 @@ from rest_framework.decorators import (
     api_view,
     permission_classes,
     authentication_classes,
+    action,
 )
 from rest_framework.response import Response
 from rest_framework import status
@@ -40,9 +41,13 @@ from .serializers import (
     ProdutoSerializer,
     SolicitacaoOrcamentoSerializer,
     ConfiguracaoLojaSerializer,
+    ResumoOrcamentoEntradaSerializer,
+    ResumoOrcamentoSerializer,
+    calcular_resumo_orcamento,
 )
 
 from rest_framework.views import APIView
+from drf_spectacular.utils import extend_schema
 
 
 # Cada viewset oferece operações de consulta, criação, edição e remoção do recurso.
@@ -187,14 +192,28 @@ class SolicitacaoOrcamentoViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         # A criação é pública porque o visitante precisa conseguir
-        # solicitar um orçamento diretamente pelo site.
-        if self.action == "create":
+        # solicitar um orçamento ou consultar uma prévia pelo site.
+        if self.action in ["create", "resumo"]:
             permission_classes = [AllowAny]
         else:
             # Todas as outras operações exigem um administrador.
             permission_classes = [IsAdminUser]
 
         return [permission() for permission in permission_classes]
+
+    @extend_schema(
+        request=ResumoOrcamentoEntradaSerializer,
+        responses=ResumoOrcamentoSerializer,
+    )
+    @action(detail=False, methods=["post"], url_path="resumo")
+    def resumo(self, request):
+        """Calcula a prévia do orçamento sem criar registros no banco."""
+        serializer = ResumoOrcamentoEntradaSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        resumo_calculado = calcular_resumo_orcamento(
+            serializer.validated_data["itens"]
+        )
+        return Response(resumo_calculado)
 
 
 class ItemOrcamentoViewSet(viewsets.ModelViewSet):
