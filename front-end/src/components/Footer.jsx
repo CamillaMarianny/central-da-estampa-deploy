@@ -1,7 +1,29 @@
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { api } from '../services/api';
+
+// Valores usados enquanto a API carrega (ou se ela falhar)
+const PADRAO = {
+    endereco: 'Mercado do Núcleo Bandeirante Piso inferior\nBox 70/72, Brasília - DF, 7071500',
+    horario: 'Segunda a Sexta das 09:30 - 17:30',
+    email: 'estampacentral@gmail.com',
+};
 
 export default function Footer() {
     const location = useLocation();
+
+    // Dados da loja vindos do Django (configurados no painel)
+    const [loja, setLoja] = useState(PADRAO);
+
+    useEffect(() => {
+        api.buscarConfiguracao()
+            .then((c) => setLoja({
+                endereco: c.endereco || PADRAO.endereco,
+                horario: c.horario || PADRAO.horario,
+                email: c.email || PADRAO.email,
+            }))
+            .catch(() => { /* mantém os valores padrão */ });
+    }, [location.pathname]);
 
     // Não renderiza o Footer (nenhuma variação) nas rotas de admin ou login
     if (
@@ -33,8 +55,7 @@ export default function Footer() {
                             </svg>
                             <div>
                                 <h4>Endereço</h4>
-                                <p>Mercado do Núcleo Bandeirante Piso inferior</p>
-                                <p>Box 70/72, Brasília - DF, 7071500</p>
+                                {loja.endereco.split('\n').map((linha, i) => <p key={i}>{linha}</p>)}
                             </div>
                         </div>
 
@@ -45,7 +66,7 @@ export default function Footer() {
                             </svg>
                             <div>
                                 <h4>Horário</h4>
-                                <p>Segunda a Sexta das<br />09:30 - 17:30</p>
+                                <p>{loja.horario}</p>
                             </div>
                         </div>
 
@@ -56,7 +77,7 @@ export default function Footer() {
                             </svg>
                             <div>
                                 <h4>E-mail</h4>
-                                <a href="mailto:estampacentral@gmail.com">estampacentral@gmail.com</a>
+                                <a href={`mailto:${loja.email}`}>{loja.email}</a>
                             </div>
                         </div>
 

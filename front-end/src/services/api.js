@@ -1,4 +1,3 @@
-
 // Endereço-base da API Django.
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"
@@ -117,6 +116,22 @@ async function remover(endpoint) {
   }
 }
 
+// Requisições POST com arquivo (foto). Não definimos Content-Type:
+// o navegador cria sozinho o formato certo para envio de arquivos.
+async function postForm(endpoint, formData) {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    method: "POST",
+    headers: obterHeaders(false),
+    body: formData,
+  });
+
+  if (!response.ok) {
+    await tratarErro(response);
+  }
+
+  return response.json();
+}
+
 // Centraliza as chamadas utilizadas pelo frontend.
 export const api = {
   // Autenticação.
@@ -136,8 +151,19 @@ export const api = {
   criarProduto: (dados) => post("/produtos/", dados),
 
   atualizarProduto: (id, dados) => patch(`/produtos/${id}/`, dados),
-  
+
   excluirProduto: (id) => remover(`/produtos/${id}/`),
+
+  // Fotos de produto.
+  enviarImagemProduto: (produtoId, arquivo, textoAlt = "") => {
+    const dados = new FormData();
+    dados.append("produto", produtoId);
+    dados.append("arquivo", arquivo);
+    dados.append("texto_alternativo", textoAlt);
+    dados.append("imagem_principal", "true");
+    return postForm("/produto-imagens/", dados);
+  },
+  atualizarImagem: (id, dados) => patch(`/produto-imagens/${id}/`, dados),
 
   // Categorias.
   listarCategorias: () => get("/categorias/"),
@@ -150,6 +176,11 @@ export const api = {
 
   // Pedidos (solicitações de orçamento), usado no painel.
   listarSolicitacoes: () => get("/solicitacoes-orcamento/"),
+  atualizarSolicitacao: (id, dados) => patch(`/solicitacoes-orcamento/${id}/`, dados),
+
+  // Dados da loja (contato e mensagem do pedido).
+  buscarConfiguracao: () => get("/configuracao/"),
+  atualizarConfiguracao: (dados) => patch("/configuracao/", dados),
 
   // Clientes e solicitações.
   criarCliente: (dados) => post("/clientes/", dados),

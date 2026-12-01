@@ -1,34 +1,105 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdminLayout from "../../components/admin/AdminLayout";
-import {
-    pedidosExemplo, formatarNumeroPedido, montarTextoPedido,
-} from "../../data/adminDados";
+import { formatarNumeroPedido, montarTextoPedido } from "../../data/adminDados";
+import { api } from "../../services/api";
+
+// Se o Django usar paginação, a lista vem dentro de "results"
+const lista = (d) => d.results ?? d;
+
+// Texto e classe do selo para cada status do Django (reaproveita as classes do CSS)
+const STATUS = {
+    pendente: { texto: "Enviado", classe: "enviado" },
+    em_atendimento: { texto: "Em atendimento", classe: "enviado" },
+    finalizada: { texto: "Atendido", classe: "atendido" },
+    cancelada: { texto: "Cancelada", classe: "neutro" },
+};
+
+// O WhatsApp precisa do código do país: se o telefone não começa com 55, adiciona
+const numeroWhatsapp = (tel) => (tel.startsWith("55") && tel.length >= 12 ? tel : `55${tel}`);
+
+// Transforma a solicitação do Django no formato que a tela usa
+function converter(s, nomesProdutos) {
+    const quando = new Date(s.data_solicitacao);
+    return {
+        id: s.id,
+        data: quando.toLocaleDateString("pt-BR"),
+        hora: quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+        cliente: s.cliente?.nome ?? "",
+        telefone: (s.cliente?.telefone ?? "").replace(/\D/g, ""), // só números
+        observacao: s.observacoes ?? "",
+        status: s.status,
+        itens: (s.itens ?? []).map((i) => ({
+            id: i.id,
+            nome: nomesProdutos[i.produto] ?? `Produto #${i.produto}`,
+            tamanho: i.tamanho || "-",
+            cor: i.cor || "-",
+            quantidade: i.quantidade,
+            // O site público guarda Modelo e Material dentro de observacoes_personalizacao
+            detalhes: (i.observacoes_personalizacao ?? "")
+                .split("\n")
+                .filter((l) => l.startsWith("Modelo:") || l.startsWith("Material:"))
+                .join(" · "),
+        })),
+    };
+}
 
 export default function AdminPedidos() {
-    // Lista de pedidos (por enquanto vem dos dados de exemplo; depois, da API)
-    const [pedidos, setPedidos] = useState(pedidosExemplo);
-    const [selecionadoId, setSelecionadoId] = useState(pedidosExemplo[0].id);
+    const [pedidos, setPedidos] = useState([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState("");
+    const [selecionadoId, setSelecionadoId] = useState(null);
     const [busca, setBusca] = useState("");
     const [copiado, setCopiado] = useState(false);
 
-    // Pedido que aparece no painel da direita
-    const pedido = pedidos.find((p) => p.id === selecionadoId);
+    // Busca pedidos e produtos (para trocar o id do produto pelo nome)
+    useEffect(() => {
+        Promise.all([api.listarSolicitacoes(), api.listarProdutos()])
+            .then(([s, p]) => {
+                const nomes = Object.fromEntries(lista(p).map((x) => [x.id, x.nome]));
+                const convertidos = lista(s)
+                    .map((x) => converter(x, nomes))
+                    .sort((a, b) => b.id - a.id); // o mais novo primeiro
+                setPedidos(convertidos);
+            })
+            .catch(() => setErro("Não foi possível carregar os pedidos."))
+            .finally(() => setCarregando(false));
+    }, []);
+
+    // O Layout fica em volta para a sidebar não sumir
+    if (carregando) return <AdminLayout><p>Carregando...</p></AdminLayout>;
+    if (erro) return <AdminLayout><p>{erro}</p></AdminLayout>;
+
+    // Pedido que aparece no painel da direita (se nenhum foi clicado, usa o primeiro)
+    const pedido = pedidos.find((p) => p.id === selecionadoId) ?? pedidos[0];
+
+    if (!pedido) {
+        return (
+            <AdminLayout>
+                <header className="topo">
+                    <div>
+                        <h1>Pedidos enviados</h1>
+                        <p>Nenhum pedido recebido ainda.</p>
+                    </div>
+                </header>
+            </AdminLayout>
+        );
+    }
 
     // Só mostra os pedidos que combinam com a busca (nº ou cliente)
     const pedidosVisiveis = pedidos.filter((p) =>
         `${formatarNumeroPedido(p.id)} ${p.cliente}`.toLowerCase().includes(busca.toLowerCase())
     );
 
-    // Alterna entre "Enviado" e "Atendido"
-    function alternarAtendido() {
-        // AQUI: salve a nova situação no back-end
-        setPedidos((lista) =>
-            lista.map((p) =>
-                p.id === pedido.id
-                    ? { ...p, situacao: p.situacao === "Atendido" ? "Enviado" : "Atendido" }
-                    : p
-            )
-        );
+    // Alterna entre "Atendido" (finalizada) e "Enviado" (pendente), salvando no Django
+    async function alternarAtendido() {
+        const novoStatus = pedido.status === "finalizada" ? "pendente" : "finalizada";
+
+        try {
+            await api.atualizarSolicitacao(pedido.id, { status: novoStatus });
+            setPedidos((l) => l.map((p) => (p.id === pedido.id ? { ...p, status: novoStatus } : p)));
+        } catch {
+            alert("Não foi possível atualizar a situação do pedido.");
+        }
     }
 
     // Copia o resumo para a área de transferência e mostra "Copiado!" por 2 segundos
@@ -45,7 +116,7 @@ export default function AdminPedidos() {
                     <h1>Pedidos enviados</h1>
                     <p>Registro dos resumos enviados ao WhatsApp da loja. A compra é finalizada na conversa.</p>
                 </div>
-                {/* AQUI: gere o CSV com os pedidos */}
+                {/* Ainda sem função: o CSV fica para depois */}
                 <button type="button" className="botao botao--laranja">Exportar CSV</button>
             </header>
 
@@ -59,6 +130,7 @@ export default function AdminPedidos() {
                             value={busca} onChange={(e) => setBusca(e.target.value)}
                         />
 
+                        {/* Ainda só visual: não filtra por período */}
                         <label className="so-leitor" htmlFor="periodo">Período</label>
                         <select id="periodo">
                             <option>Este mês</option>
@@ -80,7 +152,8 @@ export default function AdminPedidos() {
                             </thead>
                             <tbody>
                                 {pedidosVisiveis.map((p) => {
-                                    const ativo = p.id === selecionadoId;
+                                    const ativo = p.id === pedido.id;
+                                    const selo = STATUS[p.status] ?? STATUS.pendente;
                                     return (
                                         <tr key={p.id} className={ativo ? "linha-ativa" : undefined}>
                                             <td>
@@ -95,10 +168,9 @@ export default function AdminPedidos() {
                                             </td>
                                             <td className="suave num">{p.data}</td>
                                             <td>{p.cliente}</td>
-                                            <td className="num">{p.itens.reduce((soma, i) => soma + i.qtd, 0)}</td>
+                                            <td className="num">{p.itens.reduce((soma, i) => soma + i.quantidade, 0)}</td>
                                             <td className="centro">
-                                                {/* "Enviado" vira selo--enviado, "Atendido" vira selo--atendido */}
-                                                <span className={`selo selo--${p.situacao.toLowerCase()}`}>{p.situacao}</span>
+                                                <span className={`selo selo--${selo.classe}`}>{selo.texto}</span>
                                             </td>
                                         </tr>
                                     );
@@ -119,9 +191,10 @@ export default function AdminPedidos() {
 
                     <ul className="itens-pedido">
                         {pedido.itens.map((i) => (
-                            <li key={i.nome}>
+                            <li key={i.id}>
                                 <strong>{i.nome}</strong>
-                                <span>Tamanho {i.tamanho} · Cor {i.cor} · Qtd. {i.qtd}</span>
+                                <span>Tamanho {i.tamanho} · Cor {i.cor} · Qtd. {i.quantidade}</span>
+                                {i.detalhes && <span>{i.detalhes}</span>}
                             </li>
                         ))}
                     </ul>
@@ -132,10 +205,9 @@ export default function AdminPedidos() {
                     </div>
 
                     <div className="painel-botoes">
-                        {/* Só abre o WhatsApp se você guardar o telefone do cliente */}
                         <a
                             className="botao botao--azul" target="_blank" rel="noreferrer"
-                            href={pedido.telefone ? `https://wa.me/${pedido.telefone}` : "#"}
+                            href={pedido.telefone ? `https://wa.me/${numeroWhatsapp(pedido.telefone)}` : undefined}
                         >
                             Abrir conversa no WhatsApp
                         </a>
@@ -144,7 +216,7 @@ export default function AdminPedidos() {
                                 {copiado ? "Copiado!" : "Copiar resumo"}
                             </button>
                             <button type="button" className="botao botao--claro" onClick={alternarAtendido}>
-                                {pedido.situacao === "Atendido" ? "Desmarcar atendido" : "Marcar como atendido"}
+                                {pedido.status === "finalizada" ? "Desmarcar atendido" : "Marcar como atendido"}
                             </button>
                         </div>
                     </div>

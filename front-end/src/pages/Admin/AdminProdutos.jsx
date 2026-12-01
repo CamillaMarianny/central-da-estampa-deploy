@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../components/admin/AdminLayout";
 import Icone from "../../components/admin/AdminIcone";
+import ConfirmarExclusao from "../../components/admin/AdminConfirmarExclusao";
 import { ROTA_BASE, formatarId } from "../../data/adminDados";
 import { api } from "../../services/api";
 
@@ -19,8 +20,7 @@ export default function Produtos() {
     const [busca, setBusca] = useState("");
     const [categoria, setCategoria] = useState("Todas as categorias");
 
-    // Popup de excluir
-    const dialogoRef = useRef(null);
+    // Produto que está no popup de excluir (null = popup fechado)
     const [produtoParaExcluir, setProdutoParaExcluir] = useState(null);
 
     // Busca produtos e categorias quando a página abre
@@ -42,26 +42,16 @@ export default function Produtos() {
         return combinaBusca && combinaCategoria;
     });
 
-    // Clicou na lixeira: guarda o produto e abre o popup
-    function abrirPopup(produto) {
-        setProdutoParaExcluir(produto);
-        dialogoRef.current.showModal();
-    }
-
-    // O popup fechou: se confirmou, exclui no Django e tira da lista
-    async function aoFecharPopup() {
-        const confirmou = dialogoRef.current.returnValue === "confirmar";
+    // Clicou em "Excluir produto" no popup: exclui no Django e tira da lista
+    async function confirmarExclusao() {
         const produto = produtoParaExcluir;
-        dialogoRef.current.returnValue = "";
-        setProdutoParaExcluir(null);
-
-        if (!confirmou || !produto) return;
+        setProdutoParaExcluir(null); // fecha o popup
 
         try {
             await api.excluirProduto(produto.id);
             setProdutos((l) => l.filter((p) => p.id !== produto.id));
         } catch {
-            alert("Não foi possível excluir o produto.");
+            alert("Não foi possível excluir o produto. Se ele já está em algum pedido, o Django bloqueia a exclusão.");
         }
     }
 
@@ -135,7 +125,10 @@ export default function Produtos() {
                                         {/* No Django, tamanhos e cores são listas */}
                                         <td>{Array.isArray(p.tamanhos) ? p.tamanhos.join(", ") : p.tamanhos}</td>
                                         <td>{Array.isArray(p.cores) ? p.cores.map((c) => c.nome).join(", ") : p.cores}</td>
-                                        <td><span className="selo selo--neutro">{p.categoria_nome}</span></td>
+                                        <td>
+                                            <span className="selo selo--neutro">{p.categoria_nome}</span>
+                                            {p.destaque && <span className="selo selo--atendido" style={{ marginLeft: 6 }}>Destaque</span>}
+                                        </td>
                                         <td className="acoes">
                                             <Link className="botao-icone" to={`${ROTA_BASE}/produtos/${p.id}/editar`} aria-label={`Editar ${p.nome}`}>
                                                 <Icone nome="editar" />
@@ -143,7 +136,7 @@ export default function Produtos() {
                                             <button
                                                 type="button" className="botao-icone botao-icone--perigo"
                                                 aria-label={`Excluir ${p.nome}`}
-                                                onClick={() => abrirPopup(p)}
+                                                onClick={() => setProdutoParaExcluir(p)}
                                             >
                                                 <Icone nome="lixeira" />
                                             </button>
@@ -156,21 +149,13 @@ export default function Produtos() {
                 </div>
             </section>
 
-            {/* ===== Popup: confirmar exclusão ===== */}
-            <dialog
-                ref={dialogoRef} className="dialogo" onClose={aoFecharPopup}
-                aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto"
-            >
-                <form method="dialog">
-                    <div className="dialogo__icone"><Icone nome="lixeira" tamanho={24} /></div>
-                    <h2 id="dialogo-titulo">Excluir "{produtoParaExcluir?.nome}"?</h2>
-                    <p id="dialogo-texto">O produto será removido da lista. Esta ação não pode ser desfeita.</p>
-                    <div className="dialogo__botoes">
-                        <button className="botao botao--claro" value="cancelar" autoFocus>Cancelar</button>
-                        <button className="botao botao--excluir" value="confirmar">Excluir produto</button>
-                    </div>
-                </form>
-            </dialog>
+            {/* Popup de confirmação (componente separado) */}
+            <ConfirmarExclusao
+                aberto={produtoParaExcluir !== null}
+                nome={produtoParaExcluir?.nome}
+                aoConfirmar={confirmarExclusao}
+                aoCancelar={() => setProdutoParaExcluir(null)}
+            />
         </Layout>
     );
 }

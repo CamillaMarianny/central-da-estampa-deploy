@@ -1,9 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import '../css/pages/resumoPedido.css';
+import { api } from '../services/api';
 
-const WHATSAPP_LOJA = '5561993401162';
+// Valores usados se a API não responder
+const LOJA_PADRAO = {
+    whatsapp: '5561993401162',
+    saudacao: 'Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:',
+};
 
 // URL-base da API configurada nas variáveis de ambiente do Vite.
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
@@ -22,6 +27,18 @@ function comNegrito(texto) {
 
 export default function ResumoPedido() {
     const { itens, removerDoCarrinho, alterarQuantidade, limparCarrinho } = useCart();
+
+        // WhatsApp e saudação configurados no painel
+    const [loja, setLoja] = useState(LOJA_PADRAO);
+
+    useEffect(() => {
+        api.buscarConfiguracao()
+            .then((c) => setLoja({
+                whatsapp: c.whatsapp || LOJA_PADRAO.whatsapp,
+                saudacao: c.saudacao || LOJA_PADRAO.saudacao,
+            }))
+            .catch(() => { /* mantém os valores padrão */ });
+    }, []);
 
     // Dados de identificação do cliente.
     const [nome, setNome] = useState('');
@@ -44,7 +61,7 @@ export default function ResumoPedido() {
     // O identificador é acrescentado depois que a API confirma o cadastro.
     function montarMensagem(idSolicitacao = null) {
         const linhas = [
-            'Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:',
+            loja.saudacao,
             '',
         ];
 
@@ -161,7 +178,7 @@ export default function ResumoPedido() {
 
             // Monta o link do WhatsApp com o número da solicitação registrada.
             const mensagemFinal = montarMensagem(dadosResposta.id);
-            const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagemFinal)}`;
+            const url = `https://wa.me/${loja.whatsapp}?text=${encodeURIComponent(mensagemFinal)}`;
 
             // Se a aba foi aberta, direciona para o WhatsApp.
             if (janelaWhatsApp) {

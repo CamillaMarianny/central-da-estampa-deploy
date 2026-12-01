@@ -77,25 +77,31 @@ export default function Home() {
                 const resposta = await fetch(`${API_URL}/produtos/`);
                 if (!resposta.ok) return;
 
-                const dadosDoBanco = await resposta.json();
+                const dados = await resposta.json();
+                const produtos = dados.results ?? dados;
 
-                // Pega apenas os 4 primeiros produtos para exibir como destaque e adapta o formato
-            const destaquesAdaptados = dadosDoBanco.slice(0, 4).map(item => {
-                const imagemUrl = item.imagens && item.imagens.length > 0
-                    ? item.imagens[0].url_imagem
-                    : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+                // Usa os produtos marcados como destaque.
+                // Se nenhum estiver marcado, mostra os 4 primeiros (a seção não fica vazia).
+                const marcados = produtos.filter((p) => p.destaque);
+                const escolhidos = (marcados.length > 0 ? marcados : produtos).slice(0, 4);
 
-                return {
-                    id: item.id,
-                    nome: item.nome,
-                    desc1: item.categoria_nome || `Categoria ${item.categoria}`,
-                    desc2: item.descricao || 'Varejo e Atacado.',
-                    img: imagemUrl,
-                    alt: item.nome,
-                    linkVerMais: `/produto/${item.id}`,
-                    msgWhats: `Olá, gostaria de informações sobre ${item.nome}.`,
-                };
-            });
+                const destaquesAdaptados = escolhidos.map((item) => {
+                    // Foto principal (ou a primeira). Foto enviada pelo painel vem em "arquivo".
+                    const img = item.imagens?.find((i) => i.imagem_principal) || item.imagens?.[0];
+                    const imagemUrl = img?.arquivo || img?.url_imagem
+                        || 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+
+                    return {
+                        id: item.id,
+                        nome: item.nome,
+                        desc1: item.categoria_nome || `Categoria ${item.categoria}`,
+                        desc2: item.descricao || 'Varejo e Atacado.',
+                        img: imagemUrl,
+                        alt: item.nome,
+                        linkVerMais: `/produto/${item.id}`,
+                        msgWhats: `Olá, gostaria de informações sobre ${item.nome}.`,
+                    };
+                });
 
                 setProdutosDestaque(destaquesAdaptados);
             } catch (erro) {

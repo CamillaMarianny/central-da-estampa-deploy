@@ -28,6 +28,7 @@ from .models import (
     Produto,
     ProdutoImagem,
     SolicitacaoOrcamento,
+    ConfiguracaoLoja,
 )
 
 from .serializers import (
@@ -38,7 +39,10 @@ from .serializers import (
     ProdutoImagemSerializer,
     ProdutoSerializer,
     SolicitacaoOrcamentoSerializer,
+    ConfiguracaoLojaSerializer,
 )
+
+from rest_framework.views import APIView
 
 
 # Cada viewset oferece operações de consulta, criação, edição e remoção do recurso.
@@ -295,3 +299,29 @@ def verificar_admin(request):
         "email": request.user.email,
         "is_staff": request.user.is_staff,
     })
+
+class ConfiguracaoLojaView(APIView):
+    """
+    Dados da loja.
+
+    Qualquer visitante pode consultar (o site público precisa deles).
+    Somente administradores podem alterar.
+    """
+
+    def get_permissions(self):
+        if self.request.method == "GET":
+            return [AllowAny()]
+        return [IsAdminUser()]
+
+    def get(self, request):
+        configuracao = ConfiguracaoLoja.obter()
+        return Response(ConfiguracaoLojaSerializer(configuracao).data)
+
+    def patch(self, request):
+        configuracao = ConfiguracaoLoja.obter()
+        serializer = ConfiguracaoLojaSerializer(
+            configuracao, data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)

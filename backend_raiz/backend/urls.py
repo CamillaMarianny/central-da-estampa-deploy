@@ -23,6 +23,7 @@ from website.views import (
     SolicitacaoOrcamentoViewSet,
     login_admin,
     verificar_admin,
+    ConfiguracaoLojaView,
 )
 
 
@@ -76,6 +77,13 @@ urlpatterns = [
         'api/redoc/',
         SpectacularRedocView.as_view(url_name='schema'),
         name='redoc'
+    ),
+
+        # Dados da loja (contato e mensagem do pedido).
+    path(
+        'api/configuracao/',
+        ConfiguracaoLojaView.as_view(),
+        name='configuracao-loja'
     ),
 
     # Inclui todas as rotas criadas pelo DefaultRouter sob o prefixo /api/.

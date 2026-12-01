@@ -88,6 +88,10 @@ class Produto(models.Model):
     )
 
     ativo = models.BooleanField(default=True)
+
+    # Produtos marcados aparecem na seção "Destaques" da Home.
+    destaque = models.BooleanField(default=False)
+    
     criado_em = models.DateTimeField(auto_now_add=True)
     atualizado_em = models.DateTimeField(auto_now=True)
 
@@ -198,3 +202,35 @@ class Portfolio(models.Model):
     def __str__(self):
         return self.titulo
 
+class ConfiguracaoLoja(models.Model):
+    """Dados da loja editáveis pelo painel. Existe sempre um único registro."""
+
+    whatsapp = models.CharField(max_length=20, default="5561993401162")
+    email = models.EmailField(max_length=150, blank=True, default="estampacentral@gmail.com")
+    horario = models.CharField(
+        max_length=150, blank=True,
+        default="Segunda a Sexta das 09:30 - 17:30",
+    )
+    endereco = models.TextField(
+        blank=True,
+        default="Mercado do Núcleo Bandeirante Piso inferior\nBox 70/72, Brasília - DF, 7071500",
+    )
+    saudacao = models.TextField(
+        blank=True,
+        default="Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:",
+    )
+    atualizado_em = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        # Força sempre o mesmo registro: nunca existe mais de um.
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def obter(cls):
+        # Devolve o registro único (cria com os valores padrão se ainda não existir).
+        objeto, _ = cls.objects.get_or_create(pk=1)
+        return objeto
+
+    def __str__(self):
+        return "Configurações da loja"

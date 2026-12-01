@@ -7,12 +7,15 @@ from rest_framework import serializers  # Importa os serializadores do Django RE
 from .models import (
     Categoria,
     Cliente,
+    ConfiguracaoLoja,
     ItemOrcamento,
     Portfolio,
     Produto,
     ProdutoImagem,
     SolicitacaoOrcamento,
 )  # Importa os modelos expostos pelos endpoints.
+import re
+
 
 
 def _resource_examples(resource_name, request_data, response_data):  # Agrupa exemplos de requisição e saída para um recurso.
@@ -392,3 +395,24 @@ class PortfolioSerializer(serializers.ModelSerializer):  # Converte trabalhos do
     class Meta:  # Declara as opções do serializador.
         model = Portfolio  # Associa o serializador ao modelo Portfolio.
         fields = "__all__"  # Expõe todos os campos do modelo.
+
+class ConfiguracaoLojaSerializer(serializers.ModelSerializer):
+    """Serializa os dados da loja (contato e mensagem do pedido)."""
+
+    class Meta:
+        model = ConfiguracaoLoja
+        fields = ("whatsapp", "email", "horario", "endereco", "saudacao")
+
+    def validate_whatsapp(self, valor):
+        # Guarda só números. Se vier com DDD e sem o 55, adiciona o código do país.
+        numeros = re.sub(r"\D", "", valor)
+
+        if len(numeros) in (10, 11):
+            numeros = "55" + numeros
+
+        if len(numeros) < 12 or len(numeros) > 13:
+            raise serializers.ValidationError(
+                "Informe o WhatsApp com DDD, por exemplo (61) 99999-0000."
+            )
+
+        return numeros

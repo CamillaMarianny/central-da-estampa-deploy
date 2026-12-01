@@ -16,6 +16,9 @@ const caminhos = {
   enviar: <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />,
   whatsapp: <path d="M21 12a8 8 0 01-11.8 7L3 21l2-5.6A8 8 0 1121 12z" />,
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 8h.01M11 12h1v5h1" /></>,
+  mais: <path d="M12 5v14M5 12h14" />,
+  editar: <path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />,
+  check: <path d="M20 6L9 17l-5-5" />,
 };
 
 export default function AdminIcone({ nome, tamanho }) {

@@ -1,86 +1,299 @@
-import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
-import '../css/pages/produtoDetalhe.css';
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { api } from "../services/api";
+import "../css/pages/produtoDetalhe.css";
 
-const TAMANHOS_NORMAIS = ['PP', 'P', 'M', 'G', 'GG'];
-const TAMANHOS_ESPECIAIS = ['G1', 'G2', 'G3', 'G4'];
+const TAMANHOS_ESPECIAIS = ["G1", "G2", "G3", "G4"];
+const WHATSAPP_PADRAO = "5561993401162";
 
-// Componente principal que busca os dados da API e renderiza o conteúdo
+// Imagem usada quando o produto não tem foto
+const SEM_FOTO =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#f0f0f0"/><text x="50%" y="50%" fill="#999" font-family="sans-serif" font-size="28" text-anchor="middle">Sem imagem</text></svg>'
+    );
+
+// Cores conhecidas para produtos cadastrados sem código hexadecimal
+const CORES_CONHECIDAS = {
+    preto: "#000000",
+    branco: "#FFFFFF",
+    cinza: "#808080",
+    "azul marinho": "#001F3F",
+    azul: "#4169E1",
+    "azul royal": "#4169E1",
+    verde: "#008000",
+    vermelho: "#D32F2F",
+    laranja: "#FF8C00",
+    amarelo: "#FFD700",
+};
+
+// Trata listas paginadas do Django
+const lista = (d) => d.results ?? d;
+
+// Formata valores em reais
+const moeda = (v) => `R$ ${Number(v || 0).toFixed(2).replace(".", ",")}`;
+
+// Organiza as fotos, colocando a principal primeiro
+function fotosDoProduto(p) {
+    const imgs = [...(p.imagens ?? [])].sort(
+        (a, b) => Number(b.imagem_principal) - Number(a.imagem_principal)
+    );
+
+    const urls = imgs
+        .map((i) => i.arquivo || i.url_imagem)
+        .filter(Boolean);
+
+    return urls.length ? urls : [SEM_FOTO];
+}
+
+// Adapta os dados recebidos da API
+function adaptarProduto(p) {
+    const cores = (p.cores ?? [])
+        .map((c) => (typeof c === "string" ? { nome: c } : c))
+        .map((c) => ({
+            nome: c.nome,
+            hex:
+                c.hex ||
+                CORES_CONHECIDAS[c.nome?.toLowerCase().trim()] ||
+                "#CCCCCC",
+        }));
+
+    const materiais = (p.materiais ?? []).map((m) =>
+        typeof m === "string" ? { nome: m, descricao: "" } : m
+    );
+
+    return {
+        id: p.id,
+        categoria: p.categoria,
+        ehCamisa: p.tipo === "camisa",
+        nome: p.nome,
+        subtitulo: p.subtitulo || "",
+        sobre: p.descricao || "Sem descrição.",
+        tecnica: p.tecnica || "Consulte as técnicas disponíveis",
+        areaImpressao:
+            p.area_impressao || "Consulte a área de impressão com a loja.",
+        tamanhos: (p.tamanhos ?? []).map(String),
+        cores,
+        materiais,
+        modelos: p.modelos ?? [],
+        qtdMinima: p.quantidade_minima || 1,
+        qtdAtacado: p.quantidade_atacado || 0,
+        precoVarejo: Number(p.preco_varejo) || 0,
+        precoAtacado: Number(p.preco_atacado) || 0,
+        acrescimo: Number(p.acrescimo_especial) || 0,
+        fotos: fotosDoProduto(p),
+    };
+}
+
+/* ================= Ícones ================= */
+
+function Icone({ d, tamanho = 24, tracado = false }) {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            width={tamanho}
+            height={tamanho}
+            aria-hidden="true"
+            fill={tracado ? "none" : "currentColor"}
+            stroke={tracado ? "currentColor" : "none"}
+            strokeWidth="1.5"
+        >
+            <path d={d} />
+        </svg>
+    );
+}
+
+const ICONES = {
+    carrinho:
+        "M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z",
+    mais: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+    menos: "M19 13H5v-2h14v2z",
+    regua:
+        "M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z",
+    caixa:
+        "M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.2 6.5 3.6L12 11.4 5.5 7.8 12 4.2zM5 9.5l6 3.3v6.5l-6-3.3V9.5zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z",
+    impressao:
+        "M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z",
+};
+
+/* ================= Componentes auxiliares ================= */
+
+function Contador({ rotulo, valor, aoMudar }) {
+    return (
+        <div className="pd-contador">
+            <button
+                type="button"
+                aria-label={`Diminuir ${rotulo}`}
+                onClick={() => aoMudar(-1)}
+            >
+                −
+            </button>
+
+            <span>{valor}</span>
+
+            <button
+                type="button"
+                aria-label={`Aumentar ${rotulo}`}
+                onClick={() => aoMudar(1)}
+            >
+                +
+            </button>
+        </div>
+    );
+}
+
+function CampoTamanho({ rotulo, valor, aoMudar }) {
+    return (
+        <div className="pd__tamanho">
+            <span className="pd__tamanho-rotulo">{rotulo}</span>
+            <Contador
+                rotulo={rotulo}
+                valor={valor}
+                aoMudar={aoMudar}
+            />
+        </div>
+    );
+}
+
+function Migalhas({ nome }) {
+    return (
+        <nav className="pd__migalhas" aria-label="Você está em">
+            <Link to="/">Início</Link> &gt; <span>{nome}</span>
+        </nav>
+    );
+}
+
+/* ================= Produtos relacionados ================= */
+
+function Relacionados({ produto }) {
+    const [relacionados, setRelacionados] = useState([]);
+    const [whatsapp, setWhatsapp] = useState(WHATSAPP_PADRAO);
+
+    useEffect(() => {
+        let ativo = true;
+
+        api.listarProdutos()
+            .then((d) => {
+                if (!ativo) return;
+
+                const outros = lista(d).filter(
+                    (p) => p.id !== produto.id && p.ativo !== false
+                );
+
+                outros.sort(
+                    (a, b) =>
+                        Number(b.categoria === produto.categoria) -
+                        Number(a.categoria === produto.categoria)
+                );
+
+                setRelacionados(outros.slice(0, 5));
+            })
+            .catch(() => { });
+
+        api.buscarConfiguracao()
+            .then((c) => {
+                if (ativo && c.whatsapp) {
+                    setWhatsapp(c.whatsapp);
+                }
+            })
+            .catch(() => { });
+
+        return () => {
+            ativo = false;
+        };
+    }, [produto.id, produto.categoria]);
+
+    if (relacionados.length === 0) return null;
+
+    return (
+        <section className="pd__relacionados" aria-labelledby="pd-rel">
+            <h2 id="pd-rel" className="pd__relacionados-titulo">
+                PRODUTOS RELACIONADOS
+            </h2>
+
+            <div className="pd__relacionados-grade">
+                {relacionados.map((p) => (
+                    <article className="pd-card" key={p.id}>
+                        <img
+                            src={fotosDoProduto(p)[0]}
+                            alt={p.nome}
+                            className="pd-card__foto"
+                        />
+
+                        <h3>{p.nome}</h3>
+                        <p>{p.subtitulo || p.descricao || "Varejo e Atacado."}</p>
+
+                        <div className="pd-card__botoes">
+                            <Link
+                                to={`/produto/${p.id}`}
+                                className="pd-card__botao pd-card__botao--azul"
+                            >
+                                Ver mais
+                            </Link>
+
+                            <a
+                                className="pd-card__botao pd-card__botao--laranja"
+                                href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                                    `Olá, gostaria de informações sobre ${p.nome}.`
+                                )}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Compre aqui
+                            </a>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+/* ================= Página de detalhes ================= */
+
 export default function ProdutoDetalhe() {
-    // Atenção: Mudamos de 'slug' para 'id' pois o backend busca pelo ID
     const { id } = useParams();
 
-    const [produto, setProduto] = useState(null);
-    const [carregando, setCarregando] = useState(true);
+    const [estado, setEstado] = useState({
+        idCarregado: null,
+        produto: null,
+    });
 
     useEffect(() => {
         window.scrollTo(0, 0);
 
-        async function buscarProduto() {
-            setCarregando(true);
-            try {
-                // Faz a chamada para a API passando o ID
-                const resposta = await fetch(`${import.meta.env.VITE_API_URL}/produtos/${id}`);
+        let ativo = true;
 
-                if (!resposta.ok) {
-                    setProduto(null);
-                    return;
+        api.buscarProduto(id)
+            .then((p) => {
+                if (ativo) {
+                    setEstado({
+                        idCarregado: id,
+                        produto: adaptarProduto(p),
+                    });
                 }
+            })
+            .catch(() => {
+                if (ativo) {
+                    setEstado({
+                        idCarregado: id,
+                        produto: null,
+                    });
+                }
+            });
 
-                const dadosDoBanco = await resposta.json();
-
-                // O NOSSO ADAPTADOR: Transforma o JSON do banco para não quebrar o seu visual
-                const produtoFormatado = {
-                    id: dadosDoBanco.id, // Utiliza o identificador real retornado pela API.
-                    tipo: dadosDoBanco.categoria_nome?.toLowerCase().includes('camisa') ? 'camisa' : 'brinde',
-                    nome: dadosDoBanco.nome,
-                    subtitulo: `${dadosDoBanco.categoria_nome} ${dadosDoBanco.tipo_tecido ? '- ' + dadosDoBanco.tipo_tecido : ''}`,
-                    sobre: dadosDoBanco.descricao || 'Sem descrição.',
-                    qtdMinimaTexto: `Mínimo de ${dadosDoBanco.quantidade_minima || 1} unidades`,
-                    tecnica: 'Consulte técnicas disponíveis',
-                    areaImpressao: 'Consulte área de impressão',
-                    // Transforma array de objetos em array de URLs (strings)
-                    imagens: dadosDoBanco.imagens && dadosDoBanco.imagens.length > 0
-                        ? dadosDoBanco.imagens.map(img => img.url_imagem)
-                        : ['https://via.placeholder.com/450x450?text=Sem+Imagem'],
-
-                    // Transforma string separada por vírgula em array de objetos que o seu código espera
-                    cores: dadosDoBanco.cores_disponiveis
-                        ? dadosDoBanco.cores_disponiveis.split(',').map(cor => ({ nome: cor.trim(), hex: '#cccccc' }))
-                        : [{ nome: 'Padrão', hex: '#ffffff' }],
-
-                    materiais: dadosDoBanco.tipo_tecido
-                        ? [{ nome: dadosDoBanco.tipo_tecido, desc: '' }]
-                        : [],
-
-                    modelos: dadosDoBanco.tamanhos_disponiveis
-                        ? dadosDoBanco.tamanhos_disponiveis.split(',').map(mod => mod.trim())
-                        : ['Regular', 'Babylook'],
-                    tamanhoUnico: 'Padrão',
-                    qtdInicial: dadosDoBanco.quantidade_minima || 1,
-                    acrescimoEspecial: 5.00,
-                    // ATENÇÃO: As meninas precisam adicionar esses preços no banco de dados
-                    precoVarejo: dadosDoBanco.preco_varejo || 0,
-                    precoAtacado: dadosDoBanco.preco_atacado || 0,
-                    qtdAtacado: dadosDoBanco.quantidade_minima || 10
-                };
-
-                setProduto(produtoFormatado);
-            } catch (erro) {
-                console.error("Erro ao buscar detalhes do produto:", erro);
-                setProduto(null);
-            } finally {
-                setCarregando(false);
-            }
-        }
-
-        buscarProduto();
+        return () => {
+            ativo = false;
+        };
     }, [id]);
+
+    const carregando = estado.idCarregado !== id;
+    const produto = estado.produto;
 
     if (carregando) {
         return (
-            <main className="detalhe-main" style={{ textAlign: 'center', padding: '80px 20px' }}>
+            <main className="pd pd--estado">
                 <h2>Carregando detalhes do produto...</h2>
             </main>
         );
@@ -88,12 +301,11 @@ export default function ProdutoDetalhe() {
 
     if (!produto) {
         return (
-            <main className="detalhe-main" style={{ textAlign: 'center', padding: '80px 20px' }}>
+            <main className="pd pd--estado">
                 <h2>Produto não encontrado</h2>
                 <Link
                     to="/produtos"
-                    className="btn-adicionar-carrinho"
-                    style={{ display: 'inline-block', maxWidth: '250px', marginTop: '20px', textDecoration: 'none' }}
+                    className="pd__comprar pd__comprar--estado"
                 >
                     Voltar para Produtos
                 </Link>
@@ -101,292 +313,463 @@ export default function ProdutoDetalhe() {
         );
     }
 
-    // Passamos a key como id para resetar estados se mudar de produto
-    return <ProdutoDetalheConteudo key={produto.id} produto={produto} />;
+    return (
+        <ProdutoDetalheConteudo
+            key={produto.id}
+            produto={produto}
+        />
+    );
 }
 
+/* ================= Conteúdo do produto ================= */
 
-// O SEU CÓDIGO VISUAL CONTINUA TOTALMENTE INTACTO DAQUI PARA BAIXO
 function ProdutoDetalheConteudo({ produto }) {
-    const [imgPrincipal, setImgPrincipal] = useState(produto.imagens[0]);
-    const [corSelecionada, setCorSelecionada] = useState(0);
-    const [modeloSelecionado, setModeloSelecionado] = useState(0);
-    const [materialSelecionado, setMaterialSelecionado] = useState(0);
     const { adicionarAoCarrinho } = useCart();
+    const { ehCamisa } = produto;
 
-    const [qtdBrinde, setQtdBrinde] = useState(produto.qtdInicial || 1);
+    const [fotoIdx, setFotoIdx] = useState(0);
+    const [corIdx, setCorIdx] = useState(0);
+    const [modeloIdx, setModeloIdx] = useState(0);
+    const [materialIdx, setMaterialIdx] = useState(0);
+    const [adicionado, setAdicionado] = useState(false);
 
-    const [qtdCamisas, setQtdCamisas] = useState({
-        PP: 0, P: 0, M: 0, G: 0, GG: 0,
-        G1: 0, G2: 0, G3: 0, G4: 0
-    });
+    // Tamanhos cadastrados para este produto
+    const tams = produto.tamanhos.map((t) => String(t).toUpperCase());
 
-    const alterarQtdCamisa = (tamanho, delta) => {
-        setQtdCamisas((prev) => ({
+    const especiais = tams.filter((t) =>
+        TAMANHOS_ESPECIAIS.includes(t)
+    );
+
+    const normais = tams.filter(
+        (t) => !TAMANHOS_ESPECIAIS.includes(t)
+    );
+
+    const tamanhosBrinde = produto.tamanhos.length
+        ? produto.tamanhos
+        : ["Único"];
+
+    const todosTamanhos = ehCamisa
+        ? [...normais, ...especiais]
+        : tamanhosBrinde;
+
+    // Quantidades por tamanho
+    const [qtds, setQtds] = useState(() =>
+        Object.fromEntries(
+            todosTamanhos.map((t, i) => [
+                t,
+                !ehCamisa && i === 0 ? produto.qtdMinima : 0,
+            ])
+        )
+    );
+
+    function alterarQtd(tamanho, delta) {
+        setQtds((prev) => ({
             ...prev,
-            [tamanho]: Math.max(0, prev[tamanho] + delta)
+            [tamanho]: Math.max(0, (prev[tamanho] || 0) + delta),
         }));
-    };
+    }
 
-    const totalUnidadesCamisa = Object.values(qtdCamisas).reduce((acc, val) => acc + val, 0);
-    const totalUnidades = produto.tipo === 'camisa' ? totalUnidadesCamisa : qtdBrinde;
-    const precoAtual = totalUnidades >= produto.qtdAtacado ? produto.precoAtacado : produto.precoVarejo;
+    // Cálculo de preço
+    const totalUnidades = Object.values(qtds).reduce(
+        (soma, q) => soma + q,
+        0
+    );
 
-    const lidarComAdicionarCarrinho = () => {
-        if (produto.tipo === 'camisa' && totalUnidadesCamisa === 0) {
-            alert('Por favor, selecione a quantidade de pelo menos um tamanho.');
+    const temAtacado =
+        produto.precoAtacado > 0 && produto.qtdAtacado > 0;
+
+    const atacadoAplicado =
+        temAtacado && totalUnidades >= produto.qtdAtacado;
+
+    const precoUnit = atacadoAplicado
+        ? produto.precoAtacado
+        : produto.precoVarejo;
+
+    const qtdTexto =
+        `${produto.qtdMinima} un (Varejo)` +
+        (produto.qtdAtacado > 0
+            ? ` / ${produto.qtdAtacado} un (Atacado)`
+            : "");
+
+    // Adiciona os itens ao carrinho
+    function adicionar() {
+        const escolhidos = Object.entries(qtds).filter(
+            ([, quantidade]) => quantidade > 0
+        );
+
+        if (escolhidos.length === 0) {
+            alert("Escolha a quantidade de pelo menos um tamanho.");
             return;
         }
 
-        const corNome = produto.cores[corSelecionada]?.nome || 'Padrão';
-        const matNome = produto.materiais[materialSelecionado]?.nome || '';
-
-        if (produto.tipo === 'camisa') {
-            const tamanhosEscolhidos = Object.entries(qtdCamisas).filter((item) => item[1] > 0);
-
-            tamanhosEscolhidos.forEach(([tamanho, quantidade]) => {
-                adicionarAoCarrinho({
-                    produtoId: produto.id, // ID real do produto cadastrado no banco.
-                    nome: produto.nome,
-                    imagem: imgPrincipal,
-                    preco: precoAtual,
-                    tamanho: tamanho,
-                    cor: corNome,
-                    modelo: produto.modelos[modeloSelecionado] || 'Padrão',
-                    material: matNome,
-                    quantidade: quantidade,
-                });
-            });
-
-        } else {
-            adicionarAoCarrinho({
-                produtoId: produto.id, // ID real do produto cadastrado no banco.
-                nome: produto.nome,
-                imagem: imgPrincipal,
-                preco: precoAtual,
-                tamanho: produto.tamanhoUnico,
-                cor: corNome,
-                modelo: null,
-                material: matNome,
-                quantidade: qtdBrinde,
-            });
+        if (totalUnidades < produto.qtdMinima) {
+            alert(
+                `A quantidade mínima deste produto é de ${produto.qtdMinima} unidades.`
+            );
+            return;
         }
-    };
+
+        const corNome = produto.cores[corIdx]?.nome || "Padrão";
+        const materialNome =
+            produto.materiais[materialIdx]?.nome || "";
+
+        escolhidos.forEach(([tamanho, quantidade]) => {
+            adicionarAoCarrinho({
+                produtoId: produto.id,
+                nome: produto.nome,
+                imagem: produto.fotos[fotoIdx],
+                preco:
+                    precoUnit +
+                    (especiais.includes(tamanho)
+                        ? produto.acrescimo
+                        : 0),
+                tamanho,
+                cor: corNome,
+                modelo: ehCamisa
+                    ? produto.modelos[modeloIdx] || null
+                    : null,
+                material: materialNome,
+                quantidade,
+            });
+        });
+
+        setAdicionado(true);
+        setTimeout(() => setAdicionado(false), 2000);
+    }
 
     return (
-        <main className="detalhe-main">
-            <h1 className="detalhe-title">{produto.nome}</h1>
+        <main className={`pd ${ehCamisa ? "pd--camisa" : "pd--brinde"}`}>
+            <div className="pd__largura">
+                {ehCamisa ? (
+                    <h1 className="pd__titulo pd__titulo--topo">
+                        {produto.nome}
+                    </h1>
+                ) : (
+                    <Migalhas nome={produto.nome} />
+                )}
 
-            <div className="detalhe-container">
-                {/* ================= COLUNA ESQUERDA ================= */}
-                <div className="detalhe-left">
-                    <div className="detalhe-images">
-                        <div className="detalhe-main-image">
+                <div className="pd__grade">
+                    {/* COLUNA ESQUERDA */}
+                    <div className="pd__esq">
+                        <div className="pd__galeria">
                             <img
-                                src={imgPrincipal}
+                                className="pd__foto-principal"
+                                src={produto.fotos[fotoIdx]}
                                 alt={produto.nome}
-                                className="img-fluid"
                                 onError={(e) => {
-                                    e.target.src = 'https://via.placeholder.com/450x450?text=' + encodeURIComponent(produto.nome);
+                                    e.currentTarget.src = SEM_FOTO;
                                 }}
                             />
-                        </div>
-                        <div className="detalhe-thumbnails">
-                            {produto.imagens.map((img, index) => (
-                                <img
-                                    key={index}
-                                    src={img}
-                                    alt={`Miniatura ${index + 1}`}
-                                    className={imgPrincipal === img ? 'thumb-ativa' : ''}
-                                    onClick={() => setImgPrincipal(img)}
-                                    onError={(e) => {
-                                        e.target.src = `https://via.placeholder.com/130x130?text=Foto+${index + 1}`;
-                                    }}
-                                />
-                            ))}
-                        </div>
-                    </div>
 
-                    <div className="detalhe-sobre">
-                        <h2>Sobre a peça</h2>
-                        <p>{produto.sobre}</p>
-                        <p className="sobre-info"><strong>Quantidade Mínima:</strong> {produto.qtdMinimaTexto}</p>
-                        <p className="sobre-info"><strong>Técnica de confecção:</strong> {produto.tecnica}</p>
-
-                        <details className="detalhe-accordion">
-                            <summary>
-                                Área de impressão
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="#010B40">
-                                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-                                </svg>
-                            </summary>
-                            <div className="accordion-content">
-                                <p>{produto.areaImpressao}</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-
-                {/* ================= COLUNA DIREITA ================= */}
-                <div className="detalhe-right">
-                    <p className="detalhe-subtitle">{produto.subtitulo}</p>
-
-                    {/* EXCLUSIVO MODELO 2 (CAMISAS): Seletor de Modelo (Regular / Babylook) */}
-                    {produto.tipo === 'camisa' && produto.modelos.length > 0 && (
-                        <div className="detalhe-opcao">
-                            <h3>Modelo</h3>
-                            <div className="modelo-selector">
-                                {produto.modelos.map((mod, idx) => (
-                                    <div
-                                        key={mod}
-                                        className={`modelo-box ${modeloSelecionado === idx ? 'ativo' : ''}`}
-                                        onClick={() => setModeloSelecionado(idx)}
+                            <div className="pd__miniaturas">
+                                {produto.fotos.map((foto, i) => (
+                                    <button
+                                        type="button"
+                                        key={i}
+                                        className={`pd__miniatura ${fotoIdx === i
+                                                ? "pd__miniatura--ativa"
+                                                : ""
+                                            }`}
+                                        onClick={() => setFotoIdx(i)}
+                                        aria-label={`Ver foto ${i + 1}`}
                                     >
-                                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                            <path d="M7 3l-4 4v3h2v11h14V10h2V7L17 3H7z" />
-                                        </svg>
-                                        <span>
-                                            {mod.split(' ')[0]}<br />{mod.split(' ')[1] || ''}
-                                        </span>
-                                    </div>
+                                        <img
+                                            src={foto}
+                                            alt=""
+                                            onError={(e) => {
+                                                e.currentTarget.src = SEM_FOTO;
+                                            }}
+                                        />
+                                    </button>
                                 ))}
                             </div>
                         </div>
-                    )}
 
-                    {/* SELETOR DE COR */}
-                    <div className="detalhe-opcao">
-                        <h3>Cor: <span className="cor-nome-label">{produto.cores[corSelecionada]?.nome}</span></h3>
-                        <div className={produto.tipo === 'camisa' ? 'cor-grid' : 'cor-selector'}>
-                            {produto.cores.map((cor, idx) => (
-                                <span
-                                    key={cor.nome}
-                                    title={cor.nome}
-                                    className={`cor-circle ${cor.borda ? 'branco' : ''} ${corSelecionada === idx ? 'ativo' : ''}`}
-                                    style={{ backgroundColor: cor.hex }}
-                                    onClick={() => setCorSelecionada(idx)}
-                                />
-                            ))}
-                        </div>
+                        <section className="pd__sobre">
+                            <h2>Sobre a peça</h2>
+                            <p className="pd__sobre-texto">
+                                {produto.sobre}
+                            </p>
+
+                            {ehCamisa ? (
+                                <>
+                                    <p className="pd__linha">
+                                        <strong>Quantidade Mínima:</strong>{" "}
+                                        {qtdTexto}
+                                    </p>
+
+                                    <p className="pd__linha">
+                                        <strong>Técnica de confecção:</strong>{" "}
+                                        {produto.tecnica}
+                                    </p>
+                                </>
+                            ) : (
+                                <div className="pd__infos">
+                                    <div className="pd__info">
+                                        <span className="pd__info-icone">
+                                            <Icone d={ICONES.caixa} tamanho={30} />
+                                        </span>
+                                        <div>
+                                            <strong>Quantidade Mínima:</strong>
+                                            <span>{qtdTexto}</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="pd__info">
+                                        <span className="pd__info-icone">
+                                            <Icone d={ICONES.impressao} tamanho={30} />
+                                        </span>
+                                        <div>
+                                            <strong>Técnica de confecção:</strong>
+                                            <span>{produto.tecnica}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            <details className="pd__acordeao">
+                                <summary>
+                                    Área de impressão
+                                    <span className="pd__mais">
+                                        <Icone d={ICONES.mais} tamanho={32} />
+                                    </span>
+                                    <span className="pd__menos">
+                                        <Icone d={ICONES.menos} tamanho={32} />
+                                    </span>
+                                </summary>
+
+                                <p>{produto.areaImpressao}</p>
+                            </details>
+                        </section>
                     </div>
 
-                    {/* TAMANHO E QUANTIDADE */}
-                    <div className="detalhe-opcao">
-                        <div className="detalhe-opcao-header">
-                            <h3>Tamanho e Quantidade</h3>
-                            <div className="tabela-medidas">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="#010B40">
-                                    <path d="M21 4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H3V6h18v12zm-3-10h2v4h-2zm-4 0h2v4h-2zm-4 0h2v4h-2zm-4 0h2v4H6z" />
-                                </svg>
-                                <span>Tabela de Medidas</span>
-                            </div>
-                        </div>
-
-                        {produto.tipo === 'brinde' ? (
-                            /* ---- MODO BRINDE (1 Tamanho) ---- */
-                            <div className="tamanho-quant-container brinde-quant">
-                                <span className="tamanho-label">{produto.tamanhoUnico}</span>
-                                <div className="quantidade-selector">
-                                    <button
-                                        type="button"
-                                        className="qtd-btn"
-                                        onClick={() => setQtdBrinde(Math.max(1, qtdBrinde - 1))}
-                                    >
-                                        -
-                                    </button>
-                                    <span className="qtd-num">{qtdBrinde}</span>
-                                    <button
-                                        type="button"
-                                        className="qtd-btn"
-                                        onClick={() => setQtdBrinde(qtdBrinde + 1)}
-                                    >
-                                        +
-                                    </button>
-                                </div>
-                            </div>
+                    {/* COLUNA DIREITA */}
+                    <div className="pd__dir">
+                        {ehCamisa ? (
+                            <Migalhas nome={produto.nome} />
                         ) : (
-                            /* ---- MODO CAMISA (Grade PP a G4) ---- */
-                            <>
-                                <div className="tamanhos-grid">
-                                    {TAMANHOS_NORMAIS.map((tam) => (
-                                        <div className="tamanho-quant-container" key={tam}>
-                                            <span className="tamanho-label">{tam}</span>
-                                            <div className="quantidade-selector">
-                                                <button type="button" className="qtd-btn" onClick={() => alterarQtdCamisa(tam, -1)}>-</button>
-                                                <span className="qtd-num">{qtdCamisas[tam]}</span>
-                                                <button type="button" className="qtd-btn" onClick={() => alterarQtdCamisa(tam, 1)}>+</button>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <h4 className="tamanhos-especiais-label">
-                                    Tamanhos Especiais (+ R$ {produto.acrescimoEspecial.toFixed(2).replace('.', ',')})
-                                </h4>
-                                <div className="tamanhos-grid">
-                                    {TAMANHOS_ESPECIAIS.map((tam) => (
-                                        <div className="tamanho-quant-container" key={tam}>
-                                            <span className="tamanho-label">{tam}</span>
-                                            <div className="quantidade-selector">
-                                                <button type="button" className="qtd-btn" onClick={() => alterarQtdCamisa(tam, -1)}>-</button>
-                                                <span className="qtd-num">{qtdCamisas[tam]}</span>
-                                                <button type="button" className="qtd-btn" onClick={() => alterarQtdCamisa(tam, 1)}>+</button>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </>
+                            <h1 className="pd__titulo">{produto.nome}</h1>
                         )}
-                    </div>
 
-                    {/* SELETOR DE MATERIAL */}
-                    {produto.materiais && produto.materiais.length > 0 && (
-                        <div className="detalhe-opcao">
-                            <h3>Material</h3>
-                            <div className="materiais-lista">
-                                {produto.materiais.map((mat, idx) => {
-                                    const estaAtivo = materialSelecionado === idx;
-                                    return (
-                                        <div
-                                            key={mat.nome}
-                                            className={`material-box ${estaAtivo ? 'material-ativo' : ''}`}
-                                            onClick={() => setMaterialSelecionado(idx)}
+                        {produto.subtitulo && (
+                            <p className="pd__subtitulo">
+                                {produto.subtitulo}
+                            </p>
+                        )}
+
+                        {/* Modelo: somente para camisas */}
+                        {ehCamisa && produto.modelos.length > 0 && (
+                            <div className="pd__bloco">
+                                <h3>Modelo</h3>
+
+                                <div className="pd__modelos">
+                                    {produto.modelos.map((modelo, i) => (
+                                        <button
+                                            type="button"
+                                            key={modelo}
+                                            className={`pd__modelo ${modeloIdx === i
+                                                    ? "pd__modelo--ativo"
+                                                    : ""
+                                                }`}
+                                            aria-pressed={modeloIdx === i}
+                                            onClick={() => setModeloIdx(i)}
                                         >
-                                            <div className="material-info-text">
-                                                <span className="material-name">{mat.nome}</span>
-                                                {mat.desc && <span className="material-desc">{mat.desc}</span>}
-                                            </div>
-                                            {estaAtivo && <span className="material-tag">Selecionado</span>}
-                                        </div>
-                                    );
-                                })}
+                                            {modelo}
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
-                    )}
+                        )}
 
-                    <hr className="detalhe-divider" />
+                        {/* Cores */}
+                        {produto.cores.length > 0 && (
+                            <div className="pd__bloco">
+                                <h3>Cor</h3>
 
-                    {/* SEÇÃO DE PREÇO */}
-                    <div className="detalhe-preco-secao">
-                        <div className="preco-principal">
-                            R$ {precoAtual.toFixed(2).replace('.', ',')}
+                                <div className="pd__cores">
+                                    {produto.cores.map((cor, i) => (
+                                        <button
+                                            type="button"
+                                            key={`${cor.nome}-${i}`}
+                                            className={`pd__cor ${corIdx === i
+                                                    ? "pd__cor--ativa"
+                                                    : ""
+                                                }`}
+                                            style={{
+                                                "--cor": cor.hex,
+                                            }}
+                                            aria-label={cor.nome}
+                                            aria-pressed={corIdx === i}
+                                            onClick={() => setCorIdx(i)}
+                                        >
+                                            <span />
+                                            <small>{cor.nome}</small>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Tamanho e quantidade */}
+                        <div className="pd__bloco">
+                            <h3>Tamanho e Quantidade</h3>
+
+                            <p className="pd__medidas">
+                                <Icone d={ICONES.regua} tamanho={28} />
+                                Tabela de Medidas
+                            </p>
+
+                            {ehCamisa ? (
+                                todosTamanhos.length > 0 ? (
+                                    <>
+                                        {normais.length > 0 && (
+                                            <div className="pd__tamanhos">
+                                                {normais.map((t) => (
+                                                    <CampoTamanho
+                                                        key={t}
+                                                        rotulo={t}
+                                                        valor={qtds[t] ?? 0}
+                                                        aoMudar={(d) =>
+                                                            alterarQtd(t, d)
+                                                        }
+                                                    />
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        {especiais.length > 0 && (
+                                            <>
+                                                <h4 className="pd__especiais">
+                                                    Tamanhos Especiais
+                                                    {produto.acrescimo > 0 &&
+                                                        ` (+ ${moeda(produto.acrescimo)})`}
+                                                </h4>
+
+                                                <div className="pd__tamanhos">
+                                                    {especiais.map((t) => (
+                                                        <CampoTamanho
+                                                            key={t}
+                                                            rotulo={t}
+                                                            valor={qtds[t] ?? 0}
+                                                            aoMudar={(d) =>
+                                                                alterarQtd(t, d)
+                                                            }
+                                                        />
+                                                    ))}
+                                                </div>
+                                            </>
+                                        )}
+                                    </>
+                                ) : (
+                                    <p>
+                                        Consulte os tamanhos disponíveis com a loja.
+                                    </p>
+                                )
+                            ) : (
+                                <div className="pd__tamanhos">
+                                    {tamanhosBrinde.map((t) => (
+                                        <CampoTamanho
+                                            key={t}
+                                            rotulo={t}
+                                            valor={qtds[t] ?? 0}
+                                            aoMudar={(d) => alterarQtd(t, d)}
+                                        />
+                                    ))}
+                                </div>
+                            )}
                         </div>
-                        <div className="preco-unidade">
-                            Valor por unidade {totalUnidades >= produto.qtdAtacado && '(Preço de Atacado aplicado!)'}
-                        </div>
-                        <div className="preco-atacado">
-                            R$ {produto.precoAtacado.toFixed(2).replace('.', ',')}/cada a partir de {produto.qtdAtacado} unidades
+
+                        {/* Material */}
+                        {produto.materiais.length > 0 && (
+                            <div className="pd__bloco">
+                                <h3>Material</h3>
+
+                                <div className="pd__materiais">
+                                    {produto.materiais.map((m, i) => {
+                                        const ativo = materialIdx === i;
+
+                                        return (
+                                            <button
+                                                type="button"
+                                                key={`${m.nome}-${i}`}
+                                                aria-pressed={ativo}
+                                                className={`pd__material ${ativo
+                                                        ? "pd__material--ativo"
+                                                        : ""
+                                                    }`}
+                                                onClick={() =>
+                                                    setMaterialIdx(i)
+                                                }
+                                            >
+                                                <span className="pd__material-nome">
+                                                    {m.nome}
+                                                </span>
+
+                                                {m.descricao && (
+                                                    <span className="pd__material-desc">
+                                                        {m.descricao}
+                                                    </span>
+                                                )}
+
+                                                {ativo && (
+                                                    <span className="pd__selo">
+                                                        Selecionado
+                                                    </span>
+                                                )}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Preço e botão */}
+                        <div className="pd__compra">
+                            {produto.precoVarejo > 0 ? (
+                                <>
+                                    <div className="pd__preco">
+                                        {moeda(precoUnit)}
+                                    </div>
+
+                                    <div className="pd__preco-legenda">
+                                        Valor por unidade
+                                        {atacadoAplicado &&
+                                            " (preço de atacado aplicado)"}
+                                    </div>
+
+                                    {temAtacado && (
+                                        <div className="pd__preco-atacado">
+                                            {moeda(produto.precoAtacado)}
+                                            /cada a partir de{" "}
+                                            {produto.qtdAtacado} unidades
+                                        </div>
+                                    )}
+                                </>
+                            ) : (
+                                <div className="pd__preco">
+                                    Consulte o valor
+                                </div>
+                            )}
+
+                            <button
+                                type="button"
+                                className="pd__comprar"
+                                onClick={adicionar}
+                            >
+                                {!ehCamisa && (
+                                    <Icone d={ICONES.carrinho} tamanho={34} />
+                                )}
+
+                                {adicionado
+                                    ? "Adicionado!"
+                                    : "Adicionar ao carrinho"}
+                            </button>
                         </div>
                     </div>
-
-                    <button
-                        type="button"
-                        className="btn-adicionar-carrinho"
-                        onClick={lidarComAdicionarCarrinho}
-                    >
-                        Adicionar ao carrinho
-                    </button>
                 </div>
+
+                {/* Relacionados fica fora da grade de duas colunas */}
+                <Relacionados produto={produto} />
             </div>
         </main>
     );
