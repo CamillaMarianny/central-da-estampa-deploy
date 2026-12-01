@@ -1,92 +1,190 @@
 .catalogo-main {
-    padding: 4% 7%;
+    padding: 2.5rem 7% 2rem;
+    height: calc(100vh - 6.5rem); /* ocupa exatamente o espaço abaixo do Header fixo */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .catalogo-title {
-    font: 700 2rem 'Montserrat', sans-serif;
-    color: #0080FF;
+    font: 700 2rem var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-secondary, #0080FF);
     margin-bottom: 0.5rem;
     text-transform: uppercase;
+    flex-shrink: 0;
 }
 
 .catalogo-subtitle {
-    font: 400 1.1rem 'Open Sans', sans-serif;
-    color: #000000;
-    margin-bottom: 2.5rem;
+    font: 400 1.1rem var(--ff-secondary, 'Open Sans', sans-serif);
+    color: var(--color-black, #000000);
+    margin-bottom: 1.75rem;
     max-width: 60%;
     line-height: 1.5;
+    flex-shrink: 0;
 }
 
 .catalogo-container {
     display: flex;
-    gap: 2rem;
+    gap: 2.25rem;
     align-items: flex-start;
+    flex: 1;
+    min-height: 0; /* permite que a lista interna role sem estourar a tela */
 }
 
+/* ==================== FILTRO LATERAL ==================== */
+
 .filtro-card {
-    background-color: #E6EFF8;
-    border-radius: 8px;
-    padding: 1.5rem;
-    width: 280px;
+    background-color: var(--color-bg-light-1, #F4FAFF);
+    border: 1px solid var(--color-border-light, #d7eaf6);
+    border-radius: var(--radius-xl, 12px);
+    padding: 1.25rem;
+    width: 270px;
     flex-shrink: 0;
+    max-height: 100%;
+    overflow-y: auto; /* caso no futuro existam muitas categorias */
+    box-shadow: 0 4px 14px rgba(1, 11, 64, 0.05);
 }
 
 .filtro-header {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    justify-content: space-between;
+    padding: 0 0 0.9rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border-light, #d7eaf6);
+    color: var(--color-primary, #010B40);
+    cursor: default;
+}
+
+.filtro-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
 }
 
 .filtro-header h2 {
-    font: 700 1.2rem 'Montserrat', sans-serif;
-    color: #010B40;
+    font: 700 1.1rem var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-primary, #010B40);
+}
+
+/* Esconde a seta no Desktop */
+.seta-dropdown {
+    display: none;
 }
 
 .filtro-lista {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.35rem;
 }
 
 .filtro-lista li {
-    font: 600 1rem 'Open Sans', sans-serif;
-    color: #010B40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-md, 8px);
+    font: 600 0.95rem var(--ff-secondary, 'Open Sans', sans-serif);
+    color: var(--color-primary, #010B40);
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .filtro-lista li:hover {
-    color: #0080FF;
+    background-color: var(--color-bg-light-2, #E6EFF8);
+    color: var(--color-secondary, #0080FF);
 }
 
 .filtro-lista li.ativo {
-    font-weight: 800;
+    background-color: var(--color-primary, #010B40);
+    color: var(--color-white, #ffffff);
+    font-weight: 700;
 }
 
+.filtro-item-texto {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.filtro-contador {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--color-bg-light-2, #E6EFF8);
+    color: var(--color-primary, #010B40);
+    flex-shrink: 0;
+}
+
+.filtro-lista li.ativo .filtro-contador {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--color-white, #ffffff);
+}
+
+/* Radio visual usado só no mobile */
+.radio-falso {
+    display: none;
+}
+
+/* ==================== GRADE DE PRODUTOS ==================== */
 .produtos-lista {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
     width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding-right: 0.75rem; /* afasta os cards da barra de rolagem */
+    padding-bottom: 1rem;
+}
+
+/* Barra de rolagem discreta para a lista de produtos */
+.produtos-lista::-webkit-scrollbar {
+    width: 6px;
+}
+
+.produtos-lista::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-light, #d7eaf6);
+    border-radius: 999px;
+}
+
+.produtos-lista::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-secondary, #0080FF);
+}
+
+.catalogo-vazio {
+    grid-column: 1 / -1;
+    color: var(--color-gray-normal, #666666);
+    font-size: 1rem;
+    padding: 2rem 0;
 }
 
 .produto-card {
     display: flex;
     flex-direction: column;
-    background-color: #ffffff;
+    background-color: var(--color-white, #ffffff);
 }
 
 .produto-img-container {
     width: 100%;
     aspect-ratio: 4/5;
-    background-color: #f8f8f8;
+    background-color: var(--color-placeholder-bg, #f8f8f8);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     margin-bottom: 1rem;
+}
+
+.produto-img-container a {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 .produto-img {
@@ -95,24 +193,32 @@
     object-fit: cover;
 }
 
+.produto-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
 .produto-info h3 {
-    font: 700 1rem 'Montserrat', sans-serif;
-    color: #000;
+    font: 700 1rem var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-black, #000);
     margin-bottom: 0.5rem;
 }
 
 .produto-info p {
-    font: 400 0.85rem 'Open Sans', sans-serif;
-    color: #000;
+    font: 400 0.85rem var(--ff-secondary, 'Open Sans', sans-serif);
+    color: var(--color-black, #000);
     margin-bottom: 1.2rem;
     line-height: 1.4;
     min-height: 2.5rem;
+    flex: 1;
 }
 
 .produto-botoes {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    margin-top: auto;
 }
 
 .btn-ver-mais,
@@ -121,228 +227,182 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 1.8rem;
-    border-radius: 8px;
+    height: 1.9rem;
+    border-radius: var(--radius-md, 8px);
     text-decoration: none;
-    font: 800 0.8rem 'Montserrat', sans-serif;
-    color: #ffffff;
-    transition: 0.3s;
+    font: 800 0.8rem var(--ff-primary, 'Montserrat', sans-serif);
+    color: var(--color-white, #ffffff);
+    transition: background-color 0.2s ease;
 }
 
 .btn-ver-mais {
-    background-color: #010B40;
+    background-color: var(--color-primary, #010B40);
 }
 
 .btn-ver-mais:hover {
-    background-color: #021a66;
+    background-color: var(--color-primary-hover, #021a66);
 }
 
 .btn-compre-aqui {
-    background-color: #D1450F;
+    background-color: var(--color-accent, #CD4800);
 }
 
 .btn-compre-aqui:hover {
-    background-color: #a8360b;
+    background-color: var(--color-accent-hover, #F35820);
 }
 
-/* Responsividade Básica para o Catálogo */
+/* ==================== RESPONSIVIDADE ==================== */
+
 @media (max-width: 1200px) {
     .produtos-lista {
         grid-template-columns: repeat(3, 1fr);
     }
 }
 
-@media (max-width: 900px) {
-    .catalogo-container {
-        flex-direction: column;
+@media screen and (max-width: 900px) {
+    .catalogo-main {
+        padding: 2rem 5% 4%;
+        height: auto;
+        overflow: visible;
     }
 
-    .filtro-card {
-        width: 100%;
-    }
-
-    .produtos-lista {
-        grid-template-columns: repeat(2, 1fr);
+    .catalogo-title {
+        margin-top: 1.5rem;
+        text-align: left;
     }
 
     .catalogo-subtitle {
+        text-align: left;
+        margin-bottom: 2rem;
         max-width: 100%;
     }
 
-    .filtro-lista li {
+    .catalogo-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* Dropdown no celular */
+    .filtro-card {
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        background-color: #ffffff;
+        border: 1px solid #dcdcdc;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .filtro-header {
+        padding: 0.9rem 1rem;
+        margin: 0;
+        border-bottom: none;
+        cursor: pointer;
+    }
+
+    .filtro-header h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .seta-dropdown {
+        display: block;
+        transition: transform 0.25s ease;
+        color: #555;
+    }
+
+    .seta-dropdown.aberto {
+        transform: rotate(180deg);
+    }
+
+    .filtro-lista {
+        display: none;
+        gap: 0;
+        border-top: 1px solid #eee;
+    }
+
+    .filtro-lista.mostrar-mobile {
         display: flex;
-        align-items: center;
-        gap: 0.5rem;
+    }
+
+    .filtro-lista li {
+        padding: 0.9rem 1rem;
+        border-radius: 0;
+        border-bottom: 1px solid #f2f2f2;
+        background-color: #fff;
+        color: #444;
+        font-size: 0.95rem;
+        font-weight: 400;
+    }
+
+    .filtro-lista li:last-child {
+        border-bottom: none;
+    }
+
+    .filtro-lista li.ativo {
+        background-color: var(--color-bg-light-1, #F4FAFF);
+        color: var(--color-primary, #010B40);
+        font-weight: 700;
+    }
+
+    .filtro-lista li.ativo .filtro-contador {
+        background-color: var(--color-bg-light-2, #E6EFF8);
+        color: var(--color-primary, #010B40);
     }
 
     .radio-falso {
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        border: 1px solid #777;
         display: flex;
         align-items: center;
         justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid #888;
+        flex-shrink: 0;
     }
 
     .filtro-lista li.ativo .radio-falso {
-        border-color: #010B40;
+        border-color: var(--color-primary, #010B40);
     }
 
     .radio-marcado {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: #010B40;
+        background-color: var(--color-primary, #010B40);
     }
 
-    /* Esconde a seta no Desktop */
-    .seta-dropdown {
-        display: none;
+    .filtro-card {
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        background-color: #ffffff;
+        border: 1px solid #dcdcdc;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .produto-info h3 {
+        font-size: 0.95rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .produto-info p {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-ver-mais,
+    .btn-compre-aqui {
+        height: 2rem;
     }
 }
 
-    /* ==========================================================================
-   RESPONSIVIDADE DO CATÁLOGO DE PRODUTOS (CELULAR)
-   ========================================================================== */
-
-    @media screen and (max-width: 900px) {
-        .catalogo-main {
-            padding: 2rem 5% 4%;
-        }
-
-        .catalogo-title {
-            margin-top: 1.5rem;
-            text-align: left;
-        }
-
-        .catalogo-subtitle {
-            text-align: left;
-            margin-bottom: 2rem;
-            max-width: 100%;
-        }
-
-        .catalogo-container {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        /* Transformando o card de filtros num botão Dropdown */
-        .filtro-card {
-            width: 100%;
-            background-color: #ffffff;
-            border: 1px solid #dcdcdc;
-            /* Borda cinza clara igual a referência */
-            border-radius: 4px;
-            padding: 0;
-            margin: 0;
-            position: relative;
-            /* Para a lista flutuar sobre os produtos se desejar */
-        }
-
-        .filtro-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.8rem 1rem;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        .filtro-header-left {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .filtro-header h2 {
-            font-size: 1rem;
-            font-weight: 400;
-            /* Texto mais suave como na referência */
-            color: #333;
-        }
-
-        /* Exibe a seta e faz ela girar quando aberto */
-        .seta-dropdown {
-            display: block;
-            transition: transform 0.3s;
-            fill: #555;
-        }
-
-        .seta-dropdown.aberto {
-            transform: rotate(180deg);
-        }
-
-        /* Lista de categorias (inicia oculta no mobile) */
-        .filtro-lista {
-            display: none;
-            flex-direction: column;
-            gap: 0;
-            padding: 0;
-            border-top: 1px solid #eee;
-        }
-
-        /* Classe ativada pelo React quando o botão é clicado */
-        .filtro-lista.mostrar-mobile {
-            display: flex;
-        }
-
-        .filtro-lista li {
-            padding: 1rem;
-            border-bottom: 1px solid #f5f5f5;
-            background-color: #fff;
-            color: #555;
-            font-size: 0.95rem;
-            font-weight: 400;
-        }
-
-        .filtro-lista li:last-child {
-            border-bottom: none;
-        }
-
-        .filtro-lista li.ativo {
-            color: #000;
-        }
-
-        /* Produtos: Grid mantém 2 colunas */
-        .produtos-lista {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            width: 100%;
-        }
-
-        .produto-card {
-            padding: 0;
-            height: 100%;
-        }
-
-        .produto-info h3 {
-            font-size: 0.95rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .produto-info p {
-            font-size: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .produto-botoes {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .btn-ver-mais,
-        .btn-compre-aqui {
-            height: 2rem;
-            font-size: 0.8rem;
-        }
+@media screen and (max-width: 450px) {
+    .produtos-lista {
+        grid-template-columns: 1fr;
     }
-
-    @media screen and (max-width: 450px) {
-        .produtos-lista {
-            grid-template-columns: 1fr;
-        }
-    }
+}

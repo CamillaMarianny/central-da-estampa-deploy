@@ -7,7 +7,6 @@
 #banner-inicio {
     width: 100%;
     height: auto;
-    display: block;
     object-fit: cover;
 }
 
@@ -16,8 +15,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
-    padding: 64px 72px;
+    gap: 2rem;
+    padding: 4rem 7%;
     background: var(--color-black);
 }
 
@@ -27,8 +26,7 @@
 }
 
 .como-funciona__intro p {
-    margin: 12px 0 0;
-    line-height: 1.6;
+    margin-top: 0.75rem;
     color: var(--color-white);
 }
 
@@ -39,9 +37,6 @@
     gap: 20px;
     width: 100%;
     max-width: 1200px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
 }
 
 .como-funciona__passo {
@@ -81,7 +76,6 @@
 }
 
 .como-funciona__passo p {
-    margin: 0;
     font-size: var(--fs-text-normal);
     line-height: 1.5;
     color: var(--color-gray-dark);
@@ -94,7 +88,6 @@
     gap: 12px;
     width: 100%;
     max-width: 1200px;
-    margin: 0;
     padding: 18px 24px;
     border-radius: var(--radius-xl);
     background: var(--color-primary);
@@ -127,11 +120,9 @@
 .destaques-p {
     padding: 0 6%;
     text-align: center;
-    margin-bottom: 3.5rem;
-    color: #000000;
+    margin: 0 auto 3.5rem;
+    color: var(--color-black);
     max-width: 950px;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .produtos-cards-container {
@@ -150,9 +141,9 @@
 
 .produtos-img {
     width: 100%;
-    height: 20rem;
+    height: 15rem;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .produtos-text {
@@ -160,14 +151,17 @@
 }
 
 .produtos-h2 {
-    font: 600 1.25rem 'Open Sans', sans-serif;
-    color: #000000;
+    font-family: var(--ff-secondary);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-text-lg);
+    color: var(--color-black);
     margin-bottom: 0.4rem;
 }
 
 .produtos-p {
-    font: 300 0.95rem 'Open Sans', sans-serif;
-    color: #000000;
+    font-weight: var(--fw-light);
+    font-size: 0.95rem;
+    color: var(--color-black);
 }
 
 .produtos-botoes {
@@ -183,11 +177,12 @@
     justify-content: center;
     width: 100%;
     height: 2.1rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font: 800 0.8rem 'Montserrat', sans-serif;
-    color: #ffffff;
-    transition: filter 0.2s ease;
+    border-radius: var(--radius-md);
+    font-family: var(--ff-primary);
+    font-weight: var(--fw-extrabold);
+    font-size: var(--fs-text-sm);
+    color: var(--color-white);
+    transition: filter var(--transition-fast);
 }
 
 .a-produtos:hover {
@@ -195,16 +190,16 @@
 }
 
 .a-ver-mais {
-    background-color: #010B40;
+    background-color: var(--color-primary);
 }
 
 .a-whatsapp {
-    background-color: #00916E;
+    background-color: var(--color-accent);
 }
 
 /* ==================== SEÇÃO CLIENTES ==================== */
 #clientes {
-    background-color: var(--color-black, #000000);
+    background-color: var(--color-black);
     padding: 6% 7%;
 }
 
@@ -223,7 +218,7 @@
 }
 
 .clientes-title {
-    color: var(--color-secondary, #0080FF);
+    color: var(--color-secondary);
     text-align: left;
     font-size: var(--fs-title-lg, 2.2rem);
     line-height: 1.2;

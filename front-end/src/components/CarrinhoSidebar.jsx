@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import '../css/components/carrinho.css';
 
@@ -8,6 +8,7 @@ const moeda = (valor) =>
 
 // Mostra os itens do carrinho e os valores calculados no backend.
 export default function CarrinhoSidebar() {
+    const navigate = useNavigate();
     const {
         itens,
         carrinhoAberto,
@@ -39,7 +40,7 @@ export default function CarrinhoSidebar() {
             Number(quantidadePorProduto[item.produtoId] || 0) < minimo;
     });
 
-    // Abre o WhatsApp usando os valores calculados e retornados pela API.
+    // Valida as quantidades mínimas e leva o cliente para a página de Resumo do Pedido.
     const finalizarPedido = () => {
         if (itens.length === 0) return;
 
@@ -63,32 +64,8 @@ export default function CarrinhoSidebar() {
             return;
         }
 
-        let resumo = 'Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:\n\n';
-
-        itens.forEach((item, index) => {
-            const itemCalculado = resumoPedido.itens[index];
-            resumo += `*Item ${index + 1}:* ${item.nome}\n`;
-            if (item.tamanho) resumo += `- Tamanho: ${item.tamanho}\n`;
-            if (item.cor) resumo += `- Cor: ${item.cor}\n`;
-            if (item.modelo) resumo += `- Modelo: ${item.modelo}\n`;
-            if (item.material) resumo += `- Material: ${item.material}\n`;
-            resumo += `- Quantidade: ${item.quantidade} un\n`;
-            resumo += `- Preço unitário: ${moeda(itemCalculado.preco_unitario)}\n`;
-            resumo += `- Subtotal: ${moeda(itemCalculado.subtotal)}\n`;
-            if (Number(itemCalculado.desconto) > 0) {
-                resumo += `- Desconto: ${moeda(itemCalculado.desconto)}\n`;
-            }
-            resumo += '\n';
-        });
-
-        resumo += `Subtotal: ${moeda(resumoPedido.subtotal)}\n`;
-        resumo += `Desconto: ${moeda(resumoPedido.desconto)}\n`;
-        resumo += `Frete: ${moeda(resumoPedido.frete)} (${resumoPedido.frete_observacao})\n`;
-        resumo += `*TOTAL ESTIMADO: ${moeda(resumoPedido.total)}*\n\n`;
-        resumo += 'Fico no aguardo do contato para definir a arte da estampa!';
-
-        const urlWhats = `https://wa.me/5561993401162?text=${encodeURIComponent(resumo)}`;
-        window.open(urlWhats, '_blank', 'noopener,noreferrer');
+        onClose();
+        navigate('/resumo-pedido');
     };
 
     return (

@@ -1,5 +1,5 @@
 .resumo-pedido {
-    background: var(--color-bg-light-main);
+    background: var(--color-bg-admin);
 }
 
 .resumo-pedido__conteudo {
@@ -219,7 +219,7 @@
     padding: 14px 16px;
     border: 1px solid var(--color-border-light);
     border-radius: var(--radius-lg);
-    background: var(--color-bg-light-main);
+    background: var(--color-bg-admin);
     font-size: var(--fs-text-md-sm);
     line-height: 1.6;
     color: var(--color-gray-medium);

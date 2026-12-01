@@ -11,7 +11,9 @@ const LOJA_PADRAO = {
 };
 
 // URL-base da API configurada nas variáveis de ambiente do Vite.
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const API_URL = (
+    import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
+).replace(/\/+$/, '');
 
 // Formata valores recebidos da API para exibição em reais.
 const moeda = (valor) => `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
@@ -37,7 +39,7 @@ export default function ResumoPedido() {
         erroResumo,
     } = useCart();
 
-        // WhatsApp e saudação configurados no painel
+    // WhatsApp e saudação configurados no painel
     const [loja, setLoja] = useState(LOJA_PADRAO);
 
     useEffect(() => {
@@ -63,7 +65,7 @@ export default function ResumoPedido() {
     const [linkEnviado, setLinkEnviado] = useState(null);
     const [solicitacaoId, setSolicitacaoId] = useState(null);
 
-    // Monta a mensagem usando exclusivamente os valores devolvidos pelo backend.
+    // Monta a mensagem formatada para leitura rápida no WhatsApp.
     function montarMensagem(resumo, idSolicitacao = null) {
         if (!resumo) return '';
 
@@ -73,34 +75,66 @@ export default function ResumoPedido() {
         ];
 
         if (idSolicitacao) {
-            linhas.push(`*Número da solicitação: ${idSolicitacao}*`, '');
+            linhas.push(`*SOLICITAÇÃO #${idSolicitacao}*`);
+            linhas.push('────────────────────');
         }
 
+        linhas.push('*ITENS DO PEDIDO*');
+
         itens.forEach((item, index) => {
-            const itemCalculado = resumo.itens[index];
-            linhas.push(`*Item ${index + 1}:* ${item.nome}`);
-            if (item.tamanho) linhas.push(`- Tamanho: ${item.tamanho}`);
-            if (item.cor) linhas.push(`- Cor: ${item.cor}`);
-            if (item.modelo) linhas.push(`- Modelo: ${item.modelo}`);
-            if (item.material) linhas.push(`- Material: ${item.material}`);
-            linhas.push(`- Quantidade: ${item.quantidade} un`);
-            linhas.push(`- Preço unitário: ${moeda(itemCalculado.preco_unitario)}`);
-            linhas.push(`- Subtotal: ${moeda(itemCalculado.subtotal)}`);
-            if (Number(itemCalculado.desconto) > 0) {
-                linhas.push(`- Desconto: ${moeda(itemCalculado.desconto)}`);
-            }
+            const itemCalculado = resumo.itens?.[index];
+            const detalhes = [
+                item.tamanho ? `Tam: ${item.tamanho}` : '',
+                item.cor ? `Cor: ${item.cor}` : '',
+                item.modelo ? `Modelo: ${item.modelo}` : '',
+                item.material ? `Material: ${item.material}` : '',
+            ].filter(Boolean);
+
             linhas.push('');
+            linhas.push(`*${index + 1}. ${item.nome}*`);
+            if (detalhes.length > 0) {
+                linhas.push(`• ${detalhes.join(' | ')}`);
+            }
+
+            if (itemCalculado) {
+                linhas.push(
+                    `• Qtd: *${item.quantidade} un* × ${moeda(itemCalculado.preco_unitario)} = *${moeda(itemCalculado.subtotal)}*`
+                );
+                if (Number(itemCalculado.desconto) > 0) {
+                    linhas.push(`• Desconto: -${moeda(itemCalculado.desconto)}`);
+                }
+            } else {
+                linhas.push(`• Qtd: *${item.quantidade} un*`);
+            }
         });
 
-        linhas.push(`Subtotal: ${moeda(resumo.subtotal)}`);
-        linhas.push(`Desconto: ${moeda(resumo.desconto)}`);
-        linhas.push(`Frete: ${moeda(resumo.frete)} (${resumo.frete_observacao})`);
-        linhas.push(`*TOTAL ESTIMADO: ${moeda(resumo.total)}*`, '');
-        linhas.push(`Nome: ${nome}`);
-        linhas.push(`Telefone: ${telefone}`);
-        if (email.trim()) linhas.push(`E-mail: ${email.trim()}`);
-        if (observacao.trim()) linhas.push(`Observação: ${observacao.trim()}`);
-        linhas.push('', 'Fico no aguardo do contato para definir a arte da estampa e os detalhes do orçamento!');
+        linhas.push('');
+        linhas.push('────────────────────');
+        linhas.push('*RESUMO DE VALORES*');
+        linhas.push(`• Subtotal: ${moeda(resumo.subtotal)}`);
+        if (Number(resumo.desconto) > 0) {
+            linhas.push(`• Desconto: -${moeda(resumo.desconto)}`);
+        }
+        linhas.push(
+            `• Frete: ${moeda(resumo.frete)}${resumo.frete_observacao ? ` (${resumo.frete_observacao})` : ''}`
+        );
+        linhas.push(`*TOTAL ESTIMADO: ${moeda(resumo.total)}*`);
+
+        linhas.push('');
+        linhas.push('────────────────────');
+        linhas.push('*DADOS DO CLIENTE*');
+        linhas.push(`• Nome: ${nome.trim() || 'Não informado'}`);
+        linhas.push(`• Telefone: ${telefone.trim() || 'Não informado'}`);
+        if (email.trim()) linhas.push(`• E-mail: ${email.trim()}`);
+
+        if (observacao.trim()) {
+            linhas.push('');
+            linhas.push('*OBSERVAÇÕES*');
+            linhas.push(observacao.trim());
+        }
+
+        linhas.push('');
+        linhas.push('_Fico no aguardo para combinarmos a arte da estampa e os detalhes finais!_');
 
         return linhas.join('\n');
     }
@@ -197,7 +231,8 @@ export default function ResumoPedido() {
             setSolicitacaoId(dadosResposta.id);
 
             // Monta o link do WhatsApp com o número da solicitação registrada.
-            const mensagemFinal = montarMensagem(dadosResposta, dadosResposta.id);
+            const resumoFinal = dadosResposta.total != null ? dadosResposta : resumoPedido;
+            const mensagemFinal = montarMensagem(resumoFinal, dadosResposta.id);
             const url = `https://wa.me/${loja.whatsapp}?text=${encodeURIComponent(mensagemFinal)}`;
 
             // Se a aba foi aberta, direciona para o WhatsApp.

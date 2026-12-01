@@ -2,58 +2,52 @@
 :root {
     /*================ PALETA DE CORES ================*/
     
-    /* --- Cores principais --- */
-    --color-primary: #010B40;        /* Azul Escuro (Botões, Filtros, Cards) */
-    --color-primary-hover: #021a66;  /* Azul Escuro Hover */
-    --color-primary-active: #081765;  /* Azul Escuro Ativo (Login) */
-    --color-secondary: #0080FF;      /* Azul Claro (Títulos, Setas, Links Ativos) */
-    --color-secondary-hover: #5bbbff;/* Azul Claro Hover */
-    --color-accent: #CD4800;         /* Laranja (Hover Menu, Compre Aqui, Gmail) */
-    --color-accent-hover: #F35820;   /* Laranja Hover */
-    --color-accent-alt: #F35821;     /* Laranja Secundário (Ícones de Benefícios/Tags) */
-    
-    /* --- Tons Verdes / Cores de Sucesso & Status Positivo --- */
-    --color-success-dark: #00916E;   /* Verde Escuro (Orçamento, WhatsApp) */
-    --color-success-hover: rgba(58, 206, 169, 0.61); /* Verde Transparente Hover */
-    --color-status-positive: #22c55e;/* Verde Brilhante (Tendência Alta / Gráficos) */
+    /* --- Cores da Marca --- */
+    --color-primary: #010B40;         /* Azul Escuro (Botões, Filtros, Cards) */
+    --color-primary-hover: #021a66;   /* Azul Escuro Hover / Ativo */
 
-    /* --- Cores de Aviso / Erro / Status Negativo --- */
-    --color-status-negative: #db3434;/* Vermelho Padrão (Tendência Baixa / Gráficos) */
-    --color-danger-text: #9c0101;    /* Vermelho Escuro (Erro de login) */
-    --color-danger-bg: #fadde1;      /* Vermelho Claro (Erro de login) */
+    --color-secondary: #0080FF;       /* Azul Claro (Títulos, Setas, Links Ativos) */
+    --color-secondary-hover: #5bbbff; /* Azul Claro Hover */
 
-    /* --- Neutros (Preto, Branco, Cinzas) --- */
+    --color-accent: #CD4800;          /* Laranja Principal (Botões CTA, Finalizar, WhatsApp) */
+    --color-accent-hover: #F35820;    /* Laranja Brilhante (Hover, Ícones, Destaques) */
+
+    /* --- Status, Alertas & Feedback --- */
+    --color-status-positive: #22c55e; /* Verde (Tendência Alta / Gráficos) */
+    --color-status-negative: #db3434; /* Vermelho (Tendência Baixa / Gráficos) */
+    --color-status-neutral: var(--color-gray-muted);
+    --color-danger-text: #9c0101;     /* Texto de erro / botão excluir */
+    --color-danger-bg: #fadde1;       /* Fundo de alerta de erro */
+
+    /* --- Neutros --- */
     --color-black: #000000;
     --color-white: #ffffff;
-    --color-gray-dark: #222222;      /* Bordas escuras / Detalhes */
-    --color-gray-medium: #333333;    /* Textos secundários, botões menores */
-    --color-gray-normal: #666666;    /* Subtítulos, textos de ajuda */
-    --color-gray-muted: #888888;     /* Labels desativados, placeholders */
-    --color-status-neutral: #888888; /* Cinza (Tendência Estável / Gráficos) */
-    --color-gray-light: #ccc;        /* Bordas de inputs e círculos seletor */
-    --color-gray-bg: #eee;           /* Fundo secundário neutro */
-    
-    /* --- Fundos Especiais (Tons Azuis Claro) --- */
-    --color-bg-light-1: #F4FAFF;     /* Fundo Card Cliente */
-    --color-bg-light-2: #E6EFF8;     /* Fundo Filtros, Balão FAQ, Accordion */
-    --color-bg-light-3: #E6EFF88A;   /* Fundo Resposta FAQ (Opaco) */
-    --color-bg-light-4: #E6EFF87B;   /* Fundo Interno Serviços (Opaco) */
-    --color-bg-light-main: #f4f6f9;  /* Fundo do Painel Administrativo */
-    --color-border-light: #d7eaf6;   /* Borda fina FAQ */
-    --color-border-accordion: #d0e1f9;/* Borda sanfona detalhe */
-    --color-placeholder-bg: #f8f8f8; /* Placeholder de imagens */
+    --color-gray-dark: #222222;       /* Texto principal / bordas escuras */
+    --color-gray-medium: #333333;     /* Textos secundários */
+    --color-gray-normal: #666666;     /* Subtítulos e textos de ajuda */
+    --color-gray-muted: #888888;      /* Placeholders e itens desativados */
+    --color-gray-light: #cccccc;      /* Bordas de inputs */
+    --color-gray-bg: #eeeeee;         /* Fundo neutro secundário */
 
-    /* Cores do gráfico */
+    /* --- Fundos & Bordas Claras --- */
+    --color-bg-light-1: #F4FAFF;               /* Fundo Card Cliente */
+    --color-bg-light-2: #E6EFF8;               /* Fundo Filtros, FAQ, Foto Admin */
+    --color-bg-light-soft: rgba(230, 239, 248, 0.5); /* Fundo FAQ aberto / Serviços */
+    --color-bg-admin: #f4f6f9;                 /* Fundo geral do Painel Admin */
+    --color-placeholder-bg: #f8f8f8;           /* Placeholder de imagens/upload */
+    --color-border-light: #d7eaf6;             /* Bordas suaves (FAQ, Tabelas, Cards) */
+
+    /* --- Gráficos (Admin) --- */
     --chart-cor-2020: #8979ff;
     --chart-cor-2021: #ff928a;
     --chart-cor-2022: #3cc3df;
-    --chart-tick-color: #333;
-    --chart-tick-color-x: #000;
+    --chart-tick-color: var(--color-gray-medium);
+    --chart-tick-color-x: var(--color-black);
     --chart-grid-color: rgba(255, 255, 255, 0.1);
 
     /*================ TIPOGRAFIA ================*/
-    --ff-primary: 'Montserrat', sans-serif;    /* Titulos */
-    --ff-secondary: 'Open Sans', sans-serif;        /* Texto */
+    --ff-primary: 'Montserrat', sans-serif;    /* Títulos e botões */
+    --ff-secondary: 'Open Sans', sans-serif;   /* Corpo de texto */
 
     /* --- PESOS DE FONTE (FONT WEIGHTS) --- */
     --fw-extrabold: 800;
@@ -63,15 +57,15 @@
     --fw-light: 300;
 
     /* --- ESCALA DE TAMANHOS (FONT SIZES) --- */
-    --fs-title-lg: 2.2rem;              /* 35.2px */
-    --fs-title-main: 2rem;              /* 32px */
-    --fs-text-xl: 1.5rem;               /* 24x */
-    --fs-text-lg: 1.25rem;              /* 20px */
-    --fs-text-md: 1.1rem;               /* 17.6px */
-    --fs-text-normal: 1rem;             /* 16px */
-    --fs-text-md-sm: 0.85rem;           /* 13.6px */
-    --fs-text-sm: 0.8rem;               /* 12.8px */
-    --fstext-xs: 0.7rem;                /* 11.2px */
+    --fs-title-lg: 2.2rem;    /* ~35px */
+    --fs-title-main: 2rem;    /* 32px */
+    --fs-text-xl: 1.5rem;     /* 24px */
+    --fs-text-lg: 1.25rem;    /* 20px */
+    --fs-text-md: 1.1rem;     /* ~18px */
+    --fs-text-normal: 1rem;   /* 16px */
+    --fs-text-md-sm: 0.85rem; /* ~14px */
+    --fs-text-sm: 0.8rem;     /* ~13px */
+    --fs-text-xs: 0.7rem;     /* ~11px */
     
     /*================ LAYOUT (SPACING & RADIUS) ================*/
     /* --- ARREDONDAMENTO (BORDER RADIUS) --- */

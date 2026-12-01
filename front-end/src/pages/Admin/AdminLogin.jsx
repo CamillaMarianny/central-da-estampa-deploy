@@ -27,14 +27,35 @@ export default function LoginAdmin() {
             salvarToken(resposta.token, lembrar);
 
             // Confirma que a conta possui acesso administrativo.
-            await api.verificarAdmin();
+            const dadosAdmin = await api.verificarAdmin();
+
+            // Usa os dados vindos da API; se não vierem, usa o usuário/e-mail digitado.
+            const origem = dadosAdmin || resposta?.usuario || {};
+            const nomeCompleto = [origem.first_name, origem.last_name]
+                .filter(Boolean)
+                .join(' ')
+                .trim();
+
+            const nomeUsuario =
+                origem.nome || nomeCompleto || origem.username || email.trim();
+            const cargoUsuario =
+                origem.cargo ||
+                (origem.is_superuser ? 'Superadmin' : 'Administrador');
+
+            const storage = lembrar ? localStorage : sessionStorage;
+            storage.setItem(
+                'usuario_admin',
+                JSON.stringify({ nome: nomeUsuario, cargo: cargoUsuario })
+            );
 
             // Acessa o painel somente depois da autenticação.
             navigate('/admin/dashboard');
 
         } catch (erro) {
             removerToken();
-            
+            sessionStorage.removeItem('usuario_admin');
+            localStorage.removeItem('usuario_admin');
+
             setErro(
                 erro.message ||
                 'Não foi possível realizar o login. Verifique suas credenciais.'

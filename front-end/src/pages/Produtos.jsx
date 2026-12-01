@@ -1,66 +1,137 @@
 import { useState, useEffect } from 'react';
-import '../css/pages/produtos.css';
 import { Link } from 'react-router-dom';
+import { api } from '../services/api';
+import '../css/pages/produtos.css';
+
 // Endereço-base da API Django.
 const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+const API_ORIGIN = API_URL.replace(/\/api\/?$/, "");
+const WHATSAPP_PADRAO = "5561993401162";
 
-const categoriasDisponiveis = [
-    'Todas as categorias',
-    'Azulejo de Mesa',
-    'Bloco de Notas',
-    'Bolsa Mochila',
-    'Caneca',
-    'Camisas',
-    'Ecobag',
-    'Placa de Mesa MDF',
-];
+const extrairLista = (dados) => dados.results ?? dados;
+
+// Converte caminhos relativos vindos do Django (ex.: /media/...) em URLs completas
+function resolverImagem(caminho) {
+    if (!caminho) return null;
+    if (/^(https?:\/\/|data:|blob:)/i.test(caminho)) return caminho;
+    return `${API_ORIGIN}/${String(caminho).replace(/^\/+/, "")}`;
+}
+
+// Monta o texto de modalidade de venda exibido abaixo do subtítulo no card
+function formatarModalidadeVenda(item) {
+    const qtdMinima = Math.max(1, Number(item.quantidade_minima) || 1);
+    const qtdAtacado = Number(item.quantidade_atacado) || 0;
+    const temPrecoVarejo = Number(item.preco_varejo) > 0;
+    const temPrecoAtacado = Number(item.preco_atacado) > 0;
+
+    if (qtdMinima > 1) {
+        return `Atacado — mín. ${qtdMinima} un.`;
+    }
+
+    if (!temPrecoVarejo && (temPrecoAtacado || qtdAtacado > 0)) {
+        const minimo = qtdAtacado > 1 ? qtdAtacado : qtdMinima;
+        return `Atacado — mín. ${minimo} un.`;
+    }
+
+    if (temPrecoAtacado || qtdAtacado > 0) {
+        return 'Varejo e Atacado.';
+    }
+
+    return 'Varejo.';
+}
 
 export default function Produtos() {
     const [produtos, setProdutos] = useState([]);
-    const [categoriaAtual, setCategoriaAtual] = useState('Todas as categorias');
+    const [categorias, setCategorias] = useState([]);
+    const [categoriaAtual, setCategoriaAtual] = useState('todas'); // 'todas' ou ID numérico
     const [dropdownAberto, setDropdownAberto] = useState(false);
+    const [carregando, setCarregando] = useState(true);
+    const [whatsapp, setWhatsapp] = useState(WHATSAPP_PADRAO);
 
     useEffect(() => {
-        async function buscarProdutos() {
+        let ativo = true;
+
+        async function carregarCatalogo() {
             try {
-                // Faz a chamada para a API Node.js
-                const resposta = await fetch(`${API_URL}/produtos/`);
-                if (!resposta.ok) return;
+                const [dadosProdutos, dadosCategorias] = await Promise.all([
+                    api.listarProdutos(),
+                    api.listarCategorias(),
+                ]);
 
-                const dadosDoBanco = await resposta.json();
+                if (!ativo) return;
 
-                // Transforma o JSON do banco no formato que o seu visual espera
-            const produtosAdaptados = dadosDoBanco.map(item => {
-                const imagemPrincipal =
-                item.imagens?.find(imagem => imagem.imagem_principal)
-                || item.imagens?.[0];
+                const listaProdutos = extrairLista(dadosProdutos).filter(
+                    (item) => item.ativo !== false
+                );
 
-                const imagemUrl = imagemPrincipal
-                  ? (imagemPrincipal.arquivo || imagemPrincipal.url_imagem)
-                    : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
+                const listaCategorias = extrairLista(dadosCategorias).filter(
+                    (cat) => cat.ativo !== false
+                );
 
-                return {
-                    id: item.id,
-                    nome: item.nome,
-                    categoria: item.categoria_nome || `Categoria ${item.categoria}`,
-                    desc: item.descricao || '',
-                    img: imagemUrl,
-                    linkVerMais: `/produto/${item.id}`,
-                };
-            });
+                const produtosAdaptados = listaProdutos.map((item) => {
+                    const imagemPrincipal =
+                        item.imagens?.find((imagem) => imagem.imagem_principal) ||
+                        item.imagens?.[0];
+
+                    const imagemUrl =
+                        resolverImagem(imagemPrincipal?.arquivo) ||
+                        resolverImagem(imagemPrincipal?.url_imagem) ||
+                        'https://via.placeholder.com/300x300?text=Sem+Imagem';
+
+                    const subtitulo = (item.subtitulo || '').trim();
+                    const modalidade = formatarModalidadeVenda(item);
+                    const textoCard = [subtitulo, modalidade].filter(Boolean).join('\n');
+
+                    return {
+                        id: item.id,
+                        nome: item.nome,
+                        categoriaId: item.categoria,
+                        categoriaNome: item.categoria_nome || `Categoria ${item.categoria}`,
+                        desc: textoCard,
+                        img: imagemUrl,
+                        linkVerMais: `/produto/${item.id}`,
+                    };
+                });
+
                 setProdutos(produtosAdaptados);
+                setCategorias(listaCategorias);
             } catch (erro) {
-                console.error("Erro ao buscar os produtos:", erro);
+                console.error("Erro ao carregar o catálogo:", erro);
+            } finally {
+                if (ativo) setCarregando(false);
             }
         }
 
-        buscarProdutos();
+        carregarCatalogo();
+
+        api.buscarConfiguracao()
+            .then((config) => {
+                if (ativo && config?.whatsapp) setWhatsapp(config.whatsapp);
+            })
+            .catch(() => { });
+
+        return () => {
+            ativo = false;
+        };
     }, []);
 
-    const produtosFiltrados = produtos.filter((produto) => {
-        if (categoriaAtual === 'Todas as categorias') return true;
-        return produto.categoria === categoriaAtual;
-    });
+    // Filtra pelo ID real da categoria no Django
+    const produtosFiltrados =
+        categoriaAtual === 'todas'
+            ? produtos
+            : produtos.filter((produto) => produto.categoriaId === categoriaAtual);
+
+    // Conta quantos produtos existem em cada categoria para exibir no filtro
+    const contarProdutos = (categoriaId) =>
+        produtos.filter((p) => p.categoriaId === categoriaId).length;
+
+    const nomeCategoriaSelecionada =
+        categoriaAtual === 'todas'
+            ? 'Categorias'
+            : categorias.find((c) => c.id === categoriaAtual)?.nome || 'Categorias';
+
+    // Dados enviados ao ProdutoDetalhe para montar a migalha dinâmica
+    const origemNavegacao = { label: 'Produtos', rota: '/produtos' };
 
     return (
         <main className="catalogo-main">
@@ -71,59 +142,87 @@ export default function Produtos() {
             </p>
 
             <div className="catalogo-container">
-                {/* Menu lateral de Categorias (Ou Dropdown no Mobile) */}
+                {/* Menu lateral de Categorias (Dropdown no Mobile) */}
                 <aside className="filtro-card">
-                    <div
+                    <button
+                        type="button"
                         className="filtro-header"
                         onClick={() => setDropdownAberto(!dropdownAberto)}
+                        aria-expanded={dropdownAberto}
                     >
                         <div className="filtro-header-left">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#010B40">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                                 <path d="M3 4c0-.55.45-1 1-1h16c.55 0 1 .45 1 1v2c0 .28-.11.53-.29.71L15 12.41V20c0 .55-.45 1-1 1h-4c-.55 0-1-.45-1-1v-7.59L3.29 6.71C3.11 6.53 3 6.28 3 6V4z" />
                             </svg>
-                            <h2>{categoriaAtual === 'Todas as categorias' ? 'Filtro' : categoriaAtual}</h2>
+                            <h2>{nomeCategoriaSelecionada}</h2>
                         </div>
-                        {/* Ícone de seta que aparece apenas no celular */}
+
                         <svg
                             className={`seta-dropdown ${dropdownAberto ? 'aberto' : ''}`}
-                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#010B40"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="currentColor"
+                            aria-hidden="true"
                         >
                             <path d="M7 10l5 5 5-5z" />
                         </svg>
-                    </div>
+                    </button>
 
                     <ul className={`filtro-lista ${dropdownAberto ? 'mostrar-mobile' : ''}`}>
-                        {categoriasDisponiveis.map((categoria) => (
+                        <li
+                            className={categoriaAtual === 'todas' ? 'ativo' : ''}
+                            onClick={() => {
+                                setCategoriaAtual('todas');
+                                setDropdownAberto(false);
+                            }}
+                        >
+                            <span className="filtro-item-texto">
+                                <span className="radio-falso" aria-hidden="true">
+                                    {categoriaAtual === 'todas' && <span className="radio-marcado" />}
+                                </span>
+                                Todas as categorias
+                            </span>
+                            <span className="filtro-contador">{produtos.length}</span>
+                        </li>
+
+                        {categorias.map((categoria) => (
                             <li
-                                key={categoria}
-                                className={categoriaAtual === categoria ? 'ativo' : ''}
+                                key={categoria.id}
+                                className={categoriaAtual === categoria.id ? 'ativo' : ''}
                                 onClick={() => {
-                                    setCategoriaAtual(categoria);
-                                    setDropdownAberto(false); // Fecha o dropdown ao clicar
+                                    setCategoriaAtual(categoria.id);
+                                    setDropdownAberto(false);
                                 }}
                             >
-                                {/* Usa um 'radio button' falso visual para ficar igual ao seu print  VERIFICAR ESSA PARTE*/}
-                                <div className="radio-falso">
-                                    {categoriaAtual === categoria && <div className="radio-marcado"></div>}
-                                </div>
-                                {categoria}
+                                <span className="filtro-item-texto">
+                                    <span className="radio-falso" aria-hidden="true">
+                                        {categoriaAtual === categoria.id && <span className="radio-marcado" />}
+                                    </span>
+                                    {categoria.nome}
+                                </span>
+                                <span className="filtro-contador">
+                                    {contarProdutos(categoria.id)}
+                                </span>
                             </li>
                         ))}
                     </ul>
                 </aside>
 
                 <section className="produtos-lista">
-                    {produtosFiltrados.length > 0 ? (
+                    {carregando ? (
+                        <p className="catalogo-vazio">Carregando produtos...</p>
+                    ) : produtosFiltrados.length > 0 ? (
                         produtosFiltrados.map((produto) => (
                             <div className="produto-card" key={produto.id}>
                                 <div className="produto-img-container">
-                                    {produto.linkVerMais !== '#' ? (
-                                        <Link to={produto.linkVerMais}>
-                                            <img src={produto.img} alt={produto.nome} className="produto-img" />
-                                        </Link>
-                                    ) : (
+                                    <Link
+                                        to={produto.linkVerMais}
+                                        state={{ origem: origemNavegacao }}
+                                    >
                                         <img src={produto.img} alt={produto.nome} className="produto-img" />
-                                    )}
+                                    </Link>
                                 </div>
                                 <div className="produto-info">
                                     <h3>{produto.nome}</h3>
@@ -136,15 +235,21 @@ export default function Produtos() {
                                         ))}
                                     </p>
                                     <div className="produto-botoes">
-                                        {produto.linkVerMais !== '#' ? (
-                                            <Link to={produto.linkVerMais} className="btn-ver-mais">Ver mais</Link>
-                                        ) : (
-                                            <a href="#" className="btn-ver-mais">Ver mais</a>
-                                        )}
-                                        <a href={`https://wa.me/5561993401162?text=Olá,%20gostaria%20de%20informações%20sobre%20${encodeURIComponent(produto.nome)}.`}
+                                        <Link
+                                            to={produto.linkVerMais}
+                                            state={{ origem: origemNavegacao }}
+                                            className="btn-ver-mais"
+                                        >
+                                            Ver mais
+                                        </Link>
+                                        <a
+                                            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                                                `Olá, gostaria de informações sobre ${produto.nome}.`
+                                            )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="btn-compre-aqui">
+                                            className="btn-compre-aqui"
+                                        >
                                             Compre aqui
                                         </a>
                                     </div>
@@ -152,7 +257,7 @@ export default function Produtos() {
                             </div>
                         ))
                     ) : (
-                        <p>Nenhum produto encontrado nesta categoria.</p>
+                        <p className="catalogo-vazio">Nenhum produto encontrado nesta categoria.</p>
                     )}
                 </section>
             </div>

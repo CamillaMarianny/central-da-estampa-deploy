@@ -8,6 +8,7 @@ const CLASSE = "conteudo conteudo--estreito";
 export default function AdminConfiguracoes() {
     const [config, setConfig] = useState(null);   // dados da loja
     const [conta, setConta] = useState(null);     // usuário logado
+    const [saudacaoPrevia, setSaudacaoPrevia] = useState("");
     const [erro, setErro] = useState("");
     const [aviso, setAviso] = useState("");       // "Alterações salvas!"
     const [salvando, setSalvando] = useState(false);
@@ -18,18 +19,19 @@ export default function AdminConfiguracoes() {
         Promise.all([api.buscarConfiguracao(), api.verificarAdmin()])
             .then(([c, u]) => {
                 setConfig(c);
+                setSaudacaoPrevia(c.saudacao || "");
                 setConta(u);
             })
             .catch(() => setErro("Não foi possível carregar as configurações."));
     }, []);
 
     // O Layout fica em volta para a sidebar não sumir
-    if (erro && !config) return <AdminLayout classeConteudo={CLASSE}><p>{erro}</p></AdminLayout>;
+    if (erro && !config) return <AdminLayout classeConteudo={CLASSE}><p className="alerta">{erro}</p></AdminLayout>;
     if (!config) return <AdminLayout classeConteudo={CLASSE}><p>Carregando...</p></AdminLayout>;
 
     // Envia os valores digitados para o Django
     async function salvar(evento) {
-        evento.preventDefault(); // não recarrega a página
+        evento.preventDefault();
         setSalvando(true);
         setErro("");
         setAviso("");
@@ -45,55 +47,70 @@ export default function AdminConfiguracoes() {
 
         try {
             const salvo = await api.atualizarConfiguracao(dados);
-            setConfig(salvo);                 // o Django devolve o WhatsApp já padronizado
+            setConfig(salvo);
+            setSaudacaoPrevia(salvo.saudacao || "");
             setVersao((v) => v + 1);
-            setAviso("Alterações salvas!");
+            setAviso("Alterações salvas com sucesso!");
         } catch (e) {
-            setErro(e.message);
+            setErro(e.message || "Não foi possível salvar as alterações.");
         } finally {
             setSalvando(false);
         }
     }
+
+    const numerosWhats = String(config.whatsapp || "").replace(/\D/g, "");
+    const linkTesteWhats = numerosWhats
+        ? `https://wa.me/${numerosWhats}?text=${encodeURIComponent(saudacaoPrevia || config.saudacao || "")}`
+        : null;
 
     return (
         <AdminLayout classeConteudo={CLASSE}>
             <header className="topo">
                 <div>
                     <h1>Configurações</h1>
-                    <p>Ajuste os dados da loja e do seu acesso</p>
+                    <p>Ajuste os dados da loja e visualize as informações do seu acesso</p>
                 </div>
             </header>
 
-            {/* key = versao: depois de salvar, o formulário recomeça com os valores novos.
-                O botão "Cancelar" (type="reset") volta para o último valor salvo. */}
-            <form key={versao} onSubmit={salvar} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+            {erro && <div className="alerta" role="alert">{erro}</div>}
+            {aviso && <div className="alerta alerta--sucesso" role="status">{aviso}</div>}
 
-                {/* ----- Contato da loja (aparece no rodapé do site) ----- */}
+            <form
+                key={versao}
+                onSubmit={salvar}
+                onReset={() => setSaudacaoPrevia(config.saudacao || "")}
+                className="config-form"
+            >
+                {/* ----- Contato da loja (aparece no rodapé e botões do site) ----- */}
                 <section className="caixa" aria-labelledby="t-contato">
                     <div>
                         <h2 id="t-contato">Contato da loja</h2>
-                        <p className="caixa__ajuda">Estas informações aparecem no rodapé do site.</p>
-                    </div>
-
-                    <div className="campo">
-                        <label htmlFor="whatsapp">WhatsApp que recebe os pedidos *</label>
-                        <input
-                            id="whatsapp" name="whatsapp" type="tel" required
-                            placeholder="(61) 90000-0000"
-                            defaultValue={config.whatsapp}
-                        />
-                        <small>Com DDD. Os resumos enviados pelos clientes chegam neste número.</small>
+                        <p className="caixa__ajuda">Estas informações aparecem no rodapé e nos botões do site.</p>
                     </div>
 
                     <div className="linha">
+                        <div className="campo campo--grande">
+                            <label htmlFor="whatsapp">WhatsApp que recebe os pedidos *</label>
+                            <input
+                                id="whatsapp"
+                                name="whatsapp"
+                                type="tel"
+                                required
+                                placeholder="(61) 90000-0000"
+                                defaultValue={config.whatsapp}
+                            />
+                            <small>Com DDD. Os resumos enviados pelos clientes chegam neste número.</small>
+                        </div>
+
                         <div className="campo">
                             <label htmlFor="email">E-mail</label>
                             <input id="email" name="email" type="email" defaultValue={config.email} />
                         </div>
-                        <div className="campo">
-                            <label htmlFor="horario">Horário de atendimento</label>
-                            <input id="horario" name="horario" type="text" defaultValue={config.horario} />
-                        </div>
+                    </div>
+
+                    <div className="campo">
+                        <label htmlFor="horario">Horário de atendimento</label>
+                        <input id="horario" name="horario" type="text" defaultValue={config.horario} />
                     </div>
 
                     <div className="campo">
@@ -109,36 +126,73 @@ export default function AdminConfiguracoes() {
                         <h2 id="t-mensagem">Mensagem do pedido</h2>
                         <p className="caixa__ajuda">Texto que abre toda mensagem enviada ao WhatsApp.</p>
                     </div>
+
                     <div className="campo">
                         <label htmlFor="saudacao">Saudação inicial</label>
-                        <textarea id="saudacao" name="saudacao" rows={3} defaultValue={config.saudacao} />
-                        <small>Depois dela, o site adiciona os itens, o total estimado e o nome do cliente.</small>
+                        <textarea
+                            id="saudacao"
+                            name="saudacao"
+                            rows={3}
+                            defaultValue={config.saudacao}
+                            onChange={(e) => setSaudacaoPrevia(e.target.value)}
+                        />
+                        <small>Depois dela, o site adiciona os itens, o total estimado e os dados do cliente.</small>
                     </div>
+
+                    {saudacaoPrevia.trim() && (
+                        <div className="previa-whats">
+                            <span className="previa-whats__rotulo">Prévia da abertura no WhatsApp</span>
+                            {saudacaoPrevia}
+                        </div>
+                    )}
                 </section>
 
                 {/* ----- Dados de acesso ao painel (só leitura) ----- */}
                 <section className="caixa" aria-labelledby="t-conta">
                     <div>
                         <h2 id="t-conta">Minha conta</h2>
-                        <p className="caixa__ajuda">Dados de acesso ao painel.</p>
+                        <p className="caixa__ajuda">Dados do administrador autenticado.</p>
                     </div>
+
                     <div className="linha">
                         <div className="campo">
-                            <label htmlFor="nome">Usuário</label>
-                            <input id="nome" type="text" readOnly value={conta?.username ?? ""} />
+                            <label htmlFor="conta-nome">Nome</label>
+                            <input id="conta-nome" type="text" readOnly value={conta?.nome ?? conta?.username ?? ""} />
                         </div>
                         <div className="campo">
-                            <label htmlFor="login">E-mail de acesso</label>
-                            <input id="login" type="email" readOnly value={conta?.email ?? ""} />
+                            <label htmlFor="conta-cargo">Cargo</label>
+                            <input id="conta-cargo" type="text" readOnly value={conta?.cargo ?? "Administrador"} />
                         </div>
                     </div>
-                    <small>Para trocar usuário, e-mail ou senha, use o painel do Django (/admin/ no endereço do back-end).</small>
+
+                    <div className="linha">
+                        <div className="campo">
+                            <label htmlFor="conta-usuario">Usuário</label>
+                            <input id="conta-usuario" type="text" readOnly value={conta?.username ?? ""} />
+                        </div>
+                        <div className="campo">
+                            <label htmlFor="conta-email">E-mail de acesso</label>
+                            <input id="conta-email" type="email" readOnly value={conta?.email ?? ""} />
+                        </div>
+                    </div>
+
+                    <small>Para trocar usuário, e-mail ou senha, acesse o painel do Django (/admin/ no endereço do back-end).</small>
                 </section>
 
-                {erro && <p role="alert">{erro}</p>}
-                {aviso && <p role="status">{aviso}</p>}
+                <div className="rodape-form rodape-form--limpo">
+                    {linkTesteWhats ? (
+                        <a
+                            href={linkTesteWhats}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="botao botao--claro"
+                        >
+                            Testar WhatsApp salvo
+                        </a>
+                    ) : (
+                        <span />
+                    )}
 
-                <div className="rodape-form" style={{ background: "none", border: 0, padding: 0 }}>
                     <div className="rodape-form__botoes">
                         <button type="reset" className="botao botao--claro">Cancelar</button>
                         <button type="submit" className="botao botao--azul" disabled={salvando}>

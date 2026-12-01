@@ -15,39 +15,55 @@ export default function AdicionarProduto() {
         fotos = [],
         foto,
         fotoPrincipalNova = 0,
-        imagemPrincipalId,
         ...dados
     }) {
         setSalvando(true);
         setErro("");
 
+        // Remove imagemPrincipalId antes de enviar ao Django, pois produto novo
+        // ainda não possui imagens salvas (evita também o aviso de variável não usada no VS Code)
+        delete dados.imagemPrincipalId;
+
+        // 1) Cria o produto primeiro
+        let novo;
         try {
-            // 1. Cria o produto
-            const novo = await api.criarProduto(dados);
-
-            // 2. Compatibilidade com o formulário antigo e o novo
-            const arquivos = fotos.length
-                ? fotos
-                : foto
-                    ? [foto]
-                    : [];
-
-            // 3. Envia todas as imagens, respeitando a principal escolhida
-            for (let i = 0; i < arquivos.length; i++) {
-                await api.enviarImagemProduto(
-                    novo.id,
-                    arquivos[i],
-                    dados.nome,
-                    i === Number(fotoPrincipalNova)
-                );
-            }
-
-            navegar(`${ROTA_BASE}/produtos`);
+            novo = await api.criarProduto(dados);
         } catch (e) {
             setErro(e.message || "Não foi possível salvar o produto.");
-        } finally {
             setSalvando(false);
+            return;
         }
+
+        // 2) Compatibilidade com o formulário antigo (1 foto) e o novo (múltiplas fotos)
+        const arquivos = fotos.length
+            ? fotos
+            : foto
+                ? [foto]
+                : [];
+
+        // 3) Se escolheu fotos, envia em seguida (o Django recebe as imagens separadas do produto)
+        if (arquivos.length > 0) {
+            try {
+                // Envia todas as imagens, marcando apenas a escolhida como principal
+                for (let i = 0; i < arquivos.length; i++) {
+                    await api.enviarImagemProduto(
+                        novo.id,
+                        arquivos[i],
+                        dados.nome,
+                        i === Number(fotoPrincipalNova)
+                    );
+                }
+            } catch {
+                // Produto já existe no banco: redireciona para a edição para evitar duplicidade
+                alert("O produto foi criado, mas houve um erro ao enviar as fotos. Tente de novo na tela de edição.");
+                setSalvando(false);
+                navegar(`${ROTA_BASE}/produtos/${novo.id}/editar`);
+                return;
+            }
+        }
+
+        setSalvando(false);
+        navegar(`${ROTA_BASE}/produtos`); // volta para a lista
     }
 
     return (

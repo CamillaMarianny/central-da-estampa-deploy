@@ -14,7 +14,7 @@
     margin: 0;
     font-family: var(--ff-secondary);
     color: var(--color-gray-dark);
-    background: var(--color-bg-light-main);
+    background: var(--color-bg-admin);
 }
 
 .admin h1,
@@ -24,6 +24,24 @@
 
 .admin p {
     margin: 0;
+}
+
+/* Anula estilos globais da tag <header> vindos do CSS do site público */
+.admin header {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    z-index: auto;
+    display: block;
 }
 
 /* Foco visível para quem navega pelo teclado */
@@ -62,21 +80,28 @@
 }
 
 .admin .conteudo {
+    grid-column: 2; /* mantém o conteúdo na coluna da direita enquanto a lateral fica fixa */
     display: flex;
     flex-direction: column;
     gap: 24px;
     min-width: 0;
-    /* deixa a tabela rolar em vez de estourar a tela */
     padding: 32px 40px;
 }
 
 /* ---------- Barra lateral ---------- */
 .admin .lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    overflow-y: auto; /* permite rolar só o menu se a tela for baixa */
     display: flex;
     flex-direction: column;
     gap: 28px;
     padding: 28px 18px;
     background: var(--color-black);
+    z-index: 100;
 }
 
 .admin .logo {
@@ -130,11 +155,24 @@
 }
 
 .admin .usuario__foto {
+    display: grid;
+    place-items: center;
+    flex: none;
     width: 40px;
     height: 40px;
+    padding: 0;
     border-radius: var(--radius-circle);
-    background: var(--color-gray-muted);
-    /* troque por <img> quando tiver a foto */
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    text-align: center;
+}
+
+.admin .usuario__foto--superadmin {
+    background: #5b21b6;
 }
 
 .admin .usuario__nome {
@@ -189,6 +227,16 @@
 .admin .topo__acoes label {
     font-size: var(--fs-text-md-sm);
     color: var(--color-gray-normal);
+}
+
+.admin .topo__acoes select {
+    width: auto;
+    min-width: 165px;
+}
+
+.admin .topo__acoes label,
+.admin .topo__acoes .botao {
+    white-space: nowrap;
 }
 
 .admin .voltar {
@@ -283,7 +331,7 @@
 }
 
 .admin .botao-icone:hover {
-    background: var(--color-bg-light-main);
+    background: var(--color-bg-admin);
 }
 
 /* ---------- Campos de formulário ---------- */
@@ -305,6 +353,8 @@
 
 .admin input[type="text"],
 .admin input[type="email"],
+.admin input[type="tel"],
+.admin input[type="number"],
 .admin input[type="search"],
 .admin select,
 .admin textarea {
@@ -629,8 +679,12 @@
         grid-template-columns: 1fr;
     }
 
-    /* A barra lateral vira uma faixa no topo */
+    /* A barra lateral volta ao fluxo normal como faixa no topo */
     .admin .lateral {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow-y: visible;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
@@ -638,18 +692,8 @@
         gap: 12px 24px;
     }
 
-    .admin .menu {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .admin .usuario {
-        margin: 0 0 0 auto;
-        border-top: 0;
-        padding: 0;
-    }
-
     .admin .conteudo {
+        grid-column: auto;
         padding: 24px 16px;
     }
 
@@ -805,4 +849,55 @@
 .admin .botao--excluir {
     background: var(--color-danger-text);
     color: var(--color-white);
+}
+
+/* ---------- Configurações ---------- */
+.admin .config-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.admin .caixa > small {
+    font-size: var(--fs-text-sm);
+    color: var(--color-gray-normal);
+}
+
+.admin .alerta {
+    padding: 14px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.admin .alerta--sucesso {
+    background: #dcf3e3;
+    color: #14532d;
+}
+
+.admin .previa-whats {
+    padding: 14px 16px;
+    border: 1px solid #cce6d4;
+    border-radius: var(--radius-lg);
+    background: #f0fdf4;
+    font-size: var(--fs-text-md-sm);
+    line-height: 1.5;
+    color: var(--color-gray-dark);
+    white-space: pre-wrap;
+}
+
+.admin .previa-whats__rotulo {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+    color: #15803d;
+}
+
+.admin .rodape-form--limpo {
+    padding: 0;
+    background: transparent;
+    border: 0;
 }

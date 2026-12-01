@@ -1,6 +1,8 @@
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import BotoesFlutuantes from './components/BotoesFlutuantes';
 import Home from './pages/Home';
 import Sobre from './pages/Sobre';
 import Produtos from './pages/Produtos';
@@ -15,14 +17,29 @@ import AdminAdicionarProdutos from "./pages/Admin/AdminAdicionarProdutos";
 import AdminEditarProduto from "./pages/Admin/AdminEditarProdutos";
 import AdminPedidos from './pages/Admin/AdminPedidos';
 import AdminConfiguracoes from './pages/Admin/AdminConfiguracoes';
-import Categorias from "./pages/Admin/Categorias";
+import AdminCategorias from "./pages/Admin/AdminCategorias";
 import RotaProtegida from './components/admin/RotaProtegida';
 import { CartProvider } from './context/CartContext';
 
 export default function App() {
+  const location = useLocation();
+  const ehAdmin = location.pathname.startsWith('/admin');
+
+  // Remove o padding-top do body nas páginas do painel Admin
+  useEffect(() => {
+    document.body.classList.toggle('modo-admin', ehAdmin);
+    return () => document.body.classList.remove('modo-admin');
+  }, [ehAdmin]);
+
+  // Volta instantaneamente para o topo da tela sempre que mudar de página
+  // (usa "instant" para não conflitar com o scroll-behavior: smooth do global.css)
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
   return (
-    <CartProvider> {/* O PROVEDOR ABRAÇA TUDO! */}
-      <Header />
+    <CartProvider>
+      {!ehAdmin && <Header />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/sobre" element={<Sobre />} />
@@ -43,14 +60,15 @@ export default function App() {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="produtos" element={<AdminProdutos />} />
-          <Route path="categorias" element={<Categorias />} />
+          <Route path="categorias" element={<AdminCategorias />} />
           <Route path="produtos/novo" element={<AdminAdicionarProdutos />} />
           <Route path="produtos/:id/editar" element={<AdminEditarProduto />} />
           <Route path="pedidos" element={<AdminPedidos />} />
           <Route path="configuracoes" element={<AdminConfiguracoes />} />
         </Route>
       </Routes>
-      <Footer />
+      {!ehAdmin && <BotoesFlutuantes />}
+      {!ehAdmin && <Footer />}
     </CartProvider>
   );
 }

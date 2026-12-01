@@ -1,10 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-
-/* ==================== RESET E BASE ==================== */
-* {
+/* ==========================================================================
+   1. RESET & BASE GLOBAL
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
@@ -13,23 +15,171 @@ html {
 }
 
 body {
-    background-color: var(--color-white, #ffffff);
+    background-color: var(--color-white);
     padding-top: 6.5rem;
-    font-family: var(--ff-secondary, 'Open Sans', sans-serif);
+    font-family: var(--ff-secondary);
+    font-size: var(--fs-text-normal);
+    color: var(--color-gray-dark);
+    line-height: 1.6;
     overflow-x: hidden;
 }
 
+body.modo-admin {
+    padding-top: 0;
+}
+
 p {
-    font: 300 1.25rem var(--ff-secondary, 'Open Sans', sans-serif);
+    font-family: var(--ff-secondary);
+    font-weight: var(--fw-light);
+    font-size: var(--fs-text-lg);
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+/* ==========================================================================
+   2. ACESSIBILIDADE
+   ========================================================================== */
+:focus-visible {
+    outline: 3px solid var(--color-accent-hover);
+    outline-offset: 2px;
+}
+
+.so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. TIPOGRAFIA PADRÃO
+   ========================================================================== */
+h1, h2, h3, h4 {
+    font-family: var(--ff-primary);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
 }
 
 .homepage-title,
 .sobre-title {
-    font: 700 2rem var(--ff-primary, 'Montserrat', sans-serif);
-    color: var(--color-secondary, #0080FF);
+    font-family: var(--ff-primary);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-title-main);
+    color: var(--color-secondary);
 }
 
-/* ==================== BOTÕES FLUTUANTES ==================== */
+.titulo-secao {
+    font-size: var(--fs-title-lg);
+    color: var(--color-secondary);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   4. LAYOUT & CONTAINERS
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container--lg {
+    max-width: 1300px;
+}
+
+.secao {
+    padding: 4rem 7%;
+}
+
+.secao--escura {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+
+.secao--clara {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+/* ==========================================================================
+   5. BOTÕES GLOBAIS (Site Público + Admin)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-normal);
+    font-weight: var(--fw-extrabold);
+    color: var(--color-white);
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: filter var(--transition-fast), background-color var(--transition-normal);
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+.btn--full {
+    width: 100%;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+}
+
+.btn--accent {
+    background-color: var(--color-accent);
+}
+
+.btn--light {
+    background-color: var(--color-white);
+    color: var(--color-gray-dark);
+    border-color: var(--color-gray-light);
+}
+
+.btn--danger {
+    background-color: transparent;
+    color: var(--color-danger-text);
+}
+
+/* ==========================================================================
+   6. BOTÕES FLUTUANTES (WhatsApp & Voltar ao Topo)
+   ========================================================================== */
 .botoes-flutuantes {
     position: fixed;
     bottom: 2rem;
@@ -43,14 +193,12 @@ p {
 .btn-flutuante {
     width: 3.5rem;
     height: 3.5rem;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    cursor: pointer;
-    transition: transform 0.3s ease, filter 0.3s ease;
-    border: none;
+    transition: transform var(--transition-normal), filter var(--transition-normal);
 }
 
 .btn-flutuante:hover {
@@ -58,28 +206,107 @@ p {
     filter: brightness(1.1);
 }
 
+.btn-flutuante svg {
+    width: 2rem;
+    height: 2rem;
+    fill: var(--color-white);
+}
+
 .btn-whats {
     background-color: #25D366;
 }
 
-.btn-whats svg {
-    width: 2rem;
-    height: 2rem;
-    fill: #ffffff;
-}
-
 .btn-topo {
-    background-color: var(--color-accent-alt, #f35820);
+    background-color: var(--color-accent-hover);
 }
 
-.btn-topo svg {
-    width: 2rem;
-    height: 2rem;
-    fill: #ffffff;
+/* ==========================================================================
+   7. DRAWERS, OVERLAYS E SCROLLBAR ESCURA (Carrinho & Pesquisa)
+   ========================================================================== */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-normal), visibility var(--transition-normal);
 }
 
-/* ==================== RESPONSIVO GLOBAL ==================== */
+.drawer-overlay.aberto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.drawer.aberto {
+    transform: translateX(0);
+}
+
+.drawer__item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+}
+
+.scroll-dark::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-dark::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+}
+
+/* ==========================================================================
+   8. UTILITÁRIOS RECORRENTES
+   ========================================================================== */
+.linha-gradiente {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent-hover), var(--color-secondary));
+    display: block;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--ff-secondary);
+    font-size: var(--fs-text-sm);
+    font-weight: var(--fw-semibold);
+}
+
+/* ==========================================================================
+   9. RESPONSIVIDADE GLOBAL
+   ========================================================================== */
 @media screen and (max-width: 768px) {
+    .secao {
+        padding: 3rem 5%;
+    }
+
+    .titulo-secao {
+        font-size: 1.8rem;
+    }
 
     .homepage-title,
     .sobre-title {
@@ -87,7 +314,7 @@ p {
     }
 
     p {
-        font-size: 1rem;
+        font-size: var(--fs-text-normal);
     }
 
     .botoes-flutuantes {
@@ -98,5 +325,11 @@ p {
     .btn-flutuante {
         width: 3rem;
         height: 3rem;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .drawer {
+        padding: 1.5rem 1rem;
     }
 }

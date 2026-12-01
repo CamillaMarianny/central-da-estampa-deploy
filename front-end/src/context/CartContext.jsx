@@ -176,8 +176,8 @@ export function CartProvider({ children }) {
     );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 // Expõe o contexto do carrinho aos componentes que o consomem.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCart() {
     return useContext(CartContext);
 }

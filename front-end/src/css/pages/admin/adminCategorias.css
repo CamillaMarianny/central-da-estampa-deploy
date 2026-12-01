@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Categorias (Admin) – cole no FINAL do seu Admin.css
+   ========================================================================== */
+
+/* Botão desativado (ex.: "Salvando...") */
+.admin .botao:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: none;
+}
+
+/* Mensagem de erro */
+.admin .alerta {
+    padding: 14px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-semibold);
+}
+
+/* Formulário com espaço entre os campos */
+.admin .formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin .formulario__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- Página: formulário à esquerda, lista à direita ---------- */
+.admin .categorias-area {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.admin .categorias-area > section {
+    min-width: 0;
+}
+
+/* O formulário acompanha a rolagem da lista */
+.admin .categorias-area__form {
+    position: sticky;
+    top: 32px;
+}
+
+/* ---------- Lista ---------- */
+.admin .categorias-lista {
+    margin: -6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin .categoria {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.admin .categoria:first-child {
+    border-top: 0;
+}
+
+/* Categoria que está sendo editada: fundo azul clarinho até as bordas do bloco */
+.admin .categoria--editando {
+    margin: 0 -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    background: var(--color-bg-light-1);
+}
+
+.admin .categoria__info {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.admin .categoria__nome {
+    font-family: var(--ff-primary);
+    font-size: var(--fs-text-md);
+    font-weight: var(--fw-semibold);
+    color: var(--color-gray-dark);
+}
+
+/* Anula o tamanho grande que o CSS global dá para <p> */
+.admin .categoria__descricao {
+    margin-top: 2px;
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-regular);
+    line-height: 1.5;
+    color: var(--color-gray-normal);
+    overflow-wrap: anywhere;
+}
+
+.admin .categoria__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin .categorias-vazio {
+    font-size: var(--fs-text-md-sm);
+    font-weight: var(--fw-regular);
+    color: var(--color-gray-normal);
+}
+
+/* ---------- Interruptor Ativa / Inativa ---------- */
+.admin .interruptor {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 6.5rem;
+    min-height: var(--alvo);
+    padding: 0 8px 0 0;
+    border: 0;
+    background: transparent;
+    font: var(--fw-semibold) var(--fs-text-md-sm) var(--ff-secondary);
+    color: var(--color-gray-normal);
+    cursor: pointer;
+}
+
+.admin .interruptor__trilho {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background: var(--color-gray-muted);
+    transition: background-color var(--transition-fast);
+}
+
+/* A bolinha que desliza */
+.admin .interruptor__trilho::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-circle);
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: transform var(--transition-fast);
+}
+
+.admin .interruptor[aria-checked="true"] { color: #14532d; }
+.admin .interruptor[aria-checked="true"] .interruptor__trilho { background: #15803d; }
+.admin .interruptor[aria-checked="true"] .interruptor__trilho::after { transform: translateX(20px); }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 960px) {
+    .admin .categorias-area {
+        grid-template-columns: 1fr;
+    }
+
+    .admin .categorias-area__form {
+        position: static;
+    }
+}

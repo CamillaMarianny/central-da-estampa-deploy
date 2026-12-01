@@ -328,12 +328,18 @@ def verificar_admin(request):
     """
     Verifica se o token pertence a um administrador autenticado.
     """
+    usuario = request.user
 
     return Response({
-        "id": request.user.id,
-        "username": request.user.get_username(),
-        "email": request.user.email,
-        "is_staff": request.user.is_staff,
+        "id": usuario.id,
+        "username": usuario.get_username(),
+        "first_name": usuario.first_name,
+        "last_name": usuario.last_name,
+        "nome": usuario.get_full_name().strip() or usuario.get_username(),
+        "email": usuario.email,
+        "is_staff": usuario.is_staff,
+        "is_superuser": usuario.is_superuser,
+        "cargo": "Superadmin" if usuario.is_superuser else "Administrador",
     })
 
 class ConfiguracaoLojaView(APIView):
