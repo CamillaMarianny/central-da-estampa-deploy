@@ -2,27 +2,66 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import '../css/components/carrinho.css';
 
+const moeda = (valor) =>
+    `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
+
 export default function CarrinhoSidebar() {
-    // Usamos o Contexto do carrinho real (sem itens mockados/testes)
-    const { itens, carrinhoAberto, setCarrinhoAberto, removerDoCarrinho } = useCart();
+    const {
+        itens,
+        carrinhoAberto,
+        setCarrinhoAberto,
+        removerDoCarrinho,
+        alterarQuantidade,
+    } = useCart();
 
-    const onClose = () => {
-        setCarrinhoAberto(false);
-    };
+    const onClose = () => setCarrinhoAberto(false);
 
-    // Monta a mensagem de resumo final e enviar para WhatsApp
+    // Soma as quantidades de cada produto, mesmo quando existem tamanhos,
+    // cores ou modelos diferentes no carrinho.
+    const quantidadePorProduto = itens.reduce((grupos, item) => {
+        const id = item.produtoId;
+        grupos[id] = (grupos[id] || 0) + Number(item.quantidade || 0);
+        return grupos;
+    }, {});
+
+    const produtosAbaixoDoMinimo = itens.filter((item, index) => {
+        const primeiraOcorrencia = itens.findIndex(
+            (outro) => outro.produtoId === item.produtoId
+        ) === index;
+        const minimo = Number(item.quantidadeMinima || 1);
+        return primeiraOcorrencia &&
+            Number(quantidadePorProduto[item.produtoId] || 0) < minimo;
+    });
+
+    const totalFinal = itens.reduce(
+        (total, item) =>
+            total + Number(item.preco || 0) * Number(item.quantidade || 0),
+        0
+    );
+
     const finalizarPedido = () => {
         if (itens.length === 0) return;
 
-        // 1. Mensagem de Início:
-        let resumo = `Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:\n\n`;
-        let totalFinal = 0;
+        if (produtosAbaixoDoMinimo.length > 0) {
+            const nomes = produtosAbaixoDoMinimo
+                .map((item) => {
+                    const minimo = Number(item.quantidadeMinima || 1);
+                    const quantidade = Number(quantidadePorProduto[item.produtoId] || 0);
+                    return `${item.nome}: mínimo de ${minimo} unidade(s), selecionadas ${quantidade}`;
+                })
+                .join('\n');
 
-        // 2. Loop que lê cada item do carrinho
+            alert(
+                `Ajuste a quantidade mínima antes de finalizar o pedido:\n\n${nomes}`
+            );
+            return;
+        }
+
+        let resumo = 'Olá, Central da Estampa! Gostaria de finalizar o seguinte pedido montado pelo site:\n\n';
+
         itens.forEach((item, index) => {
-            const precoItem = parseFloat(item.preco);
-            const totalItem = precoItem * item.quantidade;
-            totalFinal += totalItem;
+            const precoItem = Number(item.preco || 0);
+            const totalItem = precoItem * Number(item.quantidade || 0);
 
             resumo += `*Item ${index + 1}:* ${item.nome}\n`;
             if (item.tamanho) resumo += `- Tamanho: ${item.tamanho}\n`;
@@ -30,16 +69,15 @@ export default function CarrinhoSidebar() {
             if (item.modelo) resumo += `- Modelo: ${item.modelo}\n`;
             if (item.material) resumo += `- Material: ${item.material}\n`;
             resumo += `- Quantidade: ${item.quantidade} un\n`;
-            resumo += `- Preço (somado): R$ ${totalItem.toFixed(2).replace('.', ',')}\n\n`;
+            resumo += `- Preço unitário: ${moeda(precoItem)}\n`;
+            resumo += `- Total do item: ${moeda(totalItem)}\n\n`;
         });
 
-        // 3. Mensagem Final:
-        resumo += `*VALOR TOTAL APROXIMADO: R$ ${totalFinal.toFixed(2).replace('.', ',')}*\n\n`;
-        resumo += `Fico no aguardo do contato para definir a arte da estampa!`;
+        resumo += `*VALOR TOTAL APROXIMADO: ${moeda(totalFinal)}*\n\n`;
+        resumo += 'Fico no aguardo do contato para definir a arte da estampa!';
 
-        // 4. Edite AQUI o número de WhatsApp (atualmente o 5561993401162 da Central da Estampa)
         const urlWhats = `https://wa.me/5561993401162?text=${encodeURIComponent(resumo)}`;
-        window.open(urlWhats, '_blank');
+        window.open(urlWhats, '_blank', 'noopener,noreferrer');
     };
 
     return (
@@ -47,9 +85,13 @@ export default function CarrinhoSidebar() {
             <div
                 className={`carrinho-overlay ${carrinhoAberto ? 'aberto' : ''}`}
                 onClick={onClose}
-            ></div>
+            />
 
-            <aside className={`carrinho-drawer ${carrinhoAberto ? 'aberto' : ''}`}>
+            <aside
+                className={`carrinho-drawer ${carrinhoAberto ? 'aberto' : ''}`}
+                aria-label="Carrinho de compras"
+                aria-hidden={!carrinhoAberto}
+            >
                 <div className="carrinho-header">
                     <div className="carrinho-titulo-wrapper">
                         <div className="carrinho-icone-fundo">
@@ -60,7 +102,12 @@ export default function CarrinhoSidebar() {
                         <h2 className="carrinho-titulo">Carrinho de Compra</h2>
                     </div>
 
-                    <button className="btn-fechar-carrinho" onClick={onClose}>
+                    <button
+                        type="button"
+                        className="btn-fechar-carrinho"
+                        onClick={onClose}
+                        aria-label="Fechar carrinho"
+                    >
                         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" />
                         </svg>
@@ -84,43 +131,82 @@ export default function CarrinhoSidebar() {
                 ) : (
                     <>
                         <div className="carrinho-conteudo">
-                            {itens.map((item, index) => (
-                                <div className="carrinho-item" key={index}>
-                                    <img src={item.imagem} alt={item.nome} className="item-img" />
+                            {itens.map((item, index) => {
+                                const precoUnitario = Number(item.preco || 0);
+                                const quantidade = Number(item.quantidade || 0);
 
-                                    <div className="item-detalhes">
-                                        <div>
-                                            <h4 className="item-titulo">{item.nome}</h4>
-                                            <div className="item-tags">
-                                                {item.tamanho && <span className="tag-badge">{item.tamanho}</span>}
-                                                {item.cor && <span className="tag-badge">{item.cor}</span>}
+                                return (
+                                    <div className="carrinho-item" key={`${item.produtoId}-${item.tamanho}-${item.cor}-${item.modelo}-${item.material}-${index}`}>
+                                        <img src={item.imagem} alt={item.nome} className="item-img" />
+
+                                        <div className="item-detalhes">
+                                            <div>
+                                                <h4 className="item-titulo">{item.nome}</h4>
+                                                <div className="item-tags">
+                                                    {item.tamanho && <span className="tag-badge">{item.tamanho}</span>}
+                                                    {item.cor && <span className="tag-badge">{item.cor}</span>}
+                                                    {item.modelo && <span className="tag-badge">{item.modelo}</span>}
+                                                </div>
+                                                <p className="item-preco">
+                                                    {moeda(precoUnitario)} por unidade
+                                                </p>
+                                                {item.atacadoAplicado && (
+                                                    <small>Preço de atacado aplicado</small>
+                                                )}
+                                                <p className="item-subtotal">
+                                                    Subtotal: {moeda(precoUnitario * quantidade)}
+                                                </p>
                                             </div>
-                                            <p className="item-preco">
-                                                R$ {parseFloat(item.preco).toFixed(2).replace('.', ',')}
-                                            </p>
                                         </div>
-                                    </div>
 
-                                    <div className="item-controles">
-                                        <button className="btn-remover" title="Remover item" onClick={() => removerDoCarrinho(index)}>
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                                <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" />
-                                            </svg>
-                                        </button>
-                                        <div className="quantidade-seletor">
-                                            {/* No futuro podemos implementar botoes de + e - aqui que alterem o context */}
-                                            <span className="qtd-valor-carrinho">Qtd: {String(item.quantidade).padStart(2, '0')}</span>
+                                        <div className="item-controles">
+                                            <button
+                                                type="button"
+                                                className="btn-remover"
+                                                title="Remover item"
+                                                aria-label={`Remover ${item.nome}`}
+                                                onClick={() => removerDoCarrinho(index)}
+                                            >
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM19 4H15.5L14.5 3H9.5L8.5 4H5V6H19V4Z" />
+                                                </svg>
+                                            </button>
+
+                                            <div className="quantidade-seletor">
+                                                <button
+                                                    type="button"
+                                                    aria-label={`Diminuir quantidade de ${item.nome}`}
+                                                    onClick={() => alterarQuantidade(index, quantidade - 1)}
+                                                >
+                                                    −
+                                                </button>
+                                                <span className="qtd-valor-carrinho">
+                                                    {String(quantidade).padStart(2, '0')}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    aria-label={`Aumentar quantidade de ${item.nome}`}
+                                                    onClick={() => alterarQuantidade(index, quantidade + 1)}
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
 
                         <div className="carrinho-footer">
-                            <button className="btn-carrinho-continuar" onClick={onClose}>
+                            <div className="carrinho-total">
+                                <strong>Total aproximado:</strong>
+                                <strong>{moeda(totalFinal)}</strong>
+                            </div>
+
+                            <button type="button" className="btn-carrinho-continuar" onClick={onClose}>
                                 CONTINUAR ADICIONANDO
                             </button>
-                            <button className="btn-carrinho-finalizar" onClick={finalizarPedido}>
+                            <button type="button" className="btn-carrinho-finalizar" onClick={finalizarPedido}>
                                 FINALIZAR PEDIDO
                             </button>
                         </div>

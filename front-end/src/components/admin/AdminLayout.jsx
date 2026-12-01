@@ -7,6 +7,7 @@ import "../../css/components/admin.css";
 const itensMenu = [
     { para: `${ROTA_BASE}/dashboard`, icone: "estatisticas", texto: "Estatísticas" },
     { para: `${ROTA_BASE}/produtos`, icone: "produtos", texto: "Produtos" },
+    { para: `${ROTA_BASE}/categorias`, icone: "produtos", texto: "Categorias" },
     { para: `${ROTA_BASE}/pedidos`, icone: "pedidos", texto: "Pedidos" },
     { para: `${ROTA_BASE}/configuracoes`, icone: "config", texto: "Configurações" },
 ];

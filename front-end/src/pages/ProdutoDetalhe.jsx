@@ -4,6 +4,23 @@ import { useCart } from "../context/CartContext";
 import { api } from "../services/api";
 import "../css/pages/produtoDetalhe.css";
 
+const API_URL = (
+    import.meta.env.VITE_API_URL ||
+    "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
+
+const API_ORIGIN = API_URL.replace(/\/api\/?$/, "");
+
+function resolverImagem(caminho) {
+    if (!caminho) return null;
+
+    if (/^(https?:\/\/|data:|blob:)/i.test(caminho)) {
+        return caminho;
+    }
+
+    return `${API_ORIGIN}/${caminho.replace(/^\/+/, "")}`;
+}
+
 const TAMANHOS_ESPECIAIS = ["G1", "G2", "G3", "G4"];
 const WHATSAPP_PADRAO = "5561993401162";
 
@@ -37,16 +54,20 @@ const moeda = (v) => `R$ ${Number(v || 0).toFixed(2).replace(".", ",")}`;
 // Organiza as fotos, colocando a principal primeiro
 function fotosDoProduto(p) {
     const imgs = [...(p.imagens ?? [])].sort(
-        (a, b) => Number(b.imagem_principal) - Number(a.imagem_principal)
+        (a, b) =>
+            Number(b.imagem_principal) -
+            Number(a.imagem_principal)
     );
 
     const urls = imgs
-        .map((i) => i.arquivo || i.url_imagem)
+        .map((imagem) =>
+            resolverImagem(imagem.arquivo) ||
+            resolverImagem(imagem.url_imagem)
+        )
         .filter(Boolean);
 
     return urls.length ? urls : [SEM_FOTO];
 }
-
 // Adapta os dados recebidos da API
 function adaptarProduto(p) {
     const cores = (p.cores ?? [])
@@ -77,10 +98,17 @@ function adaptarProduto(p) {
         cores,
         materiais,
         modelos: p.modelos ?? [],
-        qtdMinima: p.quantidade_minima || 1,
-        qtdAtacado: p.quantidade_atacado || 0,
-        precoVarejo: Number(p.preco_varejo) || 0,
-        precoAtacado: Number(p.preco_atacado) || 0,
+        qtdMinima: Math.max(1, Number(p.quantidade_minima) || 1),
+        quantidadeInicial: Math.max(1, Number(p.quantidade_inicial) || 1),
+        qtdAtacado: Math.max(0, Number(p.quantidade_atacado) || 0),
+        precoVarejo:
+            p.preco_varejo == null || p.preco_varejo === ""
+                ? null
+                : Number(p.preco_varejo),
+        precoAtacado:
+            p.preco_atacado == null || p.preco_atacado === ""
+                ? null
+                : Number(p.preco_atacado),
         acrescimo: Number(p.acrescimo_especial) || 0,
         fotos: fotosDoProduto(p),
     };
@@ -352,15 +380,21 @@ function ProdutoDetalheConteudo({ produto }) {
         ? [...normais, ...especiais]
         : tamanhosBrinde;
 
-    // Quantidades por tamanho
-    const [qtds, setQtds] = useState(() =>
-        Object.fromEntries(
+    // Quantidades por tamanho. A quantidade inicial fica no primeiro tamanho
+    // e nunca começa abaixo da quantidade mínima de compra.
+    const [qtds, setQtds] = useState(() => {
+        const quantidadeInicial = Math.max(
+            produto.qtdMinima,
+            produto.quantidadeInicial
+        );
+
+        return Object.fromEntries(
             todosTamanhos.map((t, i) => [
                 t,
-                !ehCamisa && i === 0 ? produto.qtdMinima : 0,
+                i === 0 ? quantidadeInicial : 0,
             ])
-        )
-    );
+        );
+    });
 
     function alterarQtd(tamanho, delta) {
         setQtds((prev) => ({
@@ -419,10 +453,19 @@ function ProdutoDetalheConteudo({ produto }) {
                 nome: produto.nome,
                 imagem: produto.fotos[fotoIdx],
                 preco:
-                    precoUnit +
+                    (Number(precoUnit) || 0) +
                     (especiais.includes(tamanho)
                         ? produto.acrescimo
                         : 0),
+                // Metadados usados pelo CartContext para recalcular o atacado
+                // considerando todas as variações do mesmo produto.
+                precoVarejo: produto.precoVarejo ?? 0,
+                precoAtacado: produto.precoAtacado ?? 0,
+                quantidadeAtacado: produto.qtdAtacado,
+                quantidadeMinima: produto.qtdMinima,
+                adicionalTamanho: especiais.includes(tamanho)
+                    ? produto.acrescimo
+                    : 0,
                 tamanho,
                 cor: corNome,
                 modelo: ehCamisa

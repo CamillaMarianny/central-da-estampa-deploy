@@ -51,6 +51,12 @@ class Produto(models.Model):
     materiais = models.JSONField(default=list, blank=True)
     modelos = models.JSONField(default=list, blank=True)
 
+    # Quantidade inicial no carrinho
+    quantidade_inicial = models.IntegerField(
+        default=1,
+        validators=[MinValueValidator(1)]
+    )
+
     # Informações comerciais
     quantidade_minima = models.IntegerField(
         default=1,

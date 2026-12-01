@@ -31,8 +31,12 @@ export default function Produtos() {
 
                 // Transforma o JSON do banco no formato que o seu visual espera
             const produtosAdaptados = dadosDoBanco.map(item => {
-                const imagemUrl = item.imagens && item.imagens.length > 0
-                    ? item.imagens[0].url_imagem
+                const imagemPrincipal =
+                item.imagens?.find(imagem => imagem.imagem_principal)
+                || item.imagens?.[0];
+
+                const imagemUrl = imagemPrincipal
+                  ? (imagemPrincipal.arquivo || imagemPrincipal.url_imagem)
                     : 'https://via.placeholder.com/300x300?text=Sem+Imagem';
 
                 return {

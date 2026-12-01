@@ -15,6 +15,7 @@ import AdminAdicionarProdutos from "./pages/Admin/AdminAdicionarProdutos";
 import AdminEditarProduto from "./pages/Admin/AdminEditarProdutos";
 import AdminPedidos from './pages/Admin/AdminPedidos';
 import AdminConfiguracoes from './pages/Admin/AdminConfiguracoes';
+import Categorias from "./pages/Admin/Categorias";
 import RotaProtegida from './components/admin/RotaProtegida';
 import { CartProvider } from './context/CartContext';
 
@@ -42,6 +43,7 @@ export default function App() {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="produtos" element={<AdminProdutos />} />
+          <Route path="categorias" element={<Categorias />} />
           <Route path="produtos/novo" element={<AdminAdicionarProdutos />} />
           <Route path="produtos/:id/editar" element={<AdminEditarProduto />} />
           <Route path="pedidos" element={<AdminPedidos />} />

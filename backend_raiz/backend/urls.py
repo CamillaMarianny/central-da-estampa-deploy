@@ -2,17 +2,17 @@
 
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
-# Importa as views do esquema, Swagger UI e Redoc.
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
-# Roteador responsável por gerar automaticamente as rotas dos ViewSets.
+
 from rest_framework.routers import DefaultRouter
 
-# Importa os ViewSets responsáveis pelas operações de cada recurso da API.
 from website.views import (
     CategoriaViewSet,
     ClienteViewSet,
@@ -95,3 +95,9 @@ admin.site.site_header = "Central da Estampa - Administração"
 admin.site.site_title = "Painel Central da Estampa"
 admin.site.index_title = "Gerenciamento do Banco de Dados da API"
 
+# Disponibiliza imagens enviadas pelo painel durante o desenvolvimento.
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )

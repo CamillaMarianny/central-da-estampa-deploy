@@ -155,18 +155,30 @@ export const api = {
   excluirProduto: (id) => remover(`/produtos/${id}/`),
 
   // Fotos de produto.
-  enviarImagemProduto: (produtoId, arquivo, textoAlt = "") => {
+  enviarImagemProduto: (produtoId, arquivo, textoAlt = "", principal = true) => {
     const dados = new FormData();
     dados.append("produto", produtoId);
     dados.append("arquivo", arquivo);
     dados.append("texto_alternativo", textoAlt);
-    dados.append("imagem_principal", "true");
+    dados.append("imagem_principal", String(principal));
+
     return postForm("/produto-imagens/", dados);
   },
-  atualizarImagem: (id, dados) => patch(`/produto-imagens/${id}/`, dados),
+
+  atualizarImagem: (id, dados) =>
+    patch(`/produto-imagens/${id}/`, dados),
+
 
   // Categorias.
   listarCategorias: () => get("/categorias/"),
+
+  criarCategoria: (dados) => post("/categorias/", dados),
+
+  atualizarCategoria: (id, dados) =>
+    patch(`/categorias/${id}/`, dados),
+
+  excluirCategoria: (id) =>
+    remover(`/categorias/${id}/`),
 
   // Portfólio.
   listarPortfolio: () => get("/portfolio/"),

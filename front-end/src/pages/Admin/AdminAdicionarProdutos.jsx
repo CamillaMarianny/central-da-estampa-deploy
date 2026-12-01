@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../components/admin/AdminLayout";
@@ -10,38 +11,53 @@ export default function AdicionarProduto() {
     const [salvando, setSalvando] = useState(false);
     const [erro, setErro] = useState("");
 
-    async function salvar({ foto, ...dados }) {
+    async function salvar({
+        fotos = [],
+        foto,
+        fotoPrincipalNova = 0,
+        imagemPrincipalId,
+        ...dados
+    }) {
         setSalvando(true);
         setErro("");
 
-        // 1) Cria o produto
-        let novo;
         try {
-            novo = await api.criarProduto(dados);
-        } catch (e) {
-            setErro(e.message);
-            setSalvando(false);
-            return;
-        }
+            // 1. Cria o produto
+            const novo = await api.criarProduto(dados);
 
-        // 2) Se escolheu foto, envia em seguida (o Django recebe a foto separada)
-        if (foto) {
-            try {
-                await api.enviarImagemProduto(novo.id, foto, dados.nome);
-            } catch {
-                alert("O produto foi criado, mas a foto não foi enviada. Tente de novo na tela de edição.");
-                navegar(`${ROTA_BASE}/produtos/${novo.id}/editar`);
-                return;
+            // 2. Compatibilidade com o formulário antigo e o novo
+            const arquivos = fotos.length
+                ? fotos
+                : foto
+                    ? [foto]
+                    : [];
+
+            // 3. Envia todas as imagens, respeitando a principal escolhida
+            for (let i = 0; i < arquivos.length; i++) {
+                await api.enviarImagemProduto(
+                    novo.id,
+                    arquivos[i],
+                    dados.nome,
+                    i === Number(fotoPrincipalNova)
+                );
             }
-        }
 
-        navegar(`${ROTA_BASE}/produtos`); // volta para a lista
+            navegar(`${ROTA_BASE}/produtos`);
+        } catch (e) {
+            setErro(e.message || "Não foi possível salvar o produto.");
+        } finally {
+            setSalvando(false);
+        }
     }
 
     return (
         <Layout>
             {erro && <p role="alert">{erro}</p>}
-            <ProdutoForm modo="adicionar" aoSalvar={salvar} salvando={salvando} />
+            <ProdutoForm
+                modo="adicionar"
+                aoSalvar={salvar}
+                salvando={salvando}
+            />
         </Layout>
     );
 }

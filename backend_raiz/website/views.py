@@ -112,32 +112,49 @@ class ProdutoViewSet(PublicReadAdminWriteViewSet):
         )
 
 
+
 class ProdutoImagemViewSet(PublicReadAdminWriteViewSet):
     """Disponibiliza operações da API para imagens de produtos."""
 
     queryset = ProdutoImagem.objects.all()
     serializer_class = ProdutoImagemSerializer
 
-    # Permite receber diferentes formatos de requisição:
-    # JSONParser: dados enviados em JSON.
-    # FormParser: dados de formulários tradicionais.
-    # MultiPartParser: arquivos enviados por upload, como imagens.
     parser_classes = [JSONParser, FormParser, MultiPartParser]
 
     def get_queryset(self):
-        # Carrega o produto relacionado para facilitar a consulta das imagens.
         queryset = ProdutoImagem.objects.select_related("produto")
 
-        # Administradores podem visualizar todas as imagens cadastradas.
         if self.request.user.is_staff:
             return queryset
 
-        # Visitantes só podem visualizar imagens de produtos ativos
-        # que pertençam a categorias também ativas.
         return queryset.filter(
             produto__ativo=True,
             produto__categoria__ativo=True
         )
+
+    def perform_create(self, serializer):
+        imagem = serializer.save()
+
+        # Se esta imagem for a principal, desmarca as demais
+        # imagens do mesmo produto.
+        if imagem.imagem_principal:
+            ProdutoImagem.objects.filter(
+                produto=imagem.produto
+            ).exclude(
+                id=imagem.id
+            ).update(imagem_principal=False)
+
+    def perform_update(self, serializer):
+        imagem = serializer.save()
+
+        # Garante que exista somente uma imagem principal
+        # para cada produto.
+        if imagem.imagem_principal:
+            ProdutoImagem.objects.filter(
+                produto=imagem.produto
+            ).exclude(
+                id=imagem.id
+            ).update(imagem_principal=False)
 
 
 class ClienteViewSet(viewsets.ModelViewSet):
