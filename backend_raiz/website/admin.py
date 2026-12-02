@@ -38,20 +38,27 @@ class ProdutoAdmin(admin.ModelAdmin):
 # Imagens dos produtos: exibe miniatura visual para facilitar o gerenciamento.
 @admin.register(ProdutoImagem)
 class ProdutoImagemAdmin(admin.ModelAdmin):
-    list_display = ("id", "produto", "miniatura")
-    list_filter = ("produto",)
-    search_fields = ("produto__nome",)
+    list_display = ("id", "produto", "miniatura", "imagem_principal", "criado_em")
+    list_filter = ("produto", "imagem_principal")
+    search_fields = ("produto__nome", "texto_alternativo")
 
     @admin.display(description="Prévia")
     def miniatura(self, obj):
+        url = None
         try:
-            if obj.imagem:
-                return format_html(
-                    '<img src="{}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;" />',
-                    obj.imagem.url,
-                )
+            if obj.arquivo:
+                url = obj.arquivo.url
         except Exception:
             pass
+
+        if not url and obj.url_imagem:
+            url = obj.url_imagem
+
+        if url:
+            return format_html(
+                '<img src="{}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;" />',
+                url,
+            )
         return "Sem imagem"
 
 
