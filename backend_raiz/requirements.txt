@@ -22,3 +22,6 @@ whitenoise==6.12.0
 
 # Permite trabalhar com imagens nos campos ImageField.
 Pillow
+
+cloudinary
+django-cloudinary-storage
