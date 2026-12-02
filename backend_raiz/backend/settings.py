@@ -11,10 +11,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # CONFIGURAÇÕES DO AMBIENTE E SEGURANÇA
-# DEBUG controla o modo de desenvolvimento ou produção.
 DEBUG = os.getenv("DEBUG", "true").strip().lower() in {"1", "true", "yes"}
 
-# A chave secreta protege recursos internos do Django.
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
@@ -25,7 +23,6 @@ if not SECRET_KEY:
             "A variável SECRET_KEY precisa ser configurada em produção."
         )
 
-# Define quais domínios podem acessar o backend.
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("ALLOWED_HOSTS", "").split(",")
@@ -42,7 +39,6 @@ if not DEBUG and not ALLOWED_HOSTS:
 
 
 # APLICATIVOS DO PROJETO
-# Inclui os recursos nativos do Django e as bibliotecas utilizadas pela API.
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -64,7 +60,6 @@ INSTALLED_APPS = [
 
 
 # MIDDLEWARE
-# Processa as requisições, sessões, autenticação e segurança.
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
@@ -76,12 +71,8 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# O WhiteNoise permite servir arquivos estáticos em produção.
 if not DEBUG:
-    MIDDLEWARE.insert(
-        2,
-        "whitenoise.middleware.WhiteNoiseMiddleware"
-    )
+    MIDDLEWARE.insert(2, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 
 # CONFIGURAÇÕES GERAIS DO DJANGO
@@ -106,8 +97,7 @@ WSGI_APPLICATION = "backend.wsgi.application"
 
 
 # BANCO DE DADOS
-# Utiliza PostgreSQL quando DATABASE_URL estiver configurada.
-# Sem ela, utiliza SQLite para facilitar o desenvolvimento local.
+# Exige PostgreSQL (DATABASE_URL) em produção para nunca resetar dados no Render.
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
@@ -115,20 +105,24 @@ if DATABASE_URL:
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
+            conn_health_checks=True,
             ssl_require=not DEBUG,
         )
     }
-else:
+elif DEBUG:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+else:
+    raise ImproperlyConfigured(
+        "A variável DATABASE_URL (PostgreSQL) precisa ser configurada em produção."
+    )
 
 
 # VALIDAÇÃO DE SENHAS
-# Define critérios mínimos para proteger as contas cadastradas.
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -153,7 +147,6 @@ USE_TZ = True
 
 
 # ARQUIVOS ESTÁTICOS E MÍDIA
-# Arquivos estáticos são recursos do sistema, como CSS e JavaScript.
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -198,13 +191,10 @@ STATICFILES_STORAGE = (
 
 # CONFIGURAÇÕES COMPLEMENTARES
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-# Por enquanto, os e-mails são exibidos no terminal, sem envio real.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 
 # AUTENTICAÇÃO E PERMISSÕES DA API
-# TokenAuthentication será utilizado pelo painel React para autenticar o administrador.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.TokenAuthentication",
@@ -226,8 +216,7 @@ SPECTACULAR_SETTINGS = {
 }
 
 
-# COMUNICAÇÃO ENTRE FRONTEND E BACKEND (CORS)
-# Autoriza o React hospedado na Vercel a consumir a API Django.
+# COMUNICAÇÃO ENTRE FRONTEND E BACKEND (CORS e CSRF)
 FRONTEND_URL = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
 
 CORS_ALLOWED_ORIGINS = [
@@ -239,15 +228,16 @@ CORS_ALLOWED_ORIGINS = [
 if FRONTEND_URL and FRONTEND_URL not in CORS_ALLOWED_ORIGINS:
     CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
 
-# Em desenvolvimento, permite qualquer origem. Em produção, restringe o acesso.
+# Garante que o domínio principal da Vercel esteja sempre autorizado
+if "https://vercel.app" not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append("https://vercel.app")
+
 CORS_ALLOW_ALL_ORIGINS = DEBUG
 
-# Também permite previews da Vercel que seguem o padrão do projeto.
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r"^https://central-da-estampa-.*\.vercel\.app$",
 ]
 
-# Define origens confiáveis para requisições protegidas por CSRF.
 CSRF_TRUSTED_ORIGINS = [
     origin.strip().rstrip("/")
     for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
@@ -257,10 +247,13 @@ CSRF_TRUSTED_ORIGINS = [
 if FRONTEND_URL and FRONTEND_URL not in CSRF_TRUSTED_ORIGINS:
     CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
 
+if "https://vercel.app" not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append("https://vercel.app")
 
-# SEGURANÇA ADICIONAL EM PRODUÇÃO
-# Ativa redirecionamento HTTPS e proteção dos cookies e conexões.
+
+# SEGURANÇA ADICIONAL EM PRODUÇÃO (COMPATÍVEL COM PROXY DO RENDER)
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
