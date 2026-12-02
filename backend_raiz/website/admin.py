@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
 from .models import (
     Categoria,
@@ -34,6 +35,26 @@ class ProdutoAdmin(admin.ModelAdmin):
     search_fields = ("nome", "descricao")
 
 
+# Imagens dos produtos: exibe miniatura visual para facilitar o gerenciamento.
+@admin.register(ProdutoImagem)
+class ProdutoImagemAdmin(admin.ModelAdmin):
+    list_display = ("id", "produto", "miniatura")
+    list_filter = ("produto",)
+    search_fields = ("produto__nome",)
+
+    @admin.display(description="Prévia")
+    def miniatura(self, obj):
+        try:
+            if obj.imagem:
+                return format_html(
+                    '<img src="{}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;" />',
+                    obj.imagem.url,
+                )
+        except Exception:
+            pass
+        return "Sem imagem"
+
+
 # Clientes: facilita a consulta dos dados cadastrados.
 @admin.register(Cliente)
 class ClienteAdmin(admin.ModelAdmin):
@@ -42,7 +63,6 @@ class ClienteAdmin(admin.ModelAdmin):
 
 
 # Registra os demais modelos no painel administrativo.
-admin.site.register(ProdutoImagem)
 admin.site.register(SolicitacaoOrcamento)
 admin.site.register(ItemOrcamento)
 admin.site.register(Portfolio)
