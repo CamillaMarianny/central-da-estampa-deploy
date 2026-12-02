@@ -184,6 +184,14 @@ STORAGES = {
     },
 }
 
+# Compatibilidade exigida pelo django-cloudinary-storage
+if not DEBUG:
+    DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
+STATICFILES_STORAGE = (
+    "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    if not DEBUG
+    else "django.contrib.staticfiles.storage.StaticFilesStorage"
+)
 
 # CONFIGURAÇÕES COMPLEMENTARES
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
