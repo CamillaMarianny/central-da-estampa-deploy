@@ -578,21 +578,33 @@ function ConteudoProduto({ produto }) {
     const [adicionado, setAdicionado] = useState(false);
     const [erroCompra, setErroCompra] = useState("");
 
-    // Separa tamanhos normais e especiais (G1–G4) para exibir o acréscimo em camisas
+    // Detecta se o modelo selecionado é Babylook (aceita "Babylook" ou "Babylock")
+    const modeloSelecionado = ehCamisa ? produto.modelos[modeloAtivo] || "" : "";
+    const ehBabylook = /babyloo?ck?/i.test(modeloSelecionado);
+
+    // Separa tamanhos normais (PP ao GG) e especiais (G1 ao G4)
     const tamanhosPadronizados = produto.tamanhos.map((t) =>
         String(t).toUpperCase()
     );
-    const tamanhosEspeciais = tamanhosPadronizados.filter((t) =>
+    const todosTamanhosEspeciais = tamanhosPadronizados.filter((t) =>
         TAMANHOS_ESPECIAIS.includes(t)
     );
     const tamanhosNormais = tamanhosPadronizados.filter(
         (t) => !TAMANHOS_ESPECIAIS.includes(t)
     );
+
+    // Na Babylook, esconde os tamanhos especiais (G1–G4)
+    const tamanhosEspeciais = ehBabylook ? [] : todosTamanhosEspeciais;
+
     const tamanhosBrinde = produto.tamanhos.length
         ? produto.tamanhos
         : ["Único"];
 
     const todosTamanhos = ehCamisa
+        ? [...tamanhosNormais, ...todosTamanhosEspeciais]
+        : tamanhosBrinde;
+
+    const tamanhosVisiveis = ehCamisa
         ? [...tamanhosNormais, ...tamanhosEspeciais]
         : tamanhosBrinde;
 
@@ -619,11 +631,28 @@ function ConteudoProduto({ produto }) {
         }));
     }
 
+    function selecionarModelo(index) {
+        setModeloAtivo(index);
+        setErroCompra("");
+
+        const novoModelo = produto.modelos[index] || "";
+        if (/babyloo?ck?/i.test(novoModelo)) {
+            setQuantidades((anterior) => {
+                const atualizado = { ...anterior };
+                TAMANHOS_ESPECIAIS.forEach((tamanho) => {
+                    if (tamanho in atualizado) atualizado[tamanho] = 0;
+                });
+                return atualizado;
+            });
+        }
+    }
+
     // Calcula total de unidades e define se o preço de atacado já se aplica
-    const totalUnidades = Object.values(quantidades).reduce(
-        (total, qtd) => total + qtd,
+    const totalUnidades = tamanhosVisiveis.reduce(
+        (total, tamanho) => total + (quantidades[tamanho] || 0),
         0
     );
+
     const temAtacado = produto.precoAtacado > 0 && produto.qtdAtacado > 0;
     const atacadoAplicado = temAtacado && totalUnidades >= produto.qtdAtacado;
     const precoUnitario = atacadoAplicado
@@ -635,9 +664,9 @@ function ConteudoProduto({ produto }) {
         (produto.qtdAtacado > 0 ? ` / ${produto.qtdAtacado} un (Atacado)` : "");
 
     function handleAdicionarAoCarrinho() {
-        const selecionados = Object.entries(quantidades).filter(
-            ([, qtd]) => qtd > 0
-        );
+        const selecionados = tamanhosVisiveis
+            .map((tamanho) => [tamanho, quantidades[tamanho] || 0])
+            .filter(([, qtd]) => qtd > 0);
 
         if (selecionados.length === 0) {
             setErroCompra("Escolha a quantidade de pelo menos um tamanho.");
@@ -721,7 +750,7 @@ function ConteudoProduto({ produto }) {
                             <SeletorModelos
                                 modelos={produto.modelos}
                                 modeloAtivo={modeloAtivo}
-                                aoSelecionar={setModeloAtivo}
+                                aoSelecionar={selecionarModelo}
                             />
                         )}
 
