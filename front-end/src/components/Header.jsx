@@ -21,7 +21,7 @@ export default function Header() {
                 <div className="header-left">
                     <Link to="/">
                         <img
-                            src="img/logo_central_da_estampa.jpg"
+                            src="/img/logo_central_da_estampa.jpg"
                             alt="Logo Central da Estampa"
                             className="nav-logo"
                         />
@@ -73,7 +73,6 @@ export default function Header() {
                 </button>
             </header>
 
-            {/* Apenas chamamos o componente sem passar Props, pois ele lê o Contexto sozinho */}
             <CarrinhoSidebar />
 
             <BarraPesquisaSidebar
